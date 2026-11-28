@@ -708,9 +708,15 @@
             margin-top: 8px;
         }
 
-        .transcript-search-hint,
-        .transcript-search-status {
+        .transcript-search-hint {
             margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        .transcript-search-status {
+            margin: 0 0 8px;
             color: var(--muted);
             font-size: 0.92rem;
             line-height: 1.4;
@@ -750,7 +756,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-top: 12px;
+            margin: 0;
         }
 
         .transcript-search-results:empty {
@@ -995,7 +1001,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px 16px;
-            margin: 0;
+            margin: 0 0 12px;
+        }
+
+        .talk-catalog-tools:last-child {
+            margin-bottom: 0;
         }
 
         .talk-catalog-status {
@@ -2061,7 +2071,7 @@
                 }
                 if (empty) empty.hidden = shown !== 0;
                 if (!activeList) syncGroups();
-                if (clearBtn) clearBtn.disabled = !terms.length && !speaker && !eventId && !when && !kind && !activeList;
+                updateClearEnabled(!terms.length && !speaker && !eventId && !when && !kind && !activeList);
 
                 const next = new URLSearchParams(window.location.search);
                 ['q', 'speaker', 'event', 'date', 'kind', 'list'].forEach((key) => next.delete(key));
@@ -2076,6 +2086,14 @@
                 const url = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
                 const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
                 if (current !== url) history.replaceState(null, '', url);
+            }
+
+            let clearTranscriptSearch = () => {};
+            let transcriptSearchActive = () => false;
+
+            function updateClearEnabled(filtersIdle) {
+                if (!clearBtn) return;
+                clearBtn.disabled = filtersIdle && !transcriptSearchActive();
             }
 
             if (queryInput) queryInput.addEventListener('input', applyFilters);
@@ -2095,6 +2113,7 @@
                         if (el) el.value = '';
                     });
                     activeList = '';
+                    clearTranscriptSearch();
                     applyFilters();
                     if (queryInput) queryInput.focus();
                 });
@@ -2279,9 +2298,28 @@
                     const query = input.value.trim();
                     const matchCase = matchCaseOn();
                     syncQueryUrl(query, matchCase);
+                    updateClearEnabled(
+                        !selected(queryInput).trim()
+                        && !selected(speakerSelect)
+                        && !selected(eventSelect)
+                        && !selected(dateSelect)
+                        && !selected(kindSelect)
+                        && !activeList
+                    );
                     clearTimeout(timer);
                     generation += 1;
                     timer = setTimeout(() => runSearch(query), 300);
+                };
+
+                transcriptSearchActive = () => !!(input.value.trim() || matchCaseOn());
+                clearTranscriptSearch = () => {
+                    input.value = '';
+                    if (matchCaseInput) matchCaseInput.checked = false;
+                    clearTimeout(timer);
+                    generation += 1;
+                    results.replaceChildren();
+                    status.textContent = '';
+                    syncQueryUrl('', false);
                 };
 
                 input.addEventListener('input', scheduleSearch);
@@ -2289,6 +2327,14 @@
                     matchCaseInput.addEventListener('change', scheduleSearch);
                 }
 
+                updateClearEnabled(
+                    !selected(queryInput).trim()
+                    && !selected(speakerSelect)
+                    && !selected(eventSelect)
+                    && !selected(dateSelect)
+                    && !selected(kindSelect)
+                    && !activeList
+                );
                 if (input.value.trim()) runSearch(input.value.trim());
             }
         })();

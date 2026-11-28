@@ -1333,9 +1333,12 @@ ${optionList(kindOptions)}
                                 Match case
                             </label>
                         </div>
-                        <p class="transcript-search-status" id="transcriptSearchStatus" role="status" aria-live="polite"></p>
-                        <div class="transcript-search-results" id="transcriptSearchResults"></div>
                     </search>
+`
+    : "";
+  const transcriptResults = options.transcriptSearch
+    ? `                    <p class="transcript-search-status" id="transcriptSearchStatus" role="status" aria-live="polite"></p>
+                    <div class="transcript-search-results" id="transcriptSearchResults"></div>
 `
     : "";
   return `            <section class="talk-catalog" id="talkCatalog" ${sectionLabel}>
@@ -1371,7 +1374,7 @@ ${transcriptSearch}                    <div class="talk-catalog-tools">
                         <p class="talk-catalog-status" id="talkCatalogStatus" role="status" aria-live="polite">${count}</p>
                         <button type="button" class="talk-filters-clear" id="talkFiltersClear">Clear filters</button>
                     </div>
-                </div>
+${transcriptResults}                </div>
                 <div class="talk-groups" id="talkGroups">
 ${renderTalkGroups(items)}
                 </div>
