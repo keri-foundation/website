@@ -1057,11 +1057,11 @@
         }
 
         .talk-row-thumb {
-            flex: 0 0 128px;
-            width: 128px;
-            aspect-ratio: 16 / 9;
+            flex: 0 0 96px;
+            width: 96px;
+            aspect-ratio: 1 / 1;
             align-self: center;
-            border-radius: 3px;
+            border-radius: 50%;
             overflow: hidden;
             background: color-mix(in srgb, var(--ink) 8%, var(--stone));
             text-decoration: none;
@@ -1070,7 +1070,7 @@
         .talk-row-thumb img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             display: block;
             filter: var(--media-tone);
         }
@@ -1468,8 +1468,8 @@
             }
 
             .talk-row-thumb {
-                flex-basis: 96px;
-                width: 96px;
+                flex-basis: 72px;
+                width: 72px;
             }
 
             .talk-row-duration {

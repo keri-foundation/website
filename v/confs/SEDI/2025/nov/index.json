@@ -6,13 +6,13 @@
     "statusNotice": "",
     "subtitle": "Morning, lunch panel, and afternoon talks from the UVU summit",
     "footer": "State Endorsed Digital Identity Summit (SEDI) 2025",
-    "searchPlaceholder": "Type to search across all sessions\u2026",
+    "searchPlaceholder": "Type to search across all sessions…",
     "searchLabel": "Search all transcripts"
   },
   "topClips": {
     "enabled": true,
     "title": "Top Ten Clips",
-    "subtitle": "Ten bite-size moments from the talks \u2014 each clip plays for 10\u201320 seconds.",
+    "subtitle": "Ten bite-size moments from the talks — each clip plays for 10–20 seconds.",
     "clips": [
       {
         "videoTitle": "Opening - Christopher Bramwell",
@@ -28,7 +28,7 @@
         "talk": "What Digital Identity Is",
         "start": "06:43",
         "end": "07:02",
-        "quote": "Today I can generate a fake utility bill, birth certificate\u2026 I can do real-time deepfakes that are nearly impossible to distinguish. You cannot rely on a video call to authenticate who you're talking to anymore."
+        "quote": "Today I can generate a fake utility bill, birth certificate… I can do real-time deepfakes that are nearly impossible to distinguish. You cannot rely on a video call to authenticate who you're talking to anymore."
       },
       {
         "videoTitle": "Cindy George",
@@ -76,7 +76,7 @@
         "talk": "Digital ID Risks",
         "start": "01:10",
         "end": "01.23",
-        "quote": "Countries like the UK and the EU are pushing hard to create a mandatory surveillance regime through digital IDs \u2014 intended to trace every activity, every service."
+        "quote": "Countries like the UK and the EU are pushing hard to create a mandatory surveillance regime through digital IDs — intended to trace every activity, every service."
       },
       {
         "videoTitle": "Timothy Ruff",
@@ -104,28 +104,28 @@
   "transcriptsDir": "transcripts/html",
   "defaultPoster": "promo/poster-sedi-summit.jpg",
   "speakerPhotos": {
-    "Chris Bramwell": "speaker-photos/Chris-Bramwell.jpg",
-    "Christopher Bramwell": "speaker-photos/Chris-Bramwell.jpg",
-    "Ryan Hurst": "speaker-photos/Ryan-Hurst.jpg",
-    "Cindy George": "speaker-photos/Cindy-George.jpg",
+    "Chris Bramwell": "/v/assets/Christopher-Bramwell-icon.jpg",
+    "Christopher Bramwell": "/v/assets/Christopher-Bramwell-icon.jpg",
+    "Ryan Hurst": "/v/assets/Ryan-Hurst-icon.jpg",
+    "Cindy George": "/v/assets/Cindy-George-icon.jpg",
     "Legislative Panel": "speaker-photos/Legislative-Panel.jpg",
-    "Daniel Hardman": "speaker-photos/Daniel-Hardman.jpg",
-    "Phil Windley": "speaker-photos/Phil-Windley.jpg",
-    "Joe Jackson": "speaker-photos/Joe-Jackson.jpg",
-    "Wayne Chang": "speaker-photos/Wayne-Chang.jpg",
-    "Paul Cutler": "speaker-photos/Paul-Cutler.jpg",
-    "Jay Stanley": "speaker-photos/Jay-Stanley.jpg",
-    "Jason Chipman": "speaker-photos/Jason-Chipman.jpg",
-    "Jeremy Grant": "speaker-photos/Jeremy-Grant.jpg",
-    "Christian Reza": "speaker-photos/Christian-Reza.jpg",
-    "Scott Stornetta": "speaker-photos/Scott-Stornetta.jpg",
-    "Alan Fuller": "speaker-photos/Alan-Fuller.jpg",
-    "Scott Perry": "speaker-photos/Scott-Perry.jpg",
-    "Timothy Ruff": "speaker-photos/Timothy-Ruff.jpg",
-    "Thomas Mayfield": "speaker-photos/Thomas-Mayfield.jpg",
-    "Michael Proper": "speaker-photos/Utah-Life.jpg",
-    "Steve McCown": "speaker-photos/Steve-McCown.jpg",
-    "Simon Wood": "speaker-photos/Simon-Wood.jpg"
+    "Daniel Hardman": "/v/assets/Daniel-Hardman-icon.jpg",
+    "Phil Windley": "/v/assets/Phil-Windley-icon.jpg",
+    "Joe Jackson": "/v/assets/Joe-Jackson-icon.jpg",
+    "Wayne Chang": "/v/assets/Wayne-Chang-icon.jpg",
+    "Paul Cutler": "/v/assets/Paul-Cutler-icon.jpg",
+    "Jay Stanley": "/v/assets/Jay-Stanley-icon.jpg",
+    "Jason Chipman": "/v/assets/Jason-Chipman-icon.jpg",
+    "Jeremy Grant": "/v/assets/Jeremy-Grant-icon.jpg",
+    "Christian Reza": "/v/assets/Christian-Reza-icon.jpg",
+    "Scott Stornetta": "/v/assets/Scott-Stornetta-icon.jpg",
+    "Alan Fuller": "/v/assets/Alan-Fuller-icon.jpg",
+    "Scott Perry": "/v/assets/Scott-Perry-icon.jpg",
+    "Timothy Ruff": "/v/assets/Timothy-Ruff-icon.jpg",
+    "Thomas Mayfield": "/v/assets/Thomas-Mayfield-icon.jpg",
+    "Michael Proper": "/v/assets/Michael-Proper-icon.jpg",
+    "Steve McCown": "/v/assets/Steve-McCown-icon.jpg",
+    "Simon Wood": "/v/assets/Simon-Wood-icon.jpg"
   },
   "videos": [
     {
