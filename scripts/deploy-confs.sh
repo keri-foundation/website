@@ -33,11 +33,11 @@ Usage: scripts/deploy-confs.sh [options] <command>...
 Commands (run in the order given):
   list            Show galleries: v/confs/<ORG>/<YEAR>/<month>/ (as ORG/YEAR/month) and v/sessions/<YEAR>/<month>/ (as sessions/YEAR/month)
   subtitles       Copy curated .srt files from scripts/subtitle-sources.tsv (no-op when that file has no sources; edit SRTs in place under the gallery)
-  landing-pages   Copy the shared template into every gallery and stamp social meta, header, transcript links, and optional talk summaries from index.json. Also write v/index.html, v/confs/index.html, and v/sessions/index.html from the overview template
+  landing-pages   Copy the shared template into every gallery and stamp social meta, header, transcript links, and optional talk summaries from index.json. Also write v/index.html, v/confs/index.html, v/sessions/index.html, and v/speakers/index.html from the overview template
   audio           Write a spoken-word MP3 beside each gallery MP4 when that MP3 does not exist yet
   transcripts     Regenerate the static transcript HTML pages from the .srt files (a sibling .md summary is included when present)
   pdfs            Build concatenated transcript PDFs under each gallery's transcripts/pdf/ (a sibling .md summary opens that talk's chapter when present)
-  sitemap         Write v/sitemap.xml (overviews, galleries, transcript HTML)
+  sitemap         Write v/sitemap.xml (overviews, speakers, galleries, transcript HTML)
   verify          Check every file referenced by each index.json exists locally
   unused          List gallery files that nothing on the gallery page references
   verify-videos   Optional gallery MP4 encode checks against VIDEO_SUBMISSION_GUIDE.md (not part of build/deploy; needs ffprobe)
@@ -181,8 +181,9 @@ step_subtitles() {
 # Page copy stays in each gallery's index.json. index.html is generated from the
 # template (social meta, brand chrome, header, and transcript nav links stamped per gallery) — do not edit
 # gallery index.html files by hand.
-# The same step writes confs/index.html and vids/index.html from overview.html,
-# using each tree's overview.json plus the gallery index.json files.
+# The same step writes v/index.html, v/confs/index.html, v/sessions/index.html,
+# and v/speakers/index.html from overview.html (gallery overviews use each
+# tree's overview.json; speakers are built from every gallery index.json).
 step_landing_pages() {
     echo "── Landing pages (template → galleries)"
     run_node "$SCRIPT_DIR/confs.mjs" landing-pages $(dry_flag)
@@ -342,7 +343,7 @@ step_push() {
             exit 1
         fi
     done
-    [ "$DRY_RUN" -eq 1 ] || ssh "$REMOTE_HOST" "mkdir -p '$REMOTE_ROOT/v/confs' '$REMOTE_ROOT/v/sessions' '$REMOTE_ROOT/v/assets'"
+    [ "$DRY_RUN" -eq 1 ] || ssh "$REMOTE_HOST" "mkdir -p '$REMOTE_ROOT/v/confs' '$REMOTE_ROOT/v/sessions' '$REMOTE_ROOT/v/speakers' '$REMOTE_ROOT/v/assets'"
     rsync "${ht_rsync[@]}" "$SITE_ROOT/.htaccess" "$REMOTE_HOST:$REMOTE_ROOT/.htaccess"
     rsync "${ht_rsync[@]}" "$SITE_ROOT/robots.txt" "$REMOTE_HOST:$REMOTE_ROOT/robots.txt"
     rsync "${ht_rsync[@]}" "$V/sitemap.xml" "$REMOTE_HOST:$REMOTE_ROOT/v/sitemap.xml"
@@ -352,11 +353,11 @@ step_push() {
         rsync "${ht_rsync[@]}" --delete "$V/assets/" "$REMOTE_HOST:$REMOTE_ROOT/v/assets/"
     fi
 
-    echo "── Directory indexes (v/, v/confs/, v/sessions/ overview HTML, plus PHP for bare subdirs)"
+    echo "── Directory indexes (v/, v/confs/, v/sessions/, v/speakers/ overview HTML, plus PHP for bare subdirs)"
     local tree_index_rsync=(-av --human-readable)
     [ "$DRY_RUN" -eq 1 ] && tree_index_rsync+=(--dry-run)
     local overview
-        for overview in "$V/index.html" "$V/search.json" "$CONFS/index.html" "$SESSIONS/index.html"; do
+    for overview in "$V/index.html" "$V/search.json" "$CONFS/index.html" "$SESSIONS/index.html" "$V/speakers/index.html"; do
         if [ ! -f "$overview" ]; then
             echo "Missing $overview — run landing-pages first" >&2
             exit 1
@@ -377,6 +378,9 @@ step_push() {
         "$SESSIONS/index.php" \
         "$SESSIONS/index.html" \
         "$REMOTE_HOST:$REMOTE_ROOT/v/sessions/"
+    rsync "${tree_index_rsync[@]}" \
+        "$V/speakers/index.html" \
+        "$REMOTE_HOST:$REMOTE_ROOT/v/speakers/"
     # Drop leftovers: per-tree sitemaps (replaced by v/sitemap.xml; v/sessions/ is
     # mirrored with --delete, v/confs/ is not) and the earlier HEADER.html /
     # AutoIndexUri approach.
