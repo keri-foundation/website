@@ -404,8 +404,10 @@ function ariaCurrentForHref(href, pageUrl) {
 
 const NAV_LABEL_KF_HOME = "KF Home";
 const NAV_LABEL_VIDEOS_HOME = "Videos Home";
+const NAV_LABEL_SPEAKERS = "Speakers";
 const NAV_LABEL_CONFERENCE_VIDEOS = "Conference videos";
 const NAV_LABEL_OTHER_VIDEOS = "Other videos";
+const SPEAKER_PLACEHOLDERS = new Set(["Legislative Panel", "Speaker Name"]);
 
 function galleryBreadcrumbs(galleryId, page) {
   const crumbs = [{ label: NAV_LABEL_VIDEOS_HOME, href: "/v/" }];
@@ -427,6 +429,7 @@ function overviewBreadcrumbs(scope) {
   const crumbs = [{ label: NAV_LABEL_VIDEOS_HOME, href: "/v/" }];
   if (scope === "confs") crumbs.push({ label: NAV_LABEL_CONFERENCE_VIDEOS, href: "/v/confs/", current: true });
   else if (scope === "sessions") crumbs.push({ label: NAV_LABEL_OTHER_VIDEOS, href: "/v/sessions/", current: true });
+  else if (scope === "speakers") crumbs.push({ label: NAV_LABEL_SPEAKERS, href: "/v/speakers/", current: true });
   else crumbs[0].current = true;
   return crumbs;
 }
@@ -446,6 +449,7 @@ function activeNavSection(pageUrl, galleryId, scope) {
     return { section: isSessionsGallery(galleryId) ? "sessions" : "confs" };
   }
   const path = pathFromPageUrl(pageUrl);
+  if (scope === "speakers" || path === "/v/speakers") return { section: "speakers" };
   if (scope === "confs" || path === "/v/confs") return { section: "confs" };
   if (scope === "sessions" || path === "/v/sessions") return { section: "sessions" };
   return { section: "" };
@@ -602,6 +606,7 @@ function renderSiteNavHtml({ page, pageUrl, galleryId, scope, confs, sessions, d
   const primary = [];
   primary.push(renderPrimaryNavLink({ label: NAV_LABEL_KF_HOME, href: "/" }, pageUrl));
   primary.push(renderPrimaryNavLink({ label: NAV_LABEL_VIDEOS_HOME, href: "/v/" }, pageUrl));
+  primary.push(renderPrimaryNavLink({ label: NAV_LABEL_SPEAKERS, href: "/v/speakers/" }, pageUrl));
   primary.push(
     `<button type="button" id="vNavTriggerConfs" class="${navTriggerClass("confs", active)}" data-panel="confs" aria-expanded="false" aria-controls="vNavPanelConfs" aria-haspopup="true">${NAV_LABEL_CONFERENCE_VIDEOS}</button>`
   );
@@ -1650,6 +1655,144 @@ async function cmdOverviewPages(opts) {
   );
 }
 
+function speakerIconAssetExists(href) {
+  if (!href || !href.startsWith("/v/assets/") || href.includes("..")) return false;
+  return existsSync(join(SITE_ROOT, href.slice(1)));
+}
+
+/** Prefer stamped speakerPhotos icon URLs; else a conventional /v/assets/{Slug}-icon.jpg. */
+function resolveSpeakerIcon(name, photos) {
+  const fromPhotos = photos.get(name);
+  if (fromPhotos && speakerIconAssetExists(fromPhotos)) return fromPhotos;
+  const slug = String(name)
+    .replace(/['’]/g, "")
+    .replace(/\./g, "")
+    .replace(/\s+/g, "-");
+  const candidate = `/v/assets/${slug}-icon.jpg`;
+  if (speakerIconAssetExists(candidate)) return candidate;
+  return "";
+}
+
+async function buildSpeakersDirectory() {
+  const counts = new Map();
+  const photos = new Map();
+  for (const id of await findConferences()) {
+    const config = await loadConfig(id);
+    const galleryPhotos =
+      config.speakerPhotos && typeof config.speakerPhotos === "object" ? config.speakerPhotos : {};
+    for (const [name, url] of Object.entries(galleryPhotos)) {
+      if (!photos.has(name) && String(url || "").startsWith("/v/assets/") && String(url).endsWith("-icon.jpg")) {
+        photos.set(name, String(url));
+      }
+    }
+    for (const video of config.videos || []) {
+      for (const name of videoSpeakers(video)) {
+        if (SPEAKER_PLACEHOLDERS.has(name)) continue;
+        counts.set(name, (counts.get(name) || 0) + 1);
+      }
+    }
+  }
+  const speakers = [...counts.keys()].sort((a, b) =>
+    a.localeCompare(b, "en", { sensitivity: "base" })
+  );
+  return speakers.map((name) => ({
+    name,
+    count: counts.get(name) || 0,
+    icon: resolveSpeakerIcon(name, photos),
+  }));
+}
+
+function renderSpeakerDirectory(speakers) {
+  if (!speakers.length) return "";
+  const cards = speakers
+    .map((speaker) => {
+      const href = `/v/?speaker=${encodeURIComponent(speaker.name)}`;
+      const countLabel = speaker.count === 1 ? "1 talk" : `${speaker.count} talks`;
+      const media = speaker.icon
+        ? `<img class="speaker-card-icon" src="${escapeAttr(speaker.icon)}" alt="" loading="lazy" decoding="async">`
+        : `<span class="speaker-card-fallback" aria-hidden="true">${escapeText(
+            speaker.name.trim().charAt(0).toUpperCase() || "?"
+          )}</span>`;
+      return `                <a class="speaker-card" href="${escapeAttr(href)}">
+                    ${media}
+                    <span class="speaker-card-name">${escapeText(speaker.name)}</span>
+                    <span class="speaker-card-count">${escapeText(countLabel)}</span>
+                </a>`;
+    })
+    .join("\n");
+  return `            <div class="speaker-directory" id="speakerDirectory">
+${cards}
+            </div>
+`;
+}
+
+async function cmdSpeakersPage(opts) {
+  if (!existsSync(OVERVIEW_TEMPLATE)) {
+    throw new Error(`Missing template: ${OVERVIEW_TEMPLATE}`);
+  }
+  const templateHtml = await readFile(OVERVIEW_TEMPLATE, "utf8");
+  for (const marker of [
+    GALLERY_HEADER_MARKER,
+    OVERVIEW_INTRO_MARKER,
+    OVERVIEW_CATALOG_MARKER,
+    OVERVIEW_EVENTS_MARKER,
+    OVERVIEW_FOOTER_MARKER,
+    V_SITE_NAV_MARKER,
+  ]) {
+    if (!templateHtml.includes(marker)) {
+      throw new Error(`speakers: template missing marker ${marker}`);
+    }
+  }
+  const brand = loadBrand();
+  const pageCopy = {
+    title: "Speakers",
+    heading: "Speakers",
+    headingHref: "/v/speakers/",
+    subtitle: "People who appear in KERI Foundation videos. Open a name to see their talks.",
+    footer: brand.footerFallback || "KERI Foundation • Videos",
+  };
+  const url = `${SITE_URL}/v/speakers/`;
+  const speakers = await buildSpeakersDirectory();
+  const directoryHtml = renderSpeakerDirectory(speakers);
+  const navCatalog = await buildSiteNavCatalog();
+  const html = stampSiteNav(
+    stampGalleryHeader(
+      stampLandingMeta(templateHtml, {
+        title: pageCopy.title,
+        description: pageCopy.subtitle,
+        url,
+        brand,
+      }),
+      pageCopy,
+      url
+    ),
+    { page: pageCopy, pageUrl: url, scope: "speakers", brand, catalog: navCatalog }
+  )
+    .replace(OVERVIEW_INTRO_MARKER, "")
+    .replace(OVERVIEW_CATALOG_MARKER, () => directoryHtml)
+    .replace(OVERVIEW_EVENTS_MARKER, "")
+    .replace(OVERVIEW_FOOTER_MARKER, () => escapeText(pageCopy.footer || ""));
+  const dest = join(V_ROOT, "speakers", "index.html");
+  const label = "v/speakers/index.html";
+  let previous = null;
+  try {
+    previous = await readFile(dest, "utf8");
+  } catch {
+    previous = null;
+  }
+  if (previous === html) {
+    console.log(`unchanged ${label}`);
+    return;
+  }
+  if (opts.dryRun) {
+    console.log(`[dry-run] would update ${label} (${speakers.length} speakers)`);
+    return;
+  }
+  await mkdir(dirname(dest), { recursive: true });
+  await writeFile(dest, html, "utf8");
+  console.log(`updated  ${label} (${speakers.length} speakers)`);
+}
+
 const toPosix = (p) => p.split(sep).join("/");
 
 async function isDir(p) {
@@ -2629,6 +2772,7 @@ async function sitemapEntries() {
   };
 
   for (const page of OVERVIEW_PAGES) await addFile(`${page.urlPath}index.html`);
+  await addFile("v/speakers/index.html");
   for (const id of await findConferences()) {
     await addFile(`${galleryPrefix(id)}/index.html`);
     const config = await loadConfig(id);
@@ -2742,6 +2886,7 @@ async function main() {
     case "landing-pages":
       await cmdLandingPages(opts);
       await cmdOverviewPages(opts);
+      await cmdSpeakersPage(opts);
       break;
     case "sync-subtitles":
       await cmdSyncSubtitles(opts);

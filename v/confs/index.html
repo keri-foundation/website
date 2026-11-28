@@ -824,6 +824,70 @@
             padding: 0 2px;
         }
 
+        .speaker-directory {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+            gap: 16px 12px;
+            margin: 0 0 28px;
+        }
+
+        .speaker-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 10px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 8px;
+            background: var(--panel-bg);
+            border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+            min-height: 100%;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .speaker-card:hover {
+            background: var(--hover);
+            border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+        }
+
+        .speaker-card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .speaker-card-icon,
+        .speaker-card-fallback {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: color-mix(in srgb, var(--ink) 8%, var(--stone));
+        }
+
+        .speaker-card-fallback {
+            display: grid;
+            place-items: center;
+            font-family: var(--heading-font);
+            font-weight: 800;
+            font-size: 1.75rem;
+            color: var(--muted);
+        }
+
+        .speaker-card-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+
+        .speaker-card-count {
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.2;
+        }
+
         .watch-lists {
             margin: 0 0 16px;
             padding: 0 0 16px;
@@ -1490,7 +1554,7 @@
     <button type="button" class="v-site-nav-mobile-toggle" id="vNavMobileToggle" aria-expanded="false" aria-controls="vSiteNavBody">Menu</button>
     <div class="v-site-nav-body" id="vSiteNavBody">
       <div class="v-site-nav-bar">
-        <div class="v-site-nav-primary"><a href="/">KF Home</a><a href="/v/">Videos Home</a><button type="button" id="vNavTriggerConfs" class="v-site-nav-trigger is-active" data-panel="confs" aria-expanded="false" aria-controls="vNavPanelConfs" aria-haspopup="true">Conference videos</button><button type="button" id="vNavTriggerSessions" class="v-site-nav-trigger" data-panel="sessions" aria-expanded="false" aria-controls="vNavPanelSessions" aria-haspopup="true">Other videos</button></div>
+        <div class="v-site-nav-primary"><a href="/">KF Home</a><a href="/v/">Videos Home</a><a href="/v/speakers/">Speakers</a><button type="button" id="vNavTriggerConfs" class="v-site-nav-trigger is-active" data-panel="confs" aria-expanded="false" aria-controls="vNavPanelConfs" aria-haspopup="true">Conference videos</button><button type="button" id="vNavTriggerSessions" class="v-site-nav-trigger" data-panel="sessions" aria-expanded="false" aria-controls="vNavPanelSessions" aria-haspopup="true">Other videos</button></div>
       </div>
       <div class="v-site-nav-panels">
         <div class="v-site-nav-panel" id="vNavPanelConfs" data-panel="confs" role="region" aria-labelledby="vNavTriggerConfs" hidden><a class="v-site-nav-link v-site-nav-index" href="/v/confs/" aria-current="page">Conference index</a><span class="v-site-nav-group-label">2026</span><a class="v-site-nav-link" href="/v/confs/KERI/2026/nov/">KERI Mini Conference November 2026</a><a class="v-site-nav-link" href="/v/confs/SEDI/2026/nov/">State Endorsed Digital Identity Summit (SEDI) 2026</a><a class="v-site-nav-link" href="/v/confs/KERI/2026/apr/">KERI Conference April 2026</a><span class="v-site-nav-group-label">2025</span><a class="v-site-nav-link" href="/v/confs/SEDI/2025/nov/">State Endorsed Digital Identity Summit (SEDI) 2025</a></div>
