@@ -662,15 +662,16 @@
             margin: 0 0 28px;
         }
 
-        .talk-catalog-hint {
-            margin: -6px 0 14px;
-            color: var(--muted);
-            font-size: 0.98rem;
-            line-height: 1.45;
+        .talk-browse {
+            margin: 0 0 22px;
+            padding: 18px 20px 16px;
+            background: var(--panel-bg);
+            border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+            border-radius: 8px;
         }
 
         .transcript-search {
-            margin: 0 0 18px;
+            margin: 0 0 14px;
             padding: 12px 14px;
             background: color-mix(in srgb, var(--accent) 12%, var(--panel-bg));
             border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
@@ -818,11 +819,9 @@
         }
 
         .watch-lists {
-            margin: 0 0 22px;
-            padding: 18px 20px 16px;
-            background: var(--panel-bg);
-            border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-            border-radius: 8px;
+            margin: 0 0 16px;
+            padding: 0 0 16px;
+            border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
             text-align: center;
         }
 
@@ -956,7 +955,7 @@
             display: grid;
             grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
             gap: 12px;
-            margin-bottom: 12px;
+            margin: 0 0 14px;
         }
 
         .talk-filters.has-kind {
@@ -996,7 +995,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px 16px;
-            margin-bottom: 12px;
+            margin: 0;
         }
 
         .talk-catalog-status {
@@ -1494,18 +1493,17 @@
 
         <main id="mainContent">
             
-                        <section class="talk-catalog" id="talkCatalog" aria-labelledby="talkCatalogHeading">
-                <h2 class="overview-section-title" id="talkCatalogHeading">All talks and interviews</h2>
-                <p class="talk-catalog-hint" id="talkCatalogHint">Talks from the same event are grouped. Title filter is simple string matching. Filter by title, speaker, event, or date. A title opens that talk on its existing page.</p>
-                <search class="talk-filters has-kind" aria-label="Filter talks">
-                    <div class="talk-filter talk-filter-query">
-                        <label for="talkQuery">Title</label>
-                        <input type="search" id="talkQuery" name="q" placeholder="Search titles…" autocomplete="off" spellcheck="false" enterkeyhint="search">
-                    </div>
-                    <div class="talk-filter">
-                        <label for="talkSpeaker">Speaker</label>
-                        <select id="talkSpeaker" name="speaker">
-                        <option value="">All speakers</option>
+                        <section class="talk-catalog" id="talkCatalog" aria-label="Talks">
+                <div class="talk-browse">
+                    <search class="talk-filters has-kind" aria-label="Filter talks">
+                        <div class="talk-filter talk-filter-query">
+                            <label for="talkQuery">Title</label>
+                            <input type="search" id="talkQuery" name="q" placeholder="Search titles…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+                        </div>
+                        <div class="talk-filter">
+                            <label for="talkSpeaker">Speaker</label>
+                            <select id="talkSpeaker" name="speaker">
+                            <option value="">All speakers</option>
                         <option value="Alan Davies">Alan Davies</option>
                         <option value="Alan Fuller">Alan Fuller</option>
                         <option value="Ari Argoud">Ari Argoud</option>
@@ -1545,27 +1543,27 @@
                         <option value="Thomas Mayfield">Thomas Mayfield</option>
                         <option value="Timothy Ruff">Timothy Ruff</option>
                         <option value="Wayne Chang">Wayne Chang</option>
-                        </select>
-                    </div>
-                    <div class="talk-filter">
-                        <label for="talkEvent">Event</label>
-                        <select id="talkEvent" name="event">
-                        <option value="">All events</option>
+                            </select>
+                        </div>
+                        <div class="talk-filter">
+                            <label for="talkEvent">Event</label>
+                            <select id="talkEvent" name="event">
+                            <option value="">All events</option>
                         <option value="SEDI/2026/nov">State Endorsed Digital Identity Summit (SEDI) 2026</option>
                         <option value="KERI/2026/nov">KERI Mini Conference November 2026</option>
                         <option value="KERI/2026/apr">KERI Conference April 2026</option>
                         <option value="SEDI/2025/nov">State Endorsed Digital Identity Summit (SEDI) 2025</option>
-                        </select>
-                    </div>
-                    <div class="talk-filter">
-                        <label for="talkDate">Date</label>
-                        <select id="talkDate" name="date">
-                        <option value="">All dates</option>
+                            </select>
+                        </div>
+                        <div class="talk-filter">
+                            <label for="talkDate">Date</label>
+                            <select id="talkDate" name="date">
+                            <option value="">All dates</option>
                         <option value="2026-11">November 2026</option>
                         <option value="2026-04">April 2026</option>
                         <option value="2025-11">November 2025</option>
-                        </select>
-                    </div>
+                            </select>
+                        </div>
                     <div class="talk-filter">
                         <label for="talkKind">Kind</label>
                         <select id="talkKind" name="kind">
@@ -1575,10 +1573,11 @@
                         <option value="interview">Interviews</option>
                         </select>
                     </div>
-                </search>
-                <div class="talk-catalog-tools">
-                    <p class="talk-catalog-status" id="talkCatalogStatus" role="status" aria-live="polite">72 videos</p>
-                    <button type="button" class="talk-filters-clear" id="talkFiltersClear">Clear filters</button>
+                    </search>
+                    <div class="talk-catalog-tools">
+                        <p class="talk-catalog-status" id="talkCatalogStatus" role="status" aria-live="polite">72 videos</p>
+                        <button type="button" class="talk-filters-clear" id="talkFiltersClear">Clear filters</button>
+                    </div>
                 </div>
                 <div class="talk-groups" id="talkGroups">
                 <section class="talk-event" data-event="SEDI/2026/nov" aria-labelledby="talkEventTitle0">
@@ -2338,8 +2337,7 @@
             const eventSelect = document.getElementById('talkEvent');
             const dateSelect = document.getElementById('talkDate');
             const kindSelect = document.getElementById('talkKind');
-            const heading = document.getElementById('talkCatalogHeading');
-            const hint = document.getElementById('talkCatalogHint');
+            const watchHint = document.getElementById('watchListsHint');
             const groupsEl = document.getElementById('talkGroups');
             const flatList = document.getElementById('talkFlatList');
             const groups = Array.from(root.querySelectorAll('.talk-event'));
@@ -2349,8 +2347,7 @@
             const clearBtn = document.getElementById('talkFiltersClear');
             const listButtons = Array.from(root.querySelectorAll('#watchLists [data-list]'));
             const params = new URLSearchParams(window.location.search);
-            const defaultHeading = heading ? heading.textContent : '';
-            const defaultHint = hint ? hint.textContent : '';
+            const defaultWatchHint = watchHint ? watchHint.textContent : '';
             const lists = new Map();
             listButtons.forEach((btn) => {
                 const id = btn.dataset.list || '';
@@ -2511,11 +2508,10 @@
                 });
                 const listButton = listButtons.find((btn) => (btn.dataset.list || '') === activeList);
                 const listLabel = listButton ? (listButton.dataset.label || activeList) : '';
-                if (heading) heading.textContent = activeList && listLabel ? listLabel : defaultHeading;
-                if (hint) {
-                    hint.textContent = activeList && listButton && listButton.dataset.description
-                        ? `${listButton.dataset.description} A title opens that talk on its existing page.`
-                        : defaultHint;
+                if (watchHint) {
+                    watchHint.textContent = activeList && listButton && listButton.dataset.description
+                        ? listButton.dataset.description
+                        : defaultWatchHint;
                 }
                 listButtons.forEach((btn) => {
                     btn.setAttribute('aria-pressed', String((btn.dataset.list || '') === activeList));

@@ -1150,14 +1150,6 @@ function isInterviewKind(kind) {
   return kind === "interview";
 }
 
-function catalogHeading(items) {
-  const interviews = items.some((item) => isInterviewKind(item.kind));
-  const talks = items.some((item) => !isInterviewKind(item.kind));
-  if (interviews && talks) return "All talks and interviews";
-  if (interviews) return "All interviews";
-  return "All talks";
-}
-
 /** Stable key for a talk on an overview: gallery id + title slug. */
 function talkKey(item) {
   return `${item.eventId}#${generateVideoId(item.title)}`;
@@ -1326,55 +1318,59 @@ ${optionList(kindOptions)}
                     </div>`
       : "";
   const count = items.length === 1 ? "1 video" : `${items.length} videos`;
+  const watchListsHtml = renderWatchLists(lists);
+  const sectionLabel = watchListsHtml
+    ? `aria-labelledby="watchListsLabel"`
+    : `aria-label="Talks"`;
   const transcriptSearch = options.transcriptSearch
-    ? `                <search class="transcript-search" aria-label="Search transcripts">
-                    <label for="transcriptQuery">Search transcripts</label>
-                    <input type="search" id="transcriptQuery" name="tq" placeholder="Search what was said…" autocomplete="off" spellcheck="false" enterkeyhint="search">
-                    <div class="transcript-search-options">
-                        <p class="transcript-search-hint">English transcript of every talk. Simple string matching — a result opens that moment.</p>
-                        <label class="transcript-match-case" for="transcriptMatchCase">
-                            <input type="checkbox" id="transcriptMatchCase" name="tc" value="1">
-                            Match case
-                        </label>
-                    </div>
-                    <p class="transcript-search-status" id="transcriptSearchStatus" role="status" aria-live="polite"></p>
-                    <div class="transcript-search-results" id="transcriptSearchResults"></div>
-                </search>
+    ? `                    <search class="transcript-search" aria-label="Search transcripts">
+                        <label for="transcriptQuery">Search transcripts</label>
+                        <input type="search" id="transcriptQuery" name="tq" placeholder="Search what was said…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+                        <div class="transcript-search-options">
+                            <p class="transcript-search-hint">English transcript of every talk. Simple string matching — a result opens that moment.</p>
+                            <label class="transcript-match-case" for="transcriptMatchCase">
+                                <input type="checkbox" id="transcriptMatchCase" name="tc" value="1">
+                                Match case
+                            </label>
+                        </div>
+                        <p class="transcript-search-status" id="transcriptSearchStatus" role="status" aria-live="polite"></p>
+                        <div class="transcript-search-results" id="transcriptSearchResults"></div>
+                    </search>
 `
     : "";
-  return `            <section class="talk-catalog" id="talkCatalog" aria-labelledby="talkCatalogHeading">
-${renderWatchLists(lists)}${transcriptSearch}                <h2 class="overview-section-title" id="talkCatalogHeading">${escapeText(catalogHeading(items))}</h2>
-                <p class="talk-catalog-hint" id="talkCatalogHint">Talks from the same event are grouped. Title filter is simple string matching. Filter by title, speaker, event, or date. A title opens that talk on its existing page.</p>
-                <search class="talk-filters${kindField ? " has-kind" : ""}" aria-label="Filter talks">
-                    <div class="talk-filter talk-filter-query">
-                        <label for="talkQuery">Title</label>
-                        <input type="search" id="talkQuery" name="q" placeholder="Search titles…" autocomplete="off" spellcheck="false" enterkeyhint="search">
-                    </div>
-                    <div class="talk-filter">
-                        <label for="talkSpeaker">Speaker</label>
-                        <select id="talkSpeaker" name="speaker">
-                        <option value="">All speakers</option>
+  return `            <section class="talk-catalog" id="talkCatalog" ${sectionLabel}>
+                <div class="talk-browse">
+${watchListsHtml}                    <search class="talk-filters${kindField ? " has-kind" : ""}" aria-label="Filter talks">
+                        <div class="talk-filter talk-filter-query">
+                            <label for="talkQuery">Title</label>
+                            <input type="search" id="talkQuery" name="q" placeholder="Search titles…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+                        </div>
+                        <div class="talk-filter">
+                            <label for="talkSpeaker">Speaker</label>
+                            <select id="talkSpeaker" name="speaker">
+                            <option value="">All speakers</option>
 ${optionList(speakers.map((name) => [name, name]))}
-                        </select>
-                    </div>
-                    <div class="talk-filter">
-                        <label for="talkEvent">Event</label>
-                        <select id="talkEvent" name="event">
-                        <option value="">All events</option>
+                            </select>
+                        </div>
+                        <div class="talk-filter">
+                            <label for="talkEvent">Event</label>
+                            <select id="talkEvent" name="event">
+                            <option value="">All events</option>
 ${optionList(events)}
-                        </select>
-                    </div>
-                    <div class="talk-filter">
-                        <label for="talkDate">Date</label>
-                        <select id="talkDate" name="date">
-                        <option value="">All dates</option>
+                            </select>
+                        </div>
+                        <div class="talk-filter">
+                            <label for="talkDate">Date</label>
+                            <select id="talkDate" name="date">
+                            <option value="">All dates</option>
 ${optionList(dates)}
-                        </select>
-                    </div>${kindField}
-                </search>
-                <div class="talk-catalog-tools">
-                    <p class="talk-catalog-status" id="talkCatalogStatus" role="status" aria-live="polite">${count}</p>
-                    <button type="button" class="talk-filters-clear" id="talkFiltersClear">Clear filters</button>
+                            </select>
+                        </div>${kindField}
+                    </search>
+${transcriptSearch}                    <div class="talk-catalog-tools">
+                        <p class="talk-catalog-status" id="talkCatalogStatus" role="status" aria-live="polite">${count}</p>
+                        <button type="button" class="talk-filters-clear" id="talkFiltersClear">Clear filters</button>
+                    </div>
                 </div>
                 <div class="talk-groups" id="talkGroups">
 ${renderTalkGroups(items)}
