@@ -2722,7 +2722,7 @@ html.ios-native-fullscreen .promo-player video::cue {
 }
 
 /* Idle cards: hide chrome so speaker posters/collages read clearly.
-   Click-to-play and "Watch full screen" still work. */
+   Click-to-play and "Watch video" still work. */
 .video-thumbnail .plyr--stopped .plyr__overlay-controls,
 .video-thumbnail .plyr--stopped .plyr__control--overlaid,
 .video-thumbnail .plyr--stopped .plyr__controls {

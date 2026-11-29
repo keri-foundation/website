@@ -2796,7 +2796,7 @@
         }
 
         /* Idle cards: hide chrome so speaker posters/collages read clearly.
-           Click-to-play and "Watch full screen" still work. */
+           Click-to-play and "Watch video" still work. */
         .video-thumbnail .plyr--stopped .plyr__overlay-controls,
         .video-thumbnail .plyr--stopped .plyr__control--overlaid,
         .video-thumbnail .plyr--stopped .plyr__controls {
@@ -7816,7 +7816,7 @@
                 videoModalOverlay.hidden = false;
                 document.body.style.overflow = 'hidden';
                 syncModalPanelLayout();
-                // Push when this talk was not already the modal URL (Watch full screen, another talk).
+                // Push when this talk was not already the modal URL (Watch video, another talk).
                 // Replace when the address bar already opened this modal (shared link, Back/Forward).
                 updateVideoUrlForModal(modalVideoId, time, hasClipEnd ? endTime : null, {
                     push: modalHashVideoId() !== modalVideoId
@@ -9001,8 +9001,8 @@
                         const modalBtn = document.createElement('button');
                         modalBtn.type = 'button';
                         modalBtn.className = 'open-video-modal-btn';
-                        modalBtn.setAttribute('aria-label', `Watch ${video.title} full screen`);
-                        modalBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Watch full screen';
+                        modalBtn.setAttribute('aria-label', `Watch ${video.title}`);
+                        modalBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Watch video';
                         modalBtn.addEventListener('click', (e) => {
                             e.stopPropagation();
                             openVideoModal(video, readClock(video.path));
