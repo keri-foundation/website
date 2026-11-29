@@ -1028,6 +1028,22 @@ function videoPosterUrl(config, id, video) {
   return "";
 }
 
+function speakerThumbUrls(config, id, video, limit = 3) {
+  const photos = config.speakerPhotos && typeof config.speakerPhotos === "object" ? config.speakerPhotos : {};
+  const seen = new Set();
+  const urls = [];
+  for (const name of videoSpeakers(video)) {
+    const raw = photos[name];
+    if (!raw) continue;
+    const url = resolveGalleryAsset(id, raw);
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    urls.push(url);
+    if (urls.length >= limit) break;
+  }
+  return urls;
+}
+
 function filenameToSearchText(path) {
   const stem = String(path || "").split("/").pop() || "";
   return stem
@@ -1136,6 +1152,7 @@ function talksForGallery(config, id) {
       href,
       talkHref: `${href}#${generateVideoId(title)}`,
       poster: videoPosterUrl(config, id, video),
+      thumbs: speakerThumbUrls(config, id, video),
       whenKey,
       whenValue: `${year}-${String(month).padStart(2, "0")}`,
       whenLabel,
@@ -1247,9 +1264,7 @@ function renderTalkRow(item) {
     ? `<span class="talk-row-duration">${escapeText(item.duration)}</span>`
     : "";
   const eventHtml = `<a class="talk-row-event" href="${escapeAttr(item.href)}">${escapeText(item.event)}</a>`;
-  const thumb = item.poster
-    ? `<a class="talk-row-thumb" href="${escapeAttr(item.talkHref)}" tabindex="-1" aria-hidden="true"><img src="${escapeAttr(item.poster)}" alt="" loading="lazy" decoding="async"></a>`
-    : `<a class="talk-row-thumb talk-row-thumb-fallback" href="${escapeAttr(item.talkHref)}" tabindex="-1" aria-hidden="true"><span></span></a>`;
+  const thumb = renderTalkThumb(item);
   return `                        <li class="talk-row" data-key="${escapeAttr(talkKey(item))}" data-speakers="${escapeAttr(item.speakers.join("|"))}" data-event="${escapeAttr(item.eventId)}" data-when="${escapeAttr(item.whenValue)}" data-kind="${escapeAttr(item.kind)}" data-search="${escapeAttr(search)}">
                             ${thumb}
                             <div class="talk-row-body">
@@ -1257,6 +1272,27 @@ function renderTalkRow(item) {
                                 <p class="talk-row-meta">${speakerHtml}<span>${escapeText(item.dateLabel)}</span>${sessionHtml}${eventHtml}${kindHtml}${durationHtml}</p>
                             </div>
                         </li>`;
+}
+
+function renderTalkThumb(item) {
+  const href = escapeAttr(item.talkHref);
+  const count = Array.isArray(item.speakers) ? item.speakers.length : 0;
+  if (count > 3) {
+    return `<a class="talk-row-thumb talk-row-thumb-stack talk-row-thumb-stack--group" href="${href}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="10" fill="currentColor" opacity="0.92"/><circle cx="42" cy="24" r="9" fill="currentColor" opacity="0.78"/><path d="M10 50c0-7.732 6.268-14 14-14h4c7.732 0 14 6.268 14 14v2H10z" fill="currentColor" opacity="0.92"/><path d="M34 52c0-6.075 4.925-11 11-11h1c4.971 0 9 4.029 9 9v2H34z" fill="currentColor" opacity="0.72"/></svg></a>`;
+  }
+  if (count >= 2 && Array.isArray(item.thumbs) && item.thumbs.length === count) {
+    const imgs = item.thumbs
+      .map(
+        (src) =>
+          `<img src="${escapeAttr(src)}" alt="" loading="lazy" decoding="async">`
+      )
+      .join("");
+    return `<a class="talk-row-thumb talk-row-thumb-stack talk-row-thumb-stack--count-${count}" href="${href}" tabindex="-1" aria-hidden="true">${imgs}</a>`;
+  }
+  if (item.poster) {
+    return `<a class="talk-row-thumb" href="${href}" tabindex="-1" aria-hidden="true"><img src="${escapeAttr(item.poster)}" alt="" loading="lazy" decoding="async"></a>`;
+  }
+  return `<a class="talk-row-thumb talk-row-thumb-fallback" href="${href}" tabindex="-1" aria-hidden="true"><span></span></a>`;
 }
 
 function renderTalkGroups(items) {

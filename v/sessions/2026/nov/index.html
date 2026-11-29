@@ -1443,6 +1443,56 @@
             transform: scale(1.04);
         }
 
+        .speaker-collage-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: var(--media-tone);
+        }
+
+        .top-clip-speaker-collage,
+        .speaker-collage-wrap {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            overflow: hidden;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--stone) 82%, white), color-mix(in srgb, var(--panel) 86%, black 6%));
+            isolation: isolate;
+        }
+
+        .top-clip-speaker-collage {
+            transition: transform 0.3s;
+        }
+
+        .top-clip-card:hover .top-clip-speaker-collage {
+            transform: scale(1.04);
+        }
+
+        .top-clip-speaker-collage--count-2,
+        .speaker-collage-wrap--count-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .top-clip-speaker-collage--count-3,
+        .speaker-collage-wrap--count-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .top-clip-speaker-collage--group,
+        .speaker-collage-wrap--group {
+            place-items: center;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, white), color-mix(in srgb, var(--ink) 10%, white));
+            color: color-mix(in srgb, var(--ink) 72%, white);
+        }
+
+        .top-clip-speaker-collage--group svg,
+        .speaker-collage-wrap--group svg {
+            width: min(42%, 7rem);
+            height: auto;
+            opacity: 0.92;
+            filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--ink) 18%, transparent));
+        }
+
         .top-clip-scrim {
             position: absolute;
             inset: 0;
@@ -2900,6 +2950,21 @@
         .promo-player .plyr:not(.plyr--stopped) .video-poster-filter-wrap {
             opacity: 0;
             visibility: hidden;
+        }
+
+        .speaker-collage-wrap {
+            z-index: 1;
+            pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .video-thumbnail:has(.plyr:not(.plyr--stopped)) .speaker-collage-wrap {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .video-card:hover .speaker-collage-image {
+            filter: none;
         }
 
         .video-info {
@@ -4527,9 +4592,67 @@
                 return stem.replace(/[^\p{L}\p{N}'’]+/gu, ' ').replace(/\s+/g, ' ').trim();
             }
 
+
+            const MULTI_SPEAKER_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="10" fill="currentColor" opacity="0.92"/><circle cx="42" cy="24" r="9" fill="currentColor" opacity="0.78"/><path d="M10 50c0-7.732 6.268-14 14-14h4c7.732 0 14 6.268 14 14v2H10z" fill="currentColor" opacity="0.92"/><path d="M34 52c0-6.075 4.925-11 11-11h1c4.971 0 9 4.029 9 9v2H34z" fill="currentColor" opacity="0.72"/></svg>';
+
             function videoSpeakerNames(video) {
-                if (!Array.isArray(video.speakers)) return [];
+                if (!Array.isArray(video?.speakers)) return [];
                 return video.speakers.map((name) => String(name || '').trim()).filter(Boolean);
+            }
+
+            function speakerPhotoSources(video, limit = 3) {
+                const seen = new Set();
+                const sources = [];
+                videoSpeakerNames(video).forEach((name) => {
+                    const src = speakerPhotos[name];
+                    if (!src || seen.has(src)) return;
+                    seen.add(src);
+                    sources.push(src);
+                });
+                return sources.slice(0, limit);
+            }
+
+            function createSpeakerCollage(video, options = {}) {
+                const speakerNames = videoSpeakerNames(video);
+                if (speakerNames.length < 2) return null;
+
+                const className = options.className || 'speaker-collage-wrap';
+                const imageClassName = options.imageClassName || 'speaker-collage-image';
+                const count = Math.min(speakerNames.length, 4);
+                const collage = document.createElement('div');
+                collage.className = `${className} ${className}--count-${count}`;
+                collage.setAttribute('role', 'img');
+                collage.setAttribute(
+                    'aria-label',
+                    speakerNames.length > 3
+                        ? `Multiple speakers: ${speakerNames.join(', ')}`
+                        : `Speakers: ${speakerNames.join(', ')}`
+                );
+
+                if (speakerNames.length > 3) {
+                    collage.classList.add(`${className}--group`);
+                    collage.innerHTML = MULTI_SPEAKER_ICON_SVG;
+                    return collage;
+                }
+
+                const sources = speakerPhotoSources(video, 3);
+                if (sources.length !== speakerNames.length) return null;
+
+                sources.forEach((src) => {
+                    const img = document.createElement('img');
+                    img.className = imageClassName;
+                    img.src = src;
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    collage.appendChild(img);
+                });
+
+                return collage;
+            }
+
+            function getVideoPoster(video) {
+                return videoSpeakerNames(video).length > 1 && defaultPoster ? defaultPoster : getSpeakerPoster(video);
             }
 
             function getSpeakerPoster(video) {
@@ -8630,7 +8753,7 @@
 
                 const videoEl = document.createElement('video');
                 videoEl.controls = true;
-                videoEl.poster = getSpeakerPoster(video);
+                videoEl.poster = getVideoPoster(video);
                 videoEl.preload = 'none';
                 videoEl.controlsList = "nodownload";
                 videoEl.setAttribute('aria-label', `Video: ${video.title}`);
@@ -8644,6 +8767,8 @@
                 videoEl.appendChild(source);
                 thumbDiv.appendChild(videoEl);
                 initPlyrVideo(videoEl);
+                const speakerCollage = createSpeakerCollage(video);
+                if (speakerCollage) thumbDiv.appendChild(speakerCollage);
                 card.appendChild(thumbDiv);
 
                 videoElementMap[video.path] = videoEl;
@@ -9192,12 +9317,19 @@
                         card.setAttribute('aria-label',
                             `Play clip ${index + 1}: ${clip.speaker} — ${clip.quote}`);
 
-                        const photo = document.createElement('img');
-                        photo.className = 'top-clip-photo';
-                        photo.src = getSpeakerPoster(video);
-                        photo.alt = '';
-                        photo.loading = 'lazy';
-                        photo.decoding = 'async';
+                        const photo = createSpeakerCollage(video, {
+                            className: 'top-clip-speaker-collage',
+                            imageClassName: 'speaker-collage-image'
+                        });
+                        if (!photo) {
+                            const fallbackPhoto = document.createElement('img');
+                            fallbackPhoto.className = 'top-clip-photo';
+                            fallbackPhoto.src = getSpeakerPoster(video);
+                            fallbackPhoto.alt = '';
+                            fallbackPhoto.loading = 'lazy';
+                            fallbackPhoto.decoding = 'async';
+                            card.appendChild(fallbackPhoto);
+                        }
 
                         const scrim = document.createElement('div');
                         scrim.className = 'top-clip-scrim';
@@ -9227,7 +9359,7 @@
                         meta.appendChild(speaker);
                         meta.appendChild(talk);
 
-                        card.appendChild(photo);
+                        if (photo) card.appendChild(photo);
                         card.appendChild(scrim);
                         card.appendChild(rank);
                         card.appendChild(duration);

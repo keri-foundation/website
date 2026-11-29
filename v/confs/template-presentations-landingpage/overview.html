@@ -1139,6 +1139,31 @@
             filter: var(--media-tone);
         }
 
+        .talk-row-thumb-stack {
+            display: grid;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--stone) 82%, white), color-mix(in srgb, var(--panel) 86%, black 6%));
+            isolation: isolate;
+        }
+
+        .talk-row-thumb-stack--count-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .talk-row-thumb-stack--count-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .talk-row-thumb-stack--group {
+            place-items: center;
+            color: color-mix(in srgb, var(--ink) 72%, white);
+            background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, white), color-mix(in srgb, var(--ink) 10%, white));
+        }
+
+        .talk-row-thumb-stack--group svg {
+            width: 54px;
+            height: 54px;
+        }
+
         .talk-row-thumb-fallback {
             display: block;
         }
