@@ -1211,8 +1211,11 @@ function renderWatchLists(lists) {
   return `                <div class="watch-lists" id="watchLists">
                     <h2 class="overview-section-title" id="watchListsLabel">Start here</h2>
                     <p class="watch-lists-hint" id="watchListsHint">Short, ordered selections for one audience. The address of this page keeps the selection, so you can send it.</p>
-                    <div class="watch-list-options" role="group" aria-labelledby="watchListsLabel">
+                    <div class="watch-list-scroller">
+                        <div class="watch-list-options" role="group" aria-labelledby="watchListsLabel">
 ${buttons}
+                        </div>
+                        <span class="watch-list-more" aria-hidden="true"></span>
                     </div>
                 </div>
 `;

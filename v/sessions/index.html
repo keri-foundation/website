@@ -1513,6 +1513,95 @@
                 font-size: 1.35rem;
             }
 
+            .watch-lists {
+                margin: 0 0 8px;
+                padding: 0 0 8px;
+                text-align: left;
+            }
+
+            .watch-lists .overview-section-title {
+                font-size: 0.95rem;
+                margin-bottom: 6px;
+            }
+
+            /* Hint is long prose for desktop; on phones the labels are enough. */
+            .watch-lists-hint {
+                display: none;
+            }
+
+            /* One compact scroll row instead of wrapping pills. */
+            .watch-list-scroller {
+                position: relative;
+            }
+
+            .watch-list-options {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                gap: 5px;
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                margin: 0 -4px;
+                padding: 0 4px 2px;
+            }
+
+            .watch-list-options::-webkit-scrollbar {
+                display: none;
+            }
+
+            .watch-list-options button {
+                flex: 0 0 auto;
+                margin: 0;
+                border-radius: 5px;
+                border-width: 1px;
+                padding: 5px 9px;
+                min-height: 0;
+                font-size: 0.75rem;
+                font-weight: 600;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+
+            /* Right-edge fade + chevron when more chips are off-screen. */
+            .watch-list-more {
+                position: absolute;
+                top: 0;
+                right: -1px;
+                bottom: 2px;
+                width: 2rem;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+                background: linear-gradient(
+                    to right,
+                    color-mix(in srgb, var(--panel-bg) 0%, transparent),
+                    var(--panel-bg) 70%
+                );
+            }
+
+            .watch-list-more::after {
+                content: "";
+                position: absolute;
+                right: 5px;
+                top: 50%;
+                width: 0.45rem;
+                height: 0.45rem;
+                border-right: 2px solid var(--ink);
+                border-bottom: 2px solid var(--ink);
+                transform: translateY(-55%) rotate(-45deg);
+                opacity: 0.65;
+            }
+
+            .watch-list-scroller.can-scroll-more .watch-list-more {
+                opacity: 1;
+            }
+
+            .talk-browse {
+                padding: 12px 12px 12px;
+            }
+
             .talk-filters,
             .talk-filters.has-kind {
                 grid-template-columns: minmax(0, 1fr);
@@ -2168,6 +2257,7 @@
                 btn.addEventListener('click', () => {
                     activeList = btn.dataset.list || '';
                     applyFilters();
+                    btn.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
                 });
             });
             if (clearBtn) {
@@ -2182,6 +2272,24 @@
                     if (queryInput) queryInput.focus();
                 });
             }
+
+            const watchScroller = root.querySelector('.watch-list-scroller');
+            const watchOptions = root.querySelector('.watch-list-options');
+            function syncWatchListMore() {
+                if (!watchScroller || !watchOptions) return;
+                const slack = 2;
+                const more = watchOptions.scrollWidth - watchOptions.clientWidth - watchOptions.scrollLeft > slack;
+                watchScroller.classList.toggle('can-scroll-more', more);
+            }
+            if (watchOptions) {
+                watchOptions.addEventListener('scroll', syncWatchListMore, { passive: true });
+                window.addEventListener('resize', syncWatchListMore);
+                if (typeof ResizeObserver === 'function') {
+                    new ResizeObserver(syncWatchListMore).observe(watchOptions);
+                }
+                syncWatchListMore();
+            }
+
             applyFilters();
             initTranscriptSearch();
 
