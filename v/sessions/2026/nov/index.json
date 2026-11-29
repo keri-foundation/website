@@ -57,7 +57,7 @@
       "path": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-1.mp4",
       "duration": "19:07",
       "subtitle": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-1.srt",
-      "poster": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-1.jpg",
+      "poster": "/v/assets/Jaime-Caso-icon.jpg",
       "presentation": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-1.pdf"
     },
     {
@@ -70,7 +70,7 @@
       "path": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-2.mp4",
       "duration": "21:58",
       "subtitle": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-2.srt",
-      "poster": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-2.jpg"
+      "poster": "/v/assets/Roberto-C-Morano-icon.jpg"
     }
   ]
 }
