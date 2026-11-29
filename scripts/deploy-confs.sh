@@ -33,7 +33,7 @@ Usage: scripts/deploy-confs.sh [options] <command>...
 Commands (run in the order given):
   list            Show galleries: v/confs/<ORG>/<YEAR>/<month>/ (as ORG/YEAR/month) and v/sessions/<YEAR>/<month>/ (as sessions/YEAR/month)
   subtitles       Copy curated .srt files from scripts/subtitle-sources.tsv (no-op when that file has no sources; edit SRTs in place under the gallery)
-  landing-pages   Copy the shared template into every gallery and stamp social meta, header, transcript links, and optional talk summaries from index.json. Also write v/index.html, v/confs/index.html, v/sessions/index.html, and v/speakers/index.html from the overview template
+  landing-pages   Inline the template CSS/JS, copy the shared shell into every gallery, and stamp social meta, header, transcript links, and optional talk summaries from index.json. Also write v/index.html, v/confs/index.html, v/sessions/index.html, and v/speakers/index.html from the overview template
   audio           Write a spoken-word MP3 beside each gallery MP4 when that MP3 does not exist yet
   transcripts     Regenerate the static transcript HTML pages from the .srt files (a sibling .md summary is included when present)
   pdfs            Build concatenated transcript PDFs under each gallery's transcripts/pdf/ (a sibling .md summary opens that talk's chapter when present)
@@ -179,8 +179,8 @@ step_subtitles() {
 
 # Shared gallery shell: one template, stamped into every conference / vids gallery.
 # Page copy stays in each gallery's index.json. index.html is generated from the
-# template (social meta, brand chrome, header, and transcript nav links stamped per gallery) — do not edit
-# gallery index.html files by hand.
+# template (CSS/JS inlined, then social meta, brand chrome, header, and transcript
+# nav links stamped per gallery) — do not edit gallery index.html files by hand.
 # The same step writes v/index.html, v/confs/index.html, v/sessions/index.html,
 # and v/speakers/index.html from overview.html (gallery overviews use each
 # tree's overview.json; speakers are built from every gallery index.json).

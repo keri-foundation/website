@@ -18,9 +18,10 @@
  * --conf also accepts v/confs/..., v/sessions/..., and the old confs/... and vids/... forms.
  *
  * list            Print every gallery id that has an index.json.
- * landing-pages   Copy the shared template into every gallery and stamp title /
- *                 description / canonical URL into the social meta tags from that
- *                 gallery's index.json. Site name, icons, share image, wave, and
+ * landing-pages   Inline index.css / index.js (and overview.css / overview.js) into
+ *                 the shared HTML shells, copy the gallery shell into every gallery,
+ *                 and stamp title / description / canonical URL into the social
+ *                 meta tags from that gallery's index.json. Site name, icons, share image, wave, and
  *                 colors come from template-presentations-landingpage/brand.json
  *                 (a gallery index.json "brand" object overrides that gallery).
  *                 Also writes the page header into the HTML as real content.
@@ -101,9 +102,60 @@ const CONFS_ROOT = join(V_ROOT, "confs");
 const SESSIONS_ROOT = join(V_ROOT, "sessions");
 const SOURCES_FILE = join(SCRIPT_DIR, "subtitle-sources.tsv");
 const LEGACY_REDIRECTS_FILE = join(SCRIPT_DIR, "legacy-redirects.tsv");
-const LANDING_TEMPLATE = join(CONFS_ROOT, "template-presentations-landingpage", "index.html");
-const OVERVIEW_TEMPLATE = join(CONFS_ROOT, "template-presentations-landingpage", "overview.html");
+const LANDING_TEMPLATE_DIR = join(CONFS_ROOT, "template-presentations-landingpage");
+const LANDING_TEMPLATE = join(LANDING_TEMPLATE_DIR, "index.html");
+const OVERVIEW_TEMPLATE = join(LANDING_TEMPLATE_DIR, "overview.html");
 const SITE_URL = (process.env.SITE_URL || "https://keri.foundation").replace(/\/+$/, "");
+
+function isRemoteAsset(url) {
+  return /^(https?:)?\/\//i.test(url);
+}
+
+function indentEmbeddedAsset(source, spaces = 8) {
+  const pad = " ".repeat(spaces);
+  return source.split("\n").map((line) => (line.length ? pad + line : "")).join("\n");
+}
+
+function localTemplateAssetPath(templateDir, rel) {
+  if (!rel || rel.includes("\0") || rel.startsWith("/") || rel.split(/[\\/]/).includes("..")) {
+    throw new Error(`landing-pages: invalid local asset path ${rel}`);
+  }
+  return join(templateDir, rel);
+}
+
+/** Inline relative CSS/JS next to the template so generated pages stay self-contained. */
+async function embedLocalAssets(html, templateDir) {
+  let out = html;
+  const cssTags = [...out.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)">/gi)];
+  for (const match of cssTags) {
+    const href = match[1];
+    if (isRemoteAsset(href)) continue;
+    const abs = localTemplateAssetPath(templateDir, href);
+    if (!existsSync(abs)) throw new Error(`landing-pages: missing stylesheet ${abs}`);
+    const css = (await readFile(abs, "utf8")).replace(/\s+$/, "");
+    const cssBlock = `<style>\n${indentEmbeddedAsset(css)}\n    </style>`;
+    out = out.replace(match[0], () => cssBlock);
+  }
+  const jsTags = [...out.matchAll(/<script\s+src="([^"]+)"><\/script>/gi)];
+  for (const match of jsTags) {
+    const src = match[1];
+    if (isRemoteAsset(src)) continue;
+    const abs = localTemplateAssetPath(templateDir, src);
+    if (!existsSync(abs)) throw new Error(`landing-pages: missing script ${abs}`);
+    const js = (await readFile(abs, "utf8")).replace(/\s+$/, "");
+    const jsBlock = `<script>\n${indentEmbeddedAsset(js)}\n    </script>`;
+    out = out.replace(match[0], () => jsBlock);
+  }
+  return out;
+}
+
+async function loadTemplate(templatePath) {
+  if (!existsSync(templatePath)) {
+    throw new Error(`Missing template: ${templatePath}`);
+  }
+  const html = await readFile(templatePath, "utf8");
+  return embedLocalAssets(html, dirname(templatePath));
+}
 
 const ORG_RE = /^[A-Za-z][A-Za-z0-9_-]*$/;
 const YEAR_RE = /^\d{4}$/;
@@ -817,10 +869,7 @@ function stampLandingMeta(templateHtml, { title, description, url, brand }) {
 }
 
 async function cmdLandingPages(opts) {
-  if (!existsSync(LANDING_TEMPLATE)) {
-    throw new Error(`Missing template: ${LANDING_TEMPLATE}`);
-  }
-  const templateHtml = await readFile(LANDING_TEMPLATE, "utf8");
+  const templateHtml = await loadTemplate(LANDING_TEMPLATE);
   const siteBrand = loadBrand();
   if (!templateHtml.includes(SUBTITLE_LANG_MARKER)) {
     throw new Error("landing-pages: template missing DISCOVERED_SUBTITLE_LANGS marker");
@@ -1569,10 +1618,7 @@ async function writeTranscriptSearchIndex(ids, opts) {
 }
 
 async function cmdOverviewPages(opts) {
-  if (!existsSync(OVERVIEW_TEMPLATE)) {
-    throw new Error(`Missing template: ${OVERVIEW_TEMPLATE}`);
-  }
-  const templateHtml = await readFile(OVERVIEW_TEMPLATE, "utf8");
+  const templateHtml = await loadTemplate(OVERVIEW_TEMPLATE);
   if (!templateHtml.includes(GALLERY_HEADER_MARKER)) {
     throw new Error("overview: template missing gallery header marker");
   }
@@ -1766,10 +1812,7 @@ ${cards}
 }
 
 async function cmdSpeakersPage(opts) {
-  if (!existsSync(OVERVIEW_TEMPLATE)) {
-    throw new Error(`Missing template: ${OVERVIEW_TEMPLATE}`);
-  }
-  const templateHtml = await readFile(OVERVIEW_TEMPLATE, "utf8");
+  const templateHtml = await loadTemplate(OVERVIEW_TEMPLATE);
   for (const marker of [
     GALLERY_HEADER_MARKER,
     OVERVIEW_INTRO_MARKER,
@@ -1897,7 +1940,7 @@ async function loadConfig(id) {
   return JSON.parse(await readFile(join(galleryDir(id), "index.json"), "utf8"));
 }
 
-/** Same as generateVideoId() in index.html / generate-transcript-pages.mjs. */
+/** Same as generateVideoId() in index.js / generate-transcript-pages.mjs. */
 function generateVideoId(title) {
   return String(title || "")
     .toLowerCase()

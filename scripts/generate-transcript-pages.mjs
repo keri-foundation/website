@@ -17,7 +17,7 @@
  *   --config <path>   Gallery index.json (required). Media root = its directory.
  *   --dry-run         Print planned outputs without writing.
  *
- * Output layout (must match transcriptPagePath() in the gallery index.html):
+ * Output layout (must match transcriptPagePath() in the gallery index.js):
  *   - with "transcriptsDir": "transcripts/html" in index.json:
  *       subtitle "talks/foo.srt"      → transcripts/html/talks/<id>.html
  *       subtitle "interviews/foo.srt" → transcripts/html/interviews/<id>.html

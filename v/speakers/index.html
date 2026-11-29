@@ -2,13 +2,14 @@
 <html lang="en">
 <!--
   Shared overview of the media trees (v/, v/confs/, v/sessions/).
-  deploy-confs.sh landing-pages stamps this file into each tree root as
-  index.html. Page copy comes from that tree's overview.json. Site name,
-  icons, share image, wave, and colors come from brand.json beside the
-  gallery template. The talk inventory comes from every gallery index.json in
-  the tree. /v/confs/ and /v/sessions/ also get gallery cards; /v/ is the
-  filtered talk list only. Talk links stay the existing gallery URL plus the
-  title hash.
+  Styles live in overview.css and page script in overview.js. landing-pages
+  inlines both, then stamps this file into each tree root as index.html so
+  the published page stays self-contained.
+  Page copy comes from that tree's overview.json. Site name, icons, share
+  image, wave, and colors come from brand.json beside the gallery template.
+  The talk inventory comes from every gallery index.json in the tree.
+  /v/confs/ and /v/sessions/ also get gallery cards; /v/ is the filtered
+  talk list only. Talk links stay the existing gallery URL plus the title hash.
   Do not edit v/index.html, v/confs/index.html, or v/sessions/index.html by hand.
   Copy overview.json from this folder and tailor it beside each index.php.
 -->
@@ -1941,8 +1942,7 @@
                 window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
             });
         })();
-    </script>
-    <script>
+
         (function () {
             const nav = document.getElementById('vSiteNav');
             if (!nav) return;
@@ -2049,8 +2049,7 @@
             }
 
         })();
-    </script>
-    <script>
+
         (function () {
             const root = document.getElementById('talkCatalog');
             if (!root) return;

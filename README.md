@@ -211,18 +211,22 @@ v/confs/
 │       ├── html/talks/
 │       └── pdf/talks/
 └── template-presentations-landingpage/   shared gallery shell and overview template
-    ├── index.html                  gallery app, copied into every gallery on build
+    ├── index.html                  gallery markup (CSS/JS inlined at build)
+    ├── index.css                   gallery styles
+    ├── index.js                    gallery app
     ├── index.json                  example gallery config
     ├── brand.json                  site name, icons, share image, wave, and colors
-    ├── overview.html               overview shell for /v/, /v/confs/, and /v/sessions/
+    ├── overview.html               overview markup for /v/, /v/confs/, and /v/sessions/
+    ├── overview.css                overview styles
+    ├── overview.js                 overview page script
     └── overview.json               example overview config
 ```
 
 `index.json` → `transcriptsDir` (`transcripts/html`) tells both the gallery and the generator where HTML transcript pages live, for example `transcripts/html/talks/<video-id>.html`. Concatenated PDFs go under `transcripts/pdf/talks/`.
 
-`build` / `deploy` always copy `v/confs/template-presentations-landingpage/index.html` over each gallery’s `index.html` (conference and session galleries alike). Edit the template only; page copy and the header `nav` live in each gallery’s `index.json`. The top-left links (Home, All videos, Conference index, Other videos) come from `brand.json` → `galleryLinks`, the same on every gallery and on the three overviews. Talk, interview, and PDF links are added when those files exist under `transcripts/`. That copy step writes the page header and those links into the HTML, and stamps the rest of the site chrome from `v/confs/template-presentations-landingpage/brand.json` (name, icons, share image, wave, colors). A gallery may override that with its own `brand` object. See `v/confs/template-presentations-landingpage/index.json` for a full example shape. Paths in `brand.json` that start with `/` are site-root paths; the stamp turns icon and share-image URLs into absolute links with `SITE_URL`.
+`build` / `deploy` always copy `v/confs/template-presentations-landingpage/index.html` over each gallery’s `index.html` (conference and session galleries alike), inlining `index.css` and `index.js` so the published page stays self-contained. Edit the template files only; page copy and the header `nav` live in each gallery’s `index.json`. The top-left links (Home, All videos, Conference index, Other videos) come from `brand.json` → `galleryLinks`, the same on every gallery and on the three overviews. Talk, interview, and PDF links are added when those files exist under `transcripts/`. That copy step writes the page header and those links into the HTML, and stamps the rest of the site chrome from `v/confs/template-presentations-landingpage/brand.json` (name, icons, share image, wave, colors). A gallery may override that with its own `brand` object. See `v/confs/template-presentations-landingpage/index.json` for a full example shape. Paths in `brand.json` that start with `/` are site-root paths; the stamp turns icon and share-image URLs into absolute links with `SITE_URL`.
 
-The same step writes `v/index.html`, `v/confs/index.html`, and `v/sessions/index.html` from `overview.html`. Page copy for those overviews lives in `v/overview.json`, `v/confs/overview.json`, and `v/sessions/overview.json` (copy `template-presentations-landingpage/overview.json` and tailor it; `scope` is `all`, `confs`, or `sessions`). Each card is filled from that gallery’s `index.json` (heading, subtitle, poster, video counts). Do not edit the generated `index.html` files by hand.
+The same step writes `v/index.html`, `v/confs/index.html`, and `v/sessions/index.html` from `overview.html`, inlining `overview.css` and `overview.js`. Page copy for those overviews lives in `v/overview.json`, `v/confs/overview.json`, and `v/sessions/overview.json` (copy `template-presentations-landingpage/overview.json` and tailor it; `scope` is `all`, `confs`, or `sessions`). Each card is filled from that gallery’s `index.json` (heading, subtitle, poster, video counts). Do not edit the generated `index.html` files by hand.
 
 ### Top clips (`topClips`)
 
@@ -392,7 +396,7 @@ On macOS, Homebrew’s `ffmpeg` formula includes `ffprobe` and LAME.
 
 ### Overviews and directory listings (`/v/`, `/v/confs/`, `/v/sessions/`)
 
-`/v/` (every gallery), `/v/confs/`, and `/v/sessions/` are static overview pages in the same visual style as a gallery. `landing-pages` (and therefore `build` / `deploy`) writes them from `v/confs/template-presentations-landingpage/overview.html`. Edit `v/overview.json`, `v/confs/overview.json`, or `v/sessions/overview.json` for the heading, subtitle, optional `introduction` (lead copy below the masthead), nav, and footer.
+`/v/` (every gallery), `/v/confs/`, and `/v/sessions/` are static overview pages in the same visual style as a gallery. `landing-pages` (and therefore `build` / `deploy`) writes them from `v/confs/template-presentations-landingpage/overview.html`, inlining `overview.css` and `overview.js`. Edit `v/overview.json`, `v/confs/overview.json`, or `v/sessions/overview.json` for the heading, subtitle, optional `introduction` (lead copy below the masthead), nav, and footer.
 
 Below the introduction, each overview lists every talk and interview in that tree, with filters for title, speaker, event (the gallery heading: congress or session), and date (the gallery month, or the day when the media filename starts with `YYYY-MM-DD`). A title opens the existing gallery URL with the same hash the gallery already uses (`#` plus the slug of `videos[].title`). Those paths are not rewritten. `v/overview.json` may also list `lists`: ordered selections shown as **Start here** on `/v/`. Each entry has `id`, `label`, `description`, and `videos` (`galleryId#title-slug`, the same slug as the gallery hash). Choosing one sets `?list=` on the page address, for example `https://keri.foundation/v/?list=new-to-keri`. A missing or duplicate video fails the overview build. Each `videos[]` entry has `speakers`, an array of people, in both conference and session galleries. The overview speaker filter uses that array. `topClips[].speaker` stays a single clip label. `/v/confs/` and `/v/sessions/` also show gallery cards under an Events heading; `/v/` is the filtered talk list only.
 
