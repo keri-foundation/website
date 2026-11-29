@@ -76,6 +76,9 @@
             --heading-font: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
             /* Mild shared tone so posters/images read as one set (dwarshuis-cms, nudged up for headshots) */
             --media-tone: brightness(1.02) contrast(0.92) saturate(0.72) sepia(0.16);
+            /* Outer mat from speaker *-icon.jpg (avg edge); letterbox continues that green */
+            --speaker-poster-bg: #81968d;
+            --speaker-collage-bg: linear-gradient(135deg, color-mix(in srgb, var(--stone) 82%, white), color-mix(in srgb, var(--panel) 86%, black 6%));
             --page-bg: var(--bg);
             --panel-bg: var(--panel);
             --ink-deep: color-mix(in srgb, var(--ink) 54%, black);
@@ -1457,7 +1460,7 @@
             inset: 0;
             display: grid;
             overflow: hidden;
-            background: linear-gradient(135deg, color-mix(in srgb, var(--stone) 82%, white), color-mix(in srgb, var(--panel) 86%, black 6%));
+            background: var(--speaker-collage-bg);
             isolation: isolate;
         }
 
@@ -2905,7 +2908,7 @@
         .video-thumbnail {
             position: relative;
             width: 100%;
-            background: #accfce;
+            background: var(--speaker-poster-bg);
         }
 
         .video-thumbnail video {
@@ -2935,6 +2938,11 @@
             pointer-events: none;
             z-index: 1;
             transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        /* Letterbox beside square speaker posters matches collage / icon mats */
+        .video-thumbnail .video-poster-filter-wrap {
+            background: var(--speaker-poster-bg);
         }
 
         .video-thumbnail .video-poster-filter,
