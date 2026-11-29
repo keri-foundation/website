@@ -2795,6 +2795,21 @@
             opacity: 0.95;
         }
 
+        /* Idle cards: hide chrome so speaker posters/collages read clearly.
+           Click-to-play and "Watch full screen" still work. */
+        .video-thumbnail .plyr--stopped .plyr__overlay-controls,
+        .video-thumbnail .plyr--stopped .plyr__control--overlaid,
+        .video-thumbnail .plyr--stopped .plyr__controls {
+            display: none !important;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-thumbnail .plyr--stopped {
+            cursor: pointer;
+        }
+
         .plyr--video.plyr--playing:not(.plyr--hide-controls) .plyr__overlay-controls,
         .plyr--video.plyr--playing:not(.plyr--hide-controls) .plyr__control--overlaid,
         .plyr--video.plyr--playing.plyr--overlay-controls-pinned .plyr__overlay-controls,
