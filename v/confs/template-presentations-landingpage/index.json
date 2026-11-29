@@ -51,9 +51,6 @@
   ],
   "transcriptsDir": "transcripts/html",
   "defaultPoster": "promo/poster.jpg",
-  "speakerPhotos": {
-    "Speaker Name": "speaker-photos/Speaker-Name.jpg"
-  },
   "videos": [
     {
       "order": 1,

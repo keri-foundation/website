@@ -104,28 +104,7 @@
   "transcriptsDir": "transcripts/html",
   "defaultPoster": "promo/poster-sedi-summit.jpg",
   "speakerPhotos": {
-    "Chris Bramwell": "/v/assets/Christopher-Bramwell-icon.jpg",
-    "Christopher Bramwell": "/v/assets/Christopher-Bramwell-icon.jpg",
-    "Ryan Hurst": "/v/assets/Ryan-Hurst-icon.jpg",
-    "Cindy George": "/v/assets/Cindy-George-icon.jpg",
-    "Legislative Panel": "speaker-photos/Legislative-Panel.jpg",
-    "Daniel Hardman": "/v/assets/Daniel-Hardman-icon.jpg",
-    "Phil Windley": "/v/assets/Phil-Windley-icon.jpg",
-    "Joe Jackson": "/v/assets/Joe-Jackson-icon.jpg",
-    "Wayne Chang": "/v/assets/Wayne-Chang-icon.jpg",
-    "Paul Cutler": "/v/assets/Paul-Cutler-icon.jpg",
-    "Jay Stanley": "/v/assets/Jay-Stanley-icon.jpg",
-    "Jason Chipman": "/v/assets/Jason-Chipman-icon.jpg",
-    "Jeremy Grant": "/v/assets/Jeremy-Grant-icon.jpg",
-    "Christian Reza": "/v/assets/Christian-Reza-icon.jpg",
-    "Scott Stornetta": "/v/assets/Scott-Stornetta-icon.jpg",
-    "Alan Fuller": "/v/assets/Alan-Fuller-icon.jpg",
-    "Scott Perry": "/v/assets/Scott-Perry-icon.jpg",
-    "Timothy Ruff": "/v/assets/Timothy-Ruff-icon.jpg",
-    "Thomas Mayfield": "/v/assets/Thomas-Mayfield-icon.jpg",
-    "Michael Proper": "/v/assets/Michael-Proper-icon.jpg",
-    "Steve McCown": "/v/assets/Steve-McCown-icon.jpg",
-    "Simon Wood": "/v/assets/Simon-Wood-icon.jpg"
+    "Legislative Panel": "speaker-photos/Legislative-Panel.jpg"
   },
   "videos": [
     {

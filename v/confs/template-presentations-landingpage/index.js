@@ -2,8 +2,10 @@
  * Shared video gallery app. Content comes from index.json next to index.html.
  * Override config path with: window.GALLERY_CONFIG = 'index.json';
  * Site chrome is stamped from brand.json. Optional config.brand overrides it.
+ * Headshots are stamped from speaker-photos.json. Optional config.speakerPhotos
+ * overlays that map for this gallery.
  *
- * Posters: video.poster, then speakerPhotos keyed by videos[].speakers or a name
+ * Posters: video.poster, then speaker photos keyed by videos[].speakers or a name
  * found in the title / filename, then defaultPoster.
  */
 (function () {
@@ -11,6 +13,8 @@
 
     // landing-pages replaces the marker with the site brand object.
     const SITE_BRAND = /*__SITE_BRAND__*/ null;
+    // landing-pages replaces the marker with the shared speaker-photos.json map.
+    const SITE_SPEAKER_PHOTOS = /*__SITE_SPEAKER_PHOTOS__*/{};
 
     const BRAND_COLOR_VARS = {
         ink: '--ink',
@@ -5189,7 +5193,8 @@
             if (v.presentation) v.presentation = resolveAssetUrl(v.presentation);
         });
         speakerPhotos = Object.fromEntries(
-            Object.entries(config.speakerPhotos || {}).map(([name, src]) => [name, resolveAssetUrl(src)])
+            Object.entries({ ...(SITE_SPEAKER_PHOTOS || {}), ...(config.speakerPhotos || {}) })
+                .map(([name, src]) => [name, resolveAssetUrl(src)])
         );
         defaultPoster = resolveAssetUrl(config.defaultPoster || '');
         topClips = (config.topClips && Array.isArray(config.topClips.clips))

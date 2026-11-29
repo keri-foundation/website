@@ -35,9 +35,6 @@
     "July 2026"
   ],
   "transcriptsDir": "transcripts/html",
-  "speakerPhotos": {
-    "Samuel M. Smith": "/v/assets/Samuel-Smith-icon.jpg"
-  },
   "videos": [
     {
       "order": 1,
