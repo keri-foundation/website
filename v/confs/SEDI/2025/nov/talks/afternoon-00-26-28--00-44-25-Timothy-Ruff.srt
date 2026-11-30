@@ -30,8 +30,8 @@ trust. We wouldn't have cryptocurrency
 
 7
 00:00:48,000 --> 00:00:52,480
-without that innovation. And literally the
-creator of blockchain quoted Scott
+without that innovation. And literally
+the creator of blockchain quoted Scott
 
 8
 00:00:52,480 --> 00:00:56,240
@@ -60,8 +60,8 @@ problem. Now I'm going to break from how I
 
 13
 00:01:16,860 --> 00:01:22,860
-usually present things and I am going to
-I'm
+usually present things
+and I am going to I'm
 
 14
 00:01:22,860 --> 00:01:28,080
@@ -80,13 +80,13 @@ presentation at a later time to be able to
 
 17
 00:01:34,860 --> 00:01:39,460
-understand every single point.
-You're going to see me
+understand every single
+point. You're going to see me
 
 18
 00:01:39,620 --> 00:01:43,720
-basically reading some of this, but we're
-going to go quickly. Really important
+basically reading some of this, but
+we're going to go quickly. Really important
 
 19
 00:01:43,720 --> 00:01:48,120
@@ -110,8 +110,8 @@ important concepts that make up
 
 23
 00:02:06,960 --> 00:02:14,300
-guardianship. Delegation, I want to wait
-for my example to come up. There's a
+guardianship. Delegation, I want to
+wait for my example to come up. There's a
 
 24
 00:02:14,300 --> 00:02:19,620
@@ -135,8 +135,8 @@ Let's give an example. If a parent
 
 28
 00:02:35,760 --> 00:02:40,740
-delegates school pickup to a neighbor, the
-parent still holds the ultimate
+delegates school pickup to a neighbor,
+the parent still holds the ultimate
 
 29
 00:02:40,740 --> 00:02:46,240
@@ -160,8 +160,8 @@ Those are the two conceptual differences.
 
 33
 00:03:02,140 --> 00:03:08,480
-Now I'm going to share with you 10 tools
-that we use in combination to make
+Now I'm going to share with you 10
+tools that we use in combination to make
 
 34
 00:03:08,480 --> 00:03:14,340
@@ -190,8 +190,8 @@ you get out of the toolbox and you do
 
 39
 00:03:33,860 --> 00:03:38,500
-something to use the tools and then you're done.
-With SEDI, it's very much the
+something to use the tools and then
+you're done. With SEDI, it's very much the
 
 40
 00:03:38,500 --> 00:03:44,220
@@ -210,8 +210,8 @@ misnamed. It is a container that holds
 
 43
 00:03:53,060 --> 00:03:56,220
-data and makes it portable. It might or
-might not be a credential. It can have
+data and makes it portable. It might
+or might not be a credential. It can have
 
 44
 00:03:56,220 --> 00:03:59,980
@@ -225,8 +225,8 @@ The next tool is secure attribution to
 
 46
 00:04:05,880 --> 00:04:09,420
-verify who digitally signed a thing.
-If you get a container that has some data in
+verify who digitally signed a thing. If
+you get a container that has some data in
 
 47
 00:04:09,420 --> 00:04:18,960
@@ -235,33 +235,33 @@ did it? And being able to secure part is
 
 48
 00:04:18,960 --> 00:04:25,760
-really important. Verify who did it. The
-third tool, non-reputability. You can't
+really important. Verify who did it.
+The third tool, non-reputability. You can't
 
 49
 00:04:25,760 --> 00:04:32,820
-later say that you didn't. Once it's been signed,
-it is non-reputable. You can't
+later say that you didn't. Once it's
+been signed, it is non-reputable. You can't
 
 50
 00:04:32,820 --> 00:04:39,440
-later say someone else did that.
-When you have encryption with TLS or HTTPS, you
+later say someone else did that. When
+you have encryption with TLS or HTTPS, you
 
 51
 00:04:39,440 --> 00:04:43,880
-see the encryption that happens on the
-internet. There is repudiability. You
+see the encryption that happens on
+the internet. There is repudiability. You
 
 52
 00:04:43,880 --> 00:04:48,420
-don't know who is on the other side of it.
-It's not bound to a human person or an
+don't know who is on the other side of
+it. It's not bound to a human person or an
 
 53
 00:04:48,420 --> 00:04:54,860
-individual. It's just there's a weak form
-of authentication that goes with
+individual. It's just there's a weak
+form of authentication that goes with
 
 54
 00:04:54,860 --> 00:04:59,080
@@ -280,8 +280,8 @@ of authority rather than just a single
 
 57
 00:05:09,420 --> 00:05:15,580
-level. If someone signs something like
-a manager, well, who was their boss?
+level. If someone signs something
+like a manager, well, who was their boss?
 
 58
 00:05:15,720 --> 00:05:19,240
@@ -295,8 +295,8 @@ that was really the company? And on you
 
 60
 00:05:23,020 --> 00:05:27,620
-can see a full chain and it's unlimited. A
-full chain of provenance on there is
+can see a full chain and it's unlimited.
+A full chain of provenance on there is
 
 61
 00:05:27,620 --> 00:05:31,940
@@ -320,8 +320,8 @@ have the full weight. You could have one
 
 65
 00:05:45,220 --> 00:05:50,940
-of two, two of three, five of seven,
-11 of 92, whatever you make up. Okay. It's
+of two, two of three, five of seven, 11
+of 92, whatever you make up. Okay. It's
 
 66
 00:05:50,940 --> 00:05:54,680
@@ -345,8 +345,8 @@ Consent. The ability to use your identity
 
 70
 00:06:11,080 --> 00:06:18,040
-to make a non-reputable agreement and say,
-I agree to a thing. Delegation of
+to make a non-reputable agreement
+and say, I agree to a thing. Delegation of
 
 71
 00:06:18,040 --> 00:06:21,860
@@ -400,13 +400,13 @@ something and there's actually a way to
 
 81
 00:07:08,420 --> 00:07:12,540
-only disclose that thing once terms for
-disclosure have been agreed to and
+only disclose that thing once terms
+for disclosure have been agreed to and
 
 82
 00:07:12,540 --> 00:07:17,020
-consented to and that can happen behind
-the scenes with agentic AI and these
+consented to and that can happen
+behind the scenes with agentic AI and these
 
 83
 00:07:17,020 --> 00:07:19,840
@@ -430,8 +430,8 @@ I'm very excited about from a security
 
 87
 00:07:36,480 --> 00:07:43,520
-standpoint. SEDI expects compromise, then
-it can detect compromise, then it can
+standpoint. SEDI expects compromise,
+then it can detect compromise, then it can
 
 88
 00:07:43,520 --> 00:07:51,140
@@ -445,8 +445,8 @@ attribution, really important in Utah law,
 
 90
 00:07:59,080 --> 00:08:02,960
-an electronic signature can be as legally
-valid as handwritten with some
+an electronic signature can be as
+legally valid as handwritten with some
 
 91
 00:08:02,960 --> 00:08:07,980
@@ -465,7 +465,8 @@ dilemma, a legal one. Can you use digital
 
 94
 00:08:17,340 --> 00:08:19,980
-means to agree to use digital means?
+means to agree to
+use digital means?
 
 95
 00:08:22,820 --> 00:08:27,720
@@ -494,8 +495,8 @@ examples of guardianship, parent of a
 
 100
 00:08:45,600 --> 00:08:49,960
-child, the natural guardian, guardian of a
-disabled adult, guardian for an orphan,
+child, the natural guardian, guardian of
+a disabled adult, guardian for an orphan,
 
 101
 00:08:49,960 --> 00:08:54,140
@@ -554,8 +555,8 @@ representatives of other states that are
 
 112
 00:09:42,380 --> 00:09:48,000
-looking at SEDI, there's some privacy and
-autonomy reasons for looking at SEDI.
+looking at SEDI, there's some privacy
+and autonomy reasons for looking at SEDI.
 
 113
 00:09:48,160 --> 00:09:52,880
@@ -564,8 +565,8 @@ at SEDI. But I think the number one reason
 
 114
 00:09:52,880 --> 00:09:58,180
-why a state would look at SEDI is because
-of digital guardianship. Because it
+why a state would look at SEDI is
+because of digital guardianship. Because it
 
 115
 00:09:58,180 --> 00:10:01,620
@@ -574,8 +575,8 @@ dependent populations you want to include.
 
 116
 00:10:01,940 --> 00:10:06,520
-No government system has figured this out.
-Few of them are even talking about it.
+No government system has figured this
+out. Few of them are even talking about it.
 
 117
 00:10:07,040 --> 00:10:14,400
@@ -584,8 +585,8 @@ license. Only 50% of 20 year olds have
 
 118
 00:10:14,400 --> 00:10:20,940
-driver's licenses. But yet 100% of 15teen
--year-olds need identity.
+driver's licenses. But yet 100%
+of 15teen -year-olds need identity.
 
 119
 00:10:23,540 --> 00:10:27,980
@@ -594,8 +595,8 @@ decentralized digital guardianship that's
 
 120
 00:10:27,980 --> 00:10:31,680
-peer-to-peer with no phone home and no
-dependence on any vendor network or
+peer-to-peer with no phone home and
+no dependence on any vendor network or
 
 121
 00:10:31,680 --> 00:10:36,300
@@ -624,8 +625,8 @@ breakthroughs enabled by Sam Smith, who I
 
 126
 00:10:53,440 --> 00:10:58,360
-mentioned earlier, is to be able to verify
-that guardian relationship in a
+mentioned earlier, is to be able to
+verify that guardian relationship in a
 
 127
 00:10:58,360 --> 00:11:04,880
@@ -649,8 +650,8 @@ prove who their guardian is and verifiers
 
 131
 00:11:20,620 --> 00:11:26,340
-can follow guardian requirements for award
-authorization. What I mean by that is
+can follow guardian requirements for
+award authorization. What I mean by that is
 
 132
 00:11:26,340 --> 00:11:31,000
@@ -684,8 +685,8 @@ When they're married, it's still trickier
 
 138
 00:11:58,840 --> 00:12:03,400
-than a single single because you can say
-the parents either one of them can say
+than a single single because you can
+say the parents either one of them can say
 
 139
 00:12:03,400 --> 00:12:08,420
@@ -729,18 +730,18 @@ more weight to the court. You can give
 
 147
 00:12:42,740 --> 00:12:46,280
-more weight to one parent. You can give
-weight to a grandparent. You can do
+more weight to one parent. You can
+give weight to a grandparent. You can do
 
 148
 00:12:46,280 --> 00:12:51,500
-whatever you want. It's called weighted M
-of N multi-sig and so you can divide that
+whatever you want. It's called weighted
+M of N multi-sig and so you can divide that
 
 149
 00:12:51,500 --> 00:12:58,700
-authority however you choose.
-And adults show children of a disabled parent.
+authority however you choose. And
+adults show children of a disabled parent.
 
 150
 00:12:58,700 --> 00:13:02,760
@@ -764,13 +765,13 @@ adjudicated. And someone might have to
 
 154
 00:13:16,040 --> 00:13:20,500
-say, well, when push comes to sub, the
-kids are not agreeing. How is that
+say, well, when push comes to sub,
+the kids are not agreeing. How is that
 
 155
 00:13:20,500 --> 00:13:26,500
-adjudicated? And however that is, if the
-conclusion is that a certain subset of
+adjudicated? And however that is, if
+the conclusion is that a certain subset of
 
 156
 00:13:26,500 --> 00:13:31,260
@@ -824,8 +825,8 @@ or an individual delegates to an AI agent.
 
 166
 00:14:15,920 --> 00:14:21,840
-We talk about AI and agentic AI. That is a
-form of delegation. Delegation is
+We talk about AI and agentic AI. That
+is a form of delegation. Delegation is
 
 167
 00:14:21,840 --> 00:14:25,560
@@ -839,13 +840,13 @@ companies who delegate multiple levels of
 
 169
 00:14:29,320 --> 00:14:35,860
-employees who provide a service to a citizen.
-Delegation is absolutely
+employees who provide a service
+to a citizen. Delegation is absolutely
 
 170
 00:14:35,860 --> 00:14:41,360
-everywhere. All organizations, private or
-public or are hierarchies of delegation.
+everywhere. All organizations, private
+or public or are hierarchies of delegation.
 
 171
 00:14:41,680 --> 00:14:45,100
@@ -854,8 +855,8 @@ delegate authority to another without
 
 172
 00:14:45,100 --> 00:14:49,760
-involving anyone else. Else. The individual,
-the authority can go directly
+involving anyone else. Else. The
+individual, the authority can go directly
 
 173
 00:14:49,760 --> 00:14:55,080
@@ -884,8 +885,8 @@ bit awkward because in some cases a noun,
 
 178
 00:15:13,280 --> 00:15:18,200
-in some cases a verb. Okay,
-I'm using the form delegate here in number
+in some cases a verb. Okay, I'm
+using the form delegate here in number
 
 179
 00:15:18,200 --> 00:15:24,840
@@ -899,8 +900,8 @@ delegate again with proof of authority to
 
 181
 00:15:30,080 --> 00:15:34,800
-do so. Delegations are non-reputable which
-means they can't be denied later.
+do so. Delegations are non-reputable
+which means they can't be denied later.
 
 182
 00:15:36,120 --> 00:15:40,240
@@ -934,8 +935,8 @@ photo. But Microsoft CEO said this and I'm
 
 188
 00:16:05,460 --> 00:16:09,200
-paraphrasing because this quote is too long,
-but the paraphrase of the
+paraphrasing because this quote
+is too long, but the paraphrase of the
 
 189
 00:16:09,200 --> 00:16:17,420
@@ -944,8 +945,8 @@ software as a service, SaaS. Class. CEO of
 
 190
 00:16:17,420 --> 00:16:25,540
-Microsoft. And the reason he says that is
-because of frankly what I think is
+Microsoft. And the reason he says
+that is because of frankly what I think is
 
 191
 00:16:25,540 --> 00:16:30,640
@@ -974,8 +975,8 @@ experience for elderly people. I know my
 
 196
 00:16:51,780 --> 00:16:55,800
-mom could talk to an agent and ask her to
-do something. She struggles to open her
+mom could talk to an agent and ask her
+to do something. She struggles to open her
 
 197
 00:16:55,800 --> 00:17:00,820
@@ -1003,8 +1004,8 @@ constrained.
 
 202
 00:17:21,100 --> 00:17:26,440
-SEDI is ideal for delegating to agentic AI.
-In conclusion, SEDI brings
+SEDI is ideal for delegating to
+agentic AI. In conclusion, SEDI brings
 
 203
 00:17:26,440 --> 00:17:31,020
@@ -1039,3 +1040,4 @@ designed for the coming agentic AI era.
 209
 00:17:56,820 --> 00:17:57,580
 Thank you.
+

@@ -1,7 +1,7 @@
 1
 00:00:00,000 --> 00:00:03,720
-Thank you, Chris. And it's a pleasure to
-be here today. I'm so grateful. I had
+Thank you, Chris. And it's a pleasure
+to be here today. I'm so grateful. I had
 
 2
 00:00:03,720 --> 00:00:09,100
@@ -10,13 +10,13 @@ so glad that you're all able to come. Let
 
 3
 00:00:09,100 --> 00:00:15,800
-me just quickly make one big point. And I
-want to talk about digital identity as
+me just quickly make one big point. And
+I want to talk about digital identity as
 
 4
 00:00:15,800 --> 00:00:20,780
-critical infrastructure.
-As Phil Windley talked about earlier, the purpose
+critical infrastructure. As Phil Windley
+talked about earlier, the purpose
 
 5
 00:00:20,780 --> 00:00:26,520
@@ -25,8 +25,8 @@ trusted relationship online. And we used
 
 6
 00:00:26,520 --> 00:00:32,580
-to talk about with trust credentials that
-was going to be like with identity and
+to talk about with trust credentials
+that was going to be like with identity and
 
 7
 00:00:32,580 --> 00:00:37,680
@@ -150,8 +150,8 @@ trustworthy for identity. Professional
 
 31
 00:02:46,480 --> 00:02:51,580
-licenses and education credential and also
-our corrections and public safety
+licenses and education credential and
+also our corrections and public safety
 
 32
 00:02:51,580 --> 00:02:58,100
@@ -175,8 +175,8 @@ transactions. We have the know your
 
 36
 00:03:12,960 --> 00:03:17,600
-customer requirements in that area and
-then we have many different online
+customer requirements in that area
+and then we have many different online
 
 37
 00:03:17,600 --> 00:03:24,240
@@ -195,8 +195,8 @@ in Utah have about a billion and a half
 
 40
 00:03:34,700 --> 00:03:43,340
-scans per day of our system. And we have
-numerous efforts by malicious actors
+scans per day of our system. And we
+have numerous efforts by malicious actors
 
 41
 00:03:43,340 --> 00:03:50,480
@@ -210,8 +210,8 @@ infrastructure of all kinds, will be under
 
 43
 00:03:57,780 --> 00:04:03,000
-attack. And the point of attack, the
-attack vector most often used, is
+attack. And the point of attack,
+the attack vector most often used, is
 
 44
 00:04:03,000 --> 00:04:11,740
@@ -245,8 +245,8 @@ compromise occurs, or I should say when
 
 50
 00:04:41,020 --> 00:04:46,760
-compromise occurs, we must have a way to recover.
-When we think about SEDI and
+compromise occurs, we must have a way
+to recover. When we think about SEDI and
 
 51
 00:04:46,760 --> 00:04:52,780
@@ -265,13 +265,13 @@ the concerns I have about the current MDL
 
 54
 00:05:02,460 --> 00:05:07,500
-technology is that we don't have a great
-ability to recover if those are
+technology is that we don't have a
+great ability to recover if those are
 
 55
 00:05:07,500 --> 00:05:12,740
-compromised short of canceling and
-reissuing credentials. The ability
+compromised short of canceling
+and reissuing credentials. The ability
 
 56
 00:05:12,740 --> 00:05:20,900
@@ -280,12 +280,13 @@ recover if it's compromised is essential.
 
 57
 00:05:21,180 --> 00:05:22,700
-Thank you so much. Glad you're here.
+Thank you so much.
+Glad you're here.
 
 58
 00:05:34,120 --> 00:05:38,160
-We could do this quickly like a pit stop,
-right?
+We could do this quickly
+like a pit stop, right?
 
 59
 00:05:43,560 --> 00:05:45,060
@@ -293,4 +294,6 @@ All righty.
 
 60
 00:05:47,440 --> 00:05:52,800
-They said wait 30 seconds. Something
+They said wait 30
+seconds. Something
+

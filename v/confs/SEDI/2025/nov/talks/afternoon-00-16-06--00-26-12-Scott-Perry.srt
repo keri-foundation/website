@@ -5,8 +5,8 @@ Scott Perry. I'm here to talk about open
 
 2
 00:00:08,340 --> 00:00:14,600
-standards and open protocols.
-When you're looking at a SEDI project, okay,
+standards and open protocols. When
+you're looking at a SEDI project, okay,
 
 3
 00:00:14,720 --> 00:00:19,860
@@ -30,8 +30,8 @@ around trying to deal with internet trust.
 
 7
 00:00:39,040 --> 00:00:43,560
-And I realized as an auditor that was
-auditing certification authorities, I
+And I realized as an auditor that
+was auditing certification authorities, I
 
 8
 00:00:43,560 --> 00:00:49,640
@@ -40,23 +40,23 @@ going to work to add internet, to add the
 
 9
 00:00:49,640 --> 00:00:56,260
-kind of trust that we're trying to do with
-the SEDI project. Just a quick little
+kind of trust that we're trying to do
+with the SEDI project. Just a quick little
 
 10
 00:00:56,260 --> 00:01:01,500
-bit about me. I'm the auditor in the room.
-I was auditing for my career. Last 20
+bit about me. I'm the auditor in the
+room. I was auditing for my career. Last 20
 
 11
 00:01:01,500 --> 00:01:09,200
-years, I've been auditing cryptography as
-a profession. Auditing small group folks
+years, I've been auditing cryptography
+as a profession. Auditing small group folks
 
 12
 00:01:09,200 --> 00:01:14,040
-that audit certification authorities. I
-was the auditor for a certification
+that audit certification authorities.
+I was the auditor for a certification
 
 13
 00:01:14,040 --> 00:01:20,760
@@ -65,8 +65,8 @@ back here. I was working with DigiSearch
 
 14
 00:01:20,760 --> 00:01:26,320
-for quite a long time. And I've also been
-leading some open source and open
+for quite a long time. And I've also
+been leading some open source and open
 
 15
 00:01:26,320 --> 00:01:32,760
@@ -75,8 +75,8 @@ listed here, but I want to focus on the
 
 16
 00:01:32,760 --> 00:01:38,280
-acronym suit that I'm going to talk about
-because it's important for folks to
+acronym suit that I'm going to talk
+about because it's important for folks to
 
 17
 00:01:38,280 --> 00:01:43,400
@@ -100,8 +100,8 @@ value in all of the work that that they've
 
 21
 00:01:59,160 --> 00:02:03,980
-been doing for over 10 years.
-When we start about that, I'm going to give you
+been doing for over 10 years. When
+we start about that, I'm going to give you
 
 22
 00:02:03,980 --> 00:02:08,240
@@ -115,8 +115,8 @@ products that can be leveraged into the
 
 24
 00:02:14,440 --> 00:02:19,680
-SEDI project. And it starts with the Linux
-Foundation. I don't know if you know,
+SEDI project. And it starts with the
+Linux Foundation. I don't know if you know,
 
 25
 00:02:19,800 --> 00:02:24,000
@@ -130,8 +130,8 @@ supercomputers and 62.7 of servers run the
 
 27
 00:02:31,360 --> 00:02:39,860
-Linux kernel. They decided to get involved
-in decentralized trust. There was
+Linux kernel. They decided to get
+involved in decentralized trust. There was
 
 28
 00:02:39,860 --> 00:02:46,560
@@ -140,13 +140,13 @@ some of this type of thinking. They
 
 29
 00:02:46,560 --> 00:02:53,680
-established a subset of their organization
-last year and they invited and
+established a subset of their
+organization last year and they invited and
 
 30
 00:02:53,680 --> 00:03:00,640
-consolidated a couple of open source and
-open standards projects. One that is
+consolidated a couple of open source
+and open standards projects. One that is
 
 31
 00:03:00,640 --> 00:03:05,340
@@ -180,8 +180,8 @@ and methodologies and toolkits. And I hope
 
 37
 00:03:33,160 --> 00:03:37,580
-that the organization here, the SEDI
-projects uses it because it's been
+that the organization here, the
+SEDI projects uses it because it's been
 
 38
 00:03:37,580 --> 00:03:44,080
@@ -205,8 +205,8 @@ the SEDI project. We have a trust spanning
 
 42
 00:04:01,820 --> 00:04:09,820
-protocol which acts underneath the
-internet protocol to the ability to
+protocol which acts underneath
+the internet protocol to the ability to
 
 43
 00:04:09,820 --> 00:04:15,200
@@ -225,8 +225,8 @@ that have passed certain governance
 
 46
 00:04:25,780 --> 00:04:33,200
-frameworks. The Open Wallet Foundation was
-founded in August 2023. It hosts
+frameworks. The Open Wallet Foundation
+was founded in August 2023. It hosts
 
 47
 00:04:33,200 --> 00:04:38,460
@@ -270,18 +270,18 @@ the leading place to deal with all of the
 
 55
 00:05:23,700 --> 00:05:28,240
-decentralized identity methods that are
-out in the marketplace and they are
+decentralized identity methods that
+are out in the marketplace and they are
 
 56
 00:05:28,240 --> 00:05:32,180
-working to consolidate that. They're
-creating standards around the
+working to consolidate that.
+They're creating standards around the
 
 57
 00:05:32,180 --> 00:05:39,240
-communication using DIDComm as well as the
-presentation exchange of credentials as
+communication using DIDComm as well as
+the presentation exchange of credentials as
 
 58
 00:05:39,240 --> 00:05:45,280
@@ -325,8 +325,8 @@ as well as they have identity management
 
 66
 00:06:31,240 --> 00:06:42,480
-standard ISO 24760 and finally also the
-mobile driver's license the ISO 18013.
+standard ISO 24760 and finally also
+the mobile driver's license the ISO 18013.
 
 67
 00:06:43,520 --> 00:06:48,660
@@ -340,13 +340,13 @@ associated with dealing with post-quantum
 
 69
 00:06:54,400 --> 00:07:01,500
-cryptography. They're also dealing with
-the certification of hardware security
+cryptography. They're also dealing
+with the certification of hardware security
 
 70
 00:07:01,500 --> 00:07:06,800
-modules which protect your private key and
-are the leading standard for digital
+modules which protect your private key
+and are the leading standard for digital
 
 71
 00:07:06,800 --> 00:07:12,680
@@ -390,8 +390,8 @@ work for, they are creating that research
 
 79
 00:07:58,240 --> 00:08:04,960
-and development that we could leverage. It
-increases flexibility and Joe Jackson to
+and development that we could leverage.
+It increases flexibility and Joe Jackson to
 
 80
 00:08:04,960 --> 00:08:11,520
@@ -405,8 +405,8 @@ along and they're free. State loves free,
 
 82
 00:08:18,700 --> 00:08:24,260
-right? And the best way to leverage it is steal
-this technology and steal these
+right? And the best way to leverage it
+is steal this technology and steal these
 
 83
 00:08:24,260 --> 00:08:30,480
@@ -420,8 +420,8 @@ details of some of the products that we've
 
 85
 00:08:33,840 --> 00:08:38,360
-created in the open standards world but
-these are the some of the ones as a
+created in the open standards world
+but these are the some of the ones as a
 
 86
 00:08:38,360 --> 00:08:44,220
@@ -460,8 +460,8 @@ complicated it is. And we've done a lot of
 
 93
 00:09:17,260 --> 00:09:21,800
-the baked in work. Governance framework,
-it's already built. The
+the baked in work. Governance
+framework, it's already built. The
 
 94
 00:09:21,800 --> 00:09:25,540
@@ -475,8 +475,8 @@ and then you could leverage the time and
 
 96
 00:09:29,840 --> 00:09:35,940
-energy to get this to market.
-I'm going to quickly go through the reasons why you
+energy to get this to market. I'm going
+to quickly go through the reasons why you
 
 97
 00:09:35,940 --> 00:09:37,320
@@ -494,15 +494,16 @@ this happen. If you want to have an idea
 
 100
 00:09:51,000 --> 00:09:56,120
-of a white paper that's free to use on how
-to use governance and use trust
+of a white paper that's free to use on
+how to use governance and use trust
 
 101
 00:09:56,120 --> 00:10:02,200
-registries. I put it out there. It'll be
-in the videotape so that you could access
+registries. I put it out there. It'll be in
+the videotape so that you could access
 
 102
 00:10:02,200 --> 00:10:05,960
-this at your leisure. Thank you very much
-for your time.
+this at your leisure. Thank
+you very much for your time.
+

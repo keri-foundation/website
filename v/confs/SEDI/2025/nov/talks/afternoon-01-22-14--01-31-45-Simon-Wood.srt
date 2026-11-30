@@ -20,13 +20,13 @@ that have happened so far. We've heard an
 
 5
 00:00:24,140 --> 00:00:29,920
-awful lot today about what SEDI can
-protect from the fraud, making sure
+awful lot today about what SEDI
+can protect from the fraud, making sure
 
 6
 00:00:29,920 --> 00:00:34,440
-everything is assured, making sure we have
-the assertions, making sure child age
+everything is assured, making sure we
+have the assertions, making sure child age
 
 7
 00:00:34,440 --> 00:00:38,220
@@ -45,8 +45,8 @@ identity and what can be achieved there
 
 10
 00:00:45,760 --> 00:00:50,640
-and bring forwards a proof point to show
-that this has happened and the sort of
+and bring forwards a proof point to
+show that this has happened and the sort of
 
 11
 00:00:50,640 --> 00:00:56,640
@@ -70,8 +70,8 @@ Sweden and the case study is taken from
 
 15
 00:01:09,880 --> 00:01:14,920
-there. One of the things I'd just like to
-touch on before getting into that is a
+there. One of the things I'd just like
+to touch on before getting into that is a
 
 16
 00:01:14,920 --> 00:01:18,740
@@ -115,8 +115,8 @@ specifically for the US and for the UK, it
 
 24
 00:01:53,820 --> 00:01:57,620
-needs to be advanced identity, which
-brings in additional attributes,
+needs to be advanced identity,
+which brings in additional attributes,
 
 25
 00:01:57,780 --> 00:02:01,720
@@ -125,13 +125,13 @@ features as well. You've already seen a
 
 26
 00:02:01,720 --> 00:02:05,880
-number of demonstrations of those today in
-a SEDI context. And that's what we're
+number of demonstrations of those today
+in a SEDI context. And that's what we're
 
 27
 00:02:05,880 --> 00:02:09,320
-looking at here. We're looking at those
-advanced capabilities beyond just
+looking at here. We're looking at
+those advanced capabilities beyond just
 
 28
 00:02:09,320 --> 00:02:14,400
@@ -145,8 +145,8 @@ quick scenario. You've seen a couple of
 
 30
 00:02:19,460 --> 00:02:26,460
-diagrams like this already today where we
-have a chain of delegation. Fiknish's
+diagrams like this already today where
+we have a chain of delegation. Fiknish's
 
 31
 00:02:26,460 --> 00:02:32,940
@@ -175,8 +175,8 @@ organization. And the tax commission will
 
 36
 00:02:53,060 --> 00:02:57,920
-send a request back to the CEO using let's
-assume that there's a secure mailbox
+send a request back to the CEO using
+let's assume that there's a secure mailbox
 
 37
 00:02:57,920 --> 00:03:03,180
@@ -210,8 +210,8 @@ their SEDI identity as well. A delegation
 
 43
 00:03:28,300 --> 00:03:32,040
-chain is built. You've seen examples of
-such a delegation chain already in a
+chain is built. You've seen examples
+of such a delegation chain already in a
 
 44
 00:03:32,040 --> 00:03:36,640
@@ -220,13 +220,13 @@ delivered today. But if we consider that
 
 45
 00:03:36,640 --> 00:03:40,380
-tax is reasonably complex, you might have
-three different types of sales tax,
+tax is reasonably complex, you might
+have three different types of sales tax,
 
 46
 00:03:40,880 --> 00:03:45,820
-corporation tax, employment tax. Maybe the
-employment tax is outsourced to an
+corporation tax, employment tax. Maybe
+the employment tax is outsourced to an
 
 47
 00:03:45,820 --> 00:03:50,700
@@ -240,8 +240,8 @@ that up and then onwards delegate to an
 
 49
 00:03:54,140 --> 00:03:57,860
-internal accountant. We've got a chain of
-delegations running through individuals
+internal accountant. We've got a chain
+of delegations running through individuals
 
 50
 00:03:57,860 --> 00:04:03,880
@@ -260,8 +260,8 @@ that they've just provided that service to
 
 53
 00:04:13,000 --> 00:04:17,560
-allow it to happen. Now this seems like a
-great scenario. If that were true, what
+allow it to happen. Now this seems like
+a great scenario. If that were true, what
 
 54
 00:04:17,560 --> 00:04:25,220
@@ -274,8 +274,8 @@ delivered in 2008 Wait. Hi.
 
 56
 00:04:32,000 --> 00:04:39,500
-I believe so. Are they not coming through?
-That will help.
+I believe so. Are they not
+coming through? That will help.
 
 57
 00:04:44,260 --> 00:04:52,420
@@ -289,8 +289,8 @@ individuals and through an organization
 
 59
 00:04:57,440 --> 00:05:02,800
-there towards the bottom as we have around
-here. Chris, I assume that's coming
+there towards the bottom as we have
+around here. Chris, I assume that's coming
 
 60
 00:05:02,800 --> 00:05:03,260
@@ -332,8 +332,8 @@ Finnish government published stats on the
 
 68
 00:05:55,100 --> 00:05:59,600
-savings as a result of having that platform.
-And when they published that at
+savings as a result of having that
+platform. And when they published that at
 
 69
 00:05:59,600 --> 00:06:04,560
@@ -362,8 +362,8 @@ service points because everything was
 
 74
 00:06:24,800 --> 00:06:30,480
-online and everything was driven by the
-organization that was registering, they
+online and everything was driven by
+the organization that was registering, they
 
 75
 00:06:30,480 --> 00:06:34,600
@@ -392,8 +392,8 @@ per transaction measured by the Finnish
 
 80
 00:06:55,380 --> 00:07:00,840
-government. That's the value that they
-achieved deploying a highly assured
+government. That's the value that
+they achieved deploying a highly assured
 
 81
 00:07:00,840 --> 00:07:06,040
@@ -406,8 +406,8 @@ individuals and organizations.
 
 83
 00:07:10,940 --> 00:07:14,880
-Within that, you've heard me talking about
-organizations. Organizations are an
+Within that, you've heard me talking
+about organizations. Organizations are an
 
 84
 00:07:14,880 --> 00:07:19,080
@@ -421,13 +421,13 @@ cases and that's where we see a lot of the
 
 86
 00:07:23,320 --> 00:07:27,100
-economic benefit coming from. Now, it
-would be wrong to assume that
+economic benefit coming from.
+Now, it would be wrong to assume that
 
 87
 00:07:27,100 --> 00:07:31,460
-organizations are just legal entities. We
-get a lot of utility and benefit from
+organizations are just legal entities.
+We get a lot of utility and benefit from
 
 88
 00:07:31,460 --> 00:07:35,880
@@ -436,8 +436,8 @@ Just like individual identities, there can
 
 89
 00:07:35,880 --> 00:07:39,580
-be low assurance and high assurance, and
-we see economic savings at higher
+be low assurance and high assurance,
+and we see economic savings at higher
 
 90
 00:07:39,580 --> 00:07:44,680
@@ -481,8 +481,8 @@ facilities that they need need. But once
 
 98
 00:08:25,040 --> 00:08:30,540
-that's up and running, then extending that
-to organization identity will bring
+that's up and running, then extending
+that to organization identity will bring
 
 99
 00:08:30,540 --> 00:08:37,480
@@ -536,15 +536,16 @@ I realize this is remote and a little bit
 
 109
 00:09:15,840 --> 00:09:21,000
-more complicated. But I believe the slides
-in this recording will be out later.
+more complicated. But I believe the
+slides in this recording will be out later.
 
 110
 00:09:21,000 --> 00:09:24,880
-You can always contact me afterwards or
-Chris can put you in contact and I can
+You can always contact me afterwards
+or Chris can put you in contact and I can
 
 111
 00:09:24,880 --> 00:09:27,380
-provide more information if that's useful.
-Thank you very much.
+provide more information if
+that's useful. Thank you very much.
+
