@@ -47,7 +47,7 @@
  *                 template-presentations-landingpage/overview.html, using each
  *                 overview.json for page copy and each gallery index.json
  *                 for the cards and the talk inventory. Talk links are the
- *                 existing gallery URL plus the title hash. An overview.json
+ *                 existing gallery URL plus videos[].slug. An overview.json
  *                 "lists" array becomes Start here selections on that page
  *                 (?list=id). The /v/ page also gets a transcript search backed by
  *                 v/search.json (English cue text from every gallery, rebuilt
@@ -1240,13 +1240,15 @@ function talksForGallery(config, id) {
     const dateLabel = dayNum ? `${dayNum} ${monthLabel} ${year}` : whenLabel;
     const session = programDay(video?.day);
     const kind = videoKind(video?.path, video?.presentation);
+    const slug = generateVideoId(video);
     items.push({
       title,
       speakers,
       event,
       eventId: id,
       href,
-      talkHref: `${href}#${generateVideoId(title)}`,
+      slug,
+      talkHref: `${href}#${slug}`,
       poster: videoPosterUrl(config, id, video),
       thumbs: speakerThumbUrls(config, id, video),
       whenKey,
@@ -1268,16 +1270,16 @@ function isInterviewKind(kind) {
   return kind === "interview";
 }
 
-/** Stable key for a talk on an overview: gallery id + title slug. */
+/** Stable key for a talk on an overview: gallery id + videos[].slug. */
 function talkKey(item) {
-  return `${item.eventId}#${generateVideoId(item.title)}`;
+  return `${item.eventId}#${item.slug}`;
 }
 
 const WATCH_LIST_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
  * Curated, ordered selections from overview.json "lists".
- * Each video is "galleryId#title-slug", the same key stamped on the row.
+ * Each video is "galleryId#slug", the same key stamped on the row.
  */
 function normalizeWatchLists(raw, items) {
   if (raw == null) return [];
@@ -1625,7 +1627,7 @@ async function buildTranscriptSearchIndex(ids) {
       talks.push({
         title,
         event,
-        href: `${href}#${generateVideoId(title)}`,
+        href: `${href}#${generateVideoId(video)}`,
       });
       const rel = englishSubtitleRel(video, confDir);
       if (!rel || isExternal(rel) || rel.startsWith("/")) continue;
@@ -1986,13 +1988,14 @@ async function loadConfig(id) {
   return JSON.parse(await readFile(join(galleryDir(id), "index.json"), "utf8"));
 }
 
-/** Same as generateVideoId() in index.js / generate-transcript-pages.mjs. */
-function generateVideoId(title) {
-  return String(title || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
+/** URL fragment for a talk. videos[].slug is the only source. */
+function generateVideoId(video) {
+  const slug = String(video?.slug ?? "").trim();
+  if (!slug) {
+    const title = String(video?.title || "").trim();
+    throw new Error(`video is missing slug${title ? `: ${title}` : ""}`);
+  }
+  return slug;
 }
 
 function transcriptsDirOf(config) {
@@ -2084,7 +2087,7 @@ function transcriptPageRel(config, video, confDir = null) {
   const dir = transcriptsDirOf(config);
   const subtitle = primarySubtitlePath(video, confDir);
   if (!dir || !subtitle) return null;
-  const id = generateVideoId(video.title);
+  const id = generateVideoId(video);
   if (!id) return null;
   const section = String(subtitle).split("/").slice(-2, -1)[0];
   return section ? `${dir}/${section}/${id}.html` : `${dir}/${id}.html`;

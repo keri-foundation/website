@@ -63,12 +63,14 @@ function escHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function generateVideoId(title) {
-  return String(title || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
+/** URL fragment for a talk. videos[].slug is the only source. */
+function generateVideoId(video) {
+  const slug = String(video?.slug ?? "").trim();
+  if (!slug) {
+    const title = String(video?.title || "").trim();
+    throw new Error(`video is missing slug${title ? `: ${title}` : ""}`);
+  }
+  return slug;
 }
 
 function srtTimeToSeconds(hms, ms) {
@@ -668,12 +670,7 @@ async function main() {
       continue;
     }
 
-    const videoId = generateVideoId(video.title);
-    if (!videoId) {
-      console.warn(`Skip (empty id): ${video.title}`);
-      skipped++;
-      continue;
-    }
+    const videoId = generateVideoId(video);
 
     const srtAbs = join(galleryDir, ...subtitleRel.split("/"));
     if (!existsSync(srtAbs)) {

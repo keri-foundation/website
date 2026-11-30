@@ -40,6 +40,7 @@
       "order": 1,
       "day": "November 2026",
       "title": "Veridian Wallet Demos Intro - Karla McKenna",
+      "slug": "veridian-wallet-demos-intro-karla-mckenna",
       "speakers": [
         "Karla McKenna"
       ],
@@ -51,6 +52,7 @@
       "order": 2,
       "day": "November 2026",
       "title": "Veridian Wallet Recovery with Smart Cards - Jaime Caso",
+      "slug": "veridian-wallet-recovery-with-smart-cards-jaime-caso",
       "speakers": [
         "Jaime Caso"
       ],
@@ -64,6 +66,7 @@
       "order": 3,
       "day": "November 2026",
       "title": "KERI ACDCs as OpenID Connect - Roberto C. Morano",
+      "slug": "keri-acdcs-as-openid-connect-roberto-c-morano",
       "speakers": [
         "Roberto C. Morano"
       ],

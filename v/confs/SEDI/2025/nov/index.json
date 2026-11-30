@@ -111,6 +111,7 @@
       "order": 1,
       "day": "Morning Session",
       "title": "Opening - Christopher Bramwell",
+      "slug": "opening-christopher-bramwell",
       "speakers": [
         "Christopher Bramwell"
       ],
@@ -122,6 +123,7 @@
       "order": 2,
       "day": "Morning Session",
       "title": "Ryan Hurst",
+      "slug": "ryan-hurst",
       "speakers": [
         "Ryan Hurst"
       ],
@@ -133,6 +135,7 @@
       "order": 3,
       "day": "Morning Session",
       "title": "Cindy George",
+      "slug": "cindy-george",
       "speakers": [
         "Cindy George"
       ],
@@ -144,6 +147,7 @@
       "order": 4,
       "day": "Morning Session",
       "title": "Legislative Panel",
+      "slug": "legislative-panel",
       "speakers": [
         "Legislative Panel"
       ],
@@ -155,6 +159,7 @@
       "order": 5,
       "day": "Morning Session",
       "title": "Daniel Hardman",
+      "slug": "daniel-hardman",
       "speakers": [
         "Daniel Hardman"
       ],
@@ -166,6 +171,7 @@
       "order": 6,
       "day": "Morning Session",
       "title": "Phil Windley",
+      "slug": "phil-windley",
       "speakers": [
         "Phil Windley"
       ],
@@ -177,6 +183,7 @@
       "order": 7,
       "day": "Morning Session",
       "title": "Joe Jackson",
+      "slug": "joe-jackson",
       "speakers": [
         "Joe Jackson"
       ],
@@ -188,6 +195,7 @@
       "order": 8,
       "day": "Morning Session",
       "title": "Wayne Chang",
+      "slug": "wayne-chang",
       "speakers": [
         "Wayne Chang"
       ],
@@ -199,6 +207,7 @@
       "order": 9,
       "day": "Morning Session",
       "title": "Paul Cutler",
+      "slug": "paul-cutler",
       "speakers": [
         "Paul Cutler"
       ],
@@ -210,6 +219,7 @@
       "order": 1,
       "day": "Lunch Panel",
       "title": "Jay Stanley",
+      "slug": "jay-stanley",
       "speakers": [
         "Jay Stanley"
       ],
@@ -221,6 +231,7 @@
       "order": 2,
       "day": "Lunch Panel",
       "title": "Jason Chipman",
+      "slug": "jason-chipman",
       "speakers": [
         "Jason Chipman"
       ],
@@ -232,6 +243,7 @@
       "order": 3,
       "day": "Lunch Panel",
       "title": "Jeremy Grant",
+      "slug": "jeremy-grant",
       "speakers": [
         "Jeremy Grant"
       ],
@@ -243,6 +255,7 @@
       "order": 4,
       "day": "Lunch Panel",
       "title": "Christian Reza",
+      "slug": "christian-reza",
       "speakers": [
         "Christian Reza"
       ],
@@ -254,6 +267,7 @@
       "order": 5,
       "day": "Lunch Panel",
       "title": "Scott Stornetta",
+      "slug": "scott-stornetta",
       "speakers": [
         "Scott Stornetta"
       ],
@@ -265,6 +279,7 @@
       "order": 1,
       "day": "Afternoon Session",
       "title": "Alan Fuller",
+      "slug": "alan-fuller",
       "speakers": [
         "Alan Fuller"
       ],
@@ -276,6 +291,7 @@
       "order": 2,
       "day": "Afternoon Session",
       "title": "Scott Perry",
+      "slug": "scott-perry",
       "speakers": [
         "Scott Perry"
       ],
@@ -287,6 +303,7 @@
       "order": 3,
       "day": "Afternoon Session",
       "title": "Timothy Ruff",
+      "slug": "timothy-ruff",
       "speakers": [
         "Timothy Ruff"
       ],
@@ -298,6 +315,7 @@
       "order": 4,
       "day": "Afternoon Session",
       "title": "Thomas Mayfield",
+      "slug": "thomas-mayfield",
       "speakers": [
         "Thomas Mayfield"
       ],
@@ -309,6 +327,7 @@
       "order": 5,
       "day": "Afternoon Session",
       "title": "Michael Proper",
+      "slug": "michael-proper",
       "speakers": [
         "Michael Proper"
       ],
@@ -320,6 +339,7 @@
       "order": 6,
       "day": "Afternoon Session",
       "title": "Steve McCown",
+      "slug": "steve-mccown",
       "speakers": [
         "Steve McCown"
       ],
@@ -331,6 +351,7 @@
       "order": 7,
       "day": "Afternoon Session",
       "title": "Simon Wood",
+      "slug": "simon-wood",
       "speakers": [
         "Simon Wood"
       ],
@@ -342,6 +363,7 @@
       "order": 8,
       "day": "Afternoon Session",
       "title": "Closing Q&A - Christopher Bramwell",
+      "slug": "closing-q-a-christopher-bramwell",
       "speakers": [
         "Christopher Bramwell"
       ],

@@ -7762,13 +7762,11 @@
             //  Generate unique ID for a video
             // ─────────────────────────────────────────────────────────────────────
             function generateVideoId(video) {
-                // Create a base ID from title 
-                const baseId = video.title.toLowerCase()
-                    .replace(/[^a-z0-9]/g, '-')
-                    .replace(/-+/g, '-')
-                    .replace(/^-|-$/g, '');
-
-                return baseId;
+                const slug = String(video?.slug ?? "").trim();
+                if (!slug) {
+                    throw new Error(`video is missing slug: ${video?.title || "(no title)"}`);
+                }
+                return slug;
             }
 
             /** Relative path to the static SEO transcript page (mirrors generate-transcript-pages.js). */
