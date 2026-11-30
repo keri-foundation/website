@@ -827,6 +827,15 @@
         return video.speakers.map((name) => String(name || '').trim()).filter(Boolean);
     }
 
+    /** Speaker line for a card or modal. Omitted when the title is already that name. */
+    function speakerDisplayName(video) {
+        const label = videoSpeakerNames(video).join(' & ');
+        if (!label) return '';
+        const norm = (value) => String(value || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+        if (norm(label) === norm(video?.title)) return '';
+        return label;
+    }
+
     function speakerPhotoSources(video, limit = 3) {
         const seen = new Set();
         const sources = [];
@@ -2586,6 +2595,7 @@
     let modalLinksToggleBtn = null;
     let modalPdfBtn = null;
     let modalTitleEl = null;
+    let modalSpeakerEl = null;
     let chaptersSheet = null;
     let chaptersSheetPanel = null;
     let chaptersSheetTitle = null;
@@ -3308,11 +3318,16 @@
         modalTitleEl.className = 'video-modal-title';
         modalTitleEl.id = 'videoModalTitle';
 
+        modalSpeakerEl = document.createElement('p');
+        modalSpeakerEl.className = 'video-modal-speakers';
+        modalSpeakerEl.hidden = true;
+
         modalSourceLink = document.createElement('p');
         modalSourceLink.className = 'video-modal-source';
         modalSourceLink.hidden = true;
 
         headerText.appendChild(modalTitleEl);
+        headerText.appendChild(modalSpeakerEl);
         headerText.appendChild(modalSourceLink);
 
         const headerActions = document.createElement('div');
@@ -3854,6 +3869,9 @@
         }
 
         modalTitleEl.textContent = video.title;
+        const modalSpeakerName = speakerDisplayName(video);
+        modalSpeakerEl.textContent = modalSpeakerName;
+        modalSpeakerEl.hidden = !modalSpeakerName;
         modalVideoEl.setAttribute('aria-label', video.title);
         updateModalSourceLink();
         clearModalTranscriptSearch();
@@ -5062,6 +5080,18 @@
         durSpan.appendChild(durLabel);
         durSpan.appendChild(document.createTextNode(video.duration));
 
+        const speakerName = speakerDisplayName(video);
+        if (speakerName) {
+            const speakerSpan = document.createElement('span');
+            speakerSpan.className = 'video-speakers';
+            speakerSpan.textContent = speakerName;
+            const sep = document.createElement('span');
+            sep.className = 'video-meta-sep';
+            sep.setAttribute('aria-hidden', 'true');
+            sep.textContent = '·';
+            metaDiv.appendChild(speakerSpan);
+            metaDiv.appendChild(sep);
+        }
         metaDiv.appendChild(durSpan);
         infoDiv.appendChild(metaDiv);
 

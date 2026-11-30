@@ -2930,11 +2930,29 @@ html.ios-native-fullscreen .promo-player video::cue {
 
 .video-meta {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
+    flex-wrap: wrap;
     font-size: 0.9rem;
     color: var(--muted);
     margin-top: 6px;
+}
+
+.video-speakers,
+.video-modal-speakers {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.video-meta-sep {
+    margin: 0 0.4em;
+    opacity: 0.55;
+}
+
+.video-modal-speakers {
+    margin: 4px 8px 0 0;
+    font-size: 0.92rem;
+    line-height: 1.4;
 }
 
 .video-duration {
