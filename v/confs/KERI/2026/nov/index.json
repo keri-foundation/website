@@ -37,7 +37,7 @@
     "subtitle": "A few bite-size moments from the talks — each clip plays for 10–20 seconds.",
     "clips": [
       {
-        "videoTitle": "Samuel M. Smith – Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
+        "videoTitle": "Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
         "speaker": "Samuel M. Smith",
         "talk": "AI Agent Surveillance Protection",
         "start": 180.697,
@@ -45,7 +45,7 @@
         "quote": "Does that feel like a world you'd like to live in? But you understand that that is the world we're in right now."
       },
       {
-        "videoTitle": "Samuel M. Smith – Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
+        "videoTitle": "Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
         "speaker": "Samuel M. Smith",
         "talk": "AI Agent Surveillance Protection",
         "start": 63,
@@ -53,7 +53,7 @@
         "quote": "Continuous identity means I determine who you are by continuously surveilling everything that you do."
       },
       {
-        "videoTitle": "Samuel M. Smith – Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
+        "videoTitle": "Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
         "speaker": "Samuel M. Smith",
         "talk": "AI Agent Surveillance Protection",
         "start": 341,
@@ -61,7 +61,7 @@
         "quote": "That just means you've created an arms race of surveillance."
       },
       {
-        "videoTitle": "Samuel M. Smith – Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
+        "videoTitle": "Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
         "speaker": "Samuel M. Smith",
         "talk": "AI Agent Surveillance Protection",
         "start": 758.5,
@@ -69,7 +69,7 @@
         "quote": "The answer isn't continuous surveillance. It is just key management. If we do key management well, AI cyber can't attack us, can't attack you, can't attack anybody."
       },
       {
-        "videoTitle": "Samuel M. Smith: The state and the future of the KERI Suite",
+        "videoTitle": "The state and the future of the KERI Suite",
         "speaker": "Samuel M. Smith",
         "talk": "State of the KERI Suite",
         "start": 503,
@@ -77,7 +77,7 @@
         "quote": "I call it the era of the ledger wars. Everybody decided that digital identity based on blockchain was the coolest thing."
       },
       {
-        "videoTitle": "Samuel M. Smith & Ryan Hansen – Progress report: The 5W’s of KERI: Witnesses, Watchers, Wallet, Web, and Wizard PLUS Bulk issuances and anchoring in Merkle Trees",
+        "videoTitle": "Progress report: The 5W’s of KERI: Witnesses, Watchers, Wallet, Web, and Wizard PLUS Bulk issuances and anchoring in Merkle Trees",
         "speaker": "Samuel M. Smith & Ryan Hansen",
         "talk": "5W's Progress Report",
         "start": 3493,
@@ -85,7 +85,7 @@
         "quote": "Without anchoring, you've missed most of the security properties of what KERI provides."
       },
       {
-        "videoTitle": "Ryan Hansen & Samuel M. Smith –  Open infrastructure for KERI-based digital identity",
+        "videoTitle": "Open infrastructure for KERI-based digital identity",
         "speaker": "Ryan Hansen & Samuel M. Smith",
         "talk": "Open Infrastructure",
         "start": 71,
@@ -118,7 +118,7 @@
     {
       "order": 1,
       "day": "Mini Conference nov 2026",
-      "title": "Samuel M. Smith: The state and the future of the KERI Suite",
+      "title": "The state and the future of the KERI Suite",
       "slug": "samuel-m-smith-the-state-and-the-future-of-the-keri-suite",
       "speakers": [
         "Samuel M. Smith"
@@ -158,7 +158,7 @@
     {
       "order": 6,
       "day": "Mini Conference nov 2026",
-      "title": "Ryan Hansen & Samuel M. Smith –  Open infrastructure for KERI-based digital identity",
+      "title": "Open infrastructure for KERI-based digital identity",
       "slug": "ryan-hansen-samuel-m-smith-open-infrastructure-for-keri-based-digital-identity",
       "speakers": [
         "Ryan Hansen",
@@ -199,7 +199,7 @@
     {
       "order": 3,
       "day": "Mini Conference nov 2026",
-      "title": "Kent Bull – did:webs, why the ‘s’ matters most",
+      "title": "did:webs, why the ‘s’ matters most",
       "slug": "kent-bull-did-webs-why-the-s-matters-most",
       "speakers": [
         "Kent Bull"
@@ -238,7 +238,7 @@
     {
       "order": 4,
       "day": "Mini Conference nov 2026",
-      "title": "Samuel M. Smith – Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
+      "title": "Utah SEDI Public Identity Utility as bootstrap for AI Agent Surveillance Protection with KERI",
       "slug": "samuel-m-smith-utah-sedi-public-identity-utility-as-bootstrap-for-ai-agent-surveillance-protection-with-keri",
       "speakers": [
         "Samuel M. Smith"
@@ -280,7 +280,7 @@
     {
       "order": 5,
       "day": "Mini Conference nov 2026",
-      "title": "Ryan Hansen & Evan Asakawa – Demonstration KERISuite",
+      "title": "Demonstration KERISuite",
       "slug": "ryan-hansen-evan-asakawa-demonstration-kerisuite",
       "speakers": [
         "Ryan Hansen",
@@ -325,7 +325,7 @@
     {
       "order": 2,
       "day": "Mini Conference nov 2026",
-      "title": "Samuel M. Smith & Ryan Hansen – Progress report: The 5W’s of KERI: Witnesses, Watchers, Wallet, Web, and Wizard PLUS Bulk issuances and anchoring in Merkle Trees",
+      "title": "Progress report: The 5W’s of KERI: Witnesses, Watchers, Wallet, Web, and Wizard PLUS Bulk issuances and anchoring in Merkle Trees",
       "slug": "samuel-m-smith-ryan-hansen-progress-report-the-5w-s-of-keri-witnesses-watchers-wallet-web-and-wizard-plus-bulk-issuances-and-anchoring-in-merkle-trees",
       "speakers": [
         "Samuel M. Smith",

@@ -35,7 +35,7 @@
     "subtitle": "Short moments from the talks.",
     "clips": [
       {
-        "videoTitle": "Talk Title - Speaker Name",
+        "videoTitle": "Talk Title",
         "speaker": "Speaker Name",
         "talk": "Talk Title",
         "start": "00:00:30",
@@ -55,7 +55,7 @@
     {
       "order": 1,
       "day": "Day 1",
-      "title": "Talk Title - Speaker Name",
+      "title": "Talk Title",
       "slug": "talk-title-speaker-name",
       "youtubeId": "YOUTUBE_VIDEO_ID",
       "speakers": ["Speaker Name"],
@@ -85,7 +85,7 @@
     {
       "order": 1,
       "day": "Interviews",
-      "title": "Interview - Speaker Name",
+      "title": "Interview",
       "slug": "interview-speaker-name",
       "youtubeId": "YOUTUBE_VIDEO_ID",
       "speakers": ["Speaker Name"],

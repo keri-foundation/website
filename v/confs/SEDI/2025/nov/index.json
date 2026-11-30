@@ -15,7 +15,7 @@
     "subtitle": "Ten bite-size moments from the talks — each clip plays for 10–20 seconds.",
     "clips": [
       {
-        "videoTitle": "Opening - Christopher Bramwell",
+        "videoTitle": "Opening",
         "speaker": "Christopher Bramwell",
         "talk": "Opening",
         "start": "12:10",
@@ -110,7 +110,7 @@
     {
       "order": 1,
       "day": "Morning Session",
-      "title": "Opening - Christopher Bramwell",
+      "title": "Opening",
       "slug": "opening-christopher-bramwell",
       "speakers": [
         "Christopher Bramwell"
@@ -362,7 +362,7 @@
     {
       "order": 8,
       "day": "Afternoon Session",
-      "title": "Closing Q&A - Christopher Bramwell",
+      "title": "Closing Q&A",
       "slug": "closing-q-a-christopher-bramwell",
       "speakers": [
         "Christopher Bramwell"
