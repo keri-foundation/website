@@ -1,36 +1,36 @@
 1
 00:00:00,000 --> 00:00:06,940
 As 10 minutes is a short period of time
-to get quite a bit done. I am… looks like
+to get quite a bit done, I am… looks like
 
 2
 00:00:06,940 --> 00:00:11,980
-this mic is live since I'm going to
-leave this here. I'll make this quick here.
+this mic is live, since I'm going to
+leave this here. I'll make this quick.
 
 3
 00:00:12,520 --> 00:00:17,540
-I've been in working for companies like
+I've been working for companies like
 Google, Microsoft, Amazon, and others for
 
 4
 00:00:17,540 --> 00:00:24,360
-the last 30 something years focusing
+the last 30-something years, focusing
 on technologies like authentication.
 
 5
 00:00:24,460 --> 00:00:27,660
-Today what I'm going to talk to you about
-is what is digital identity. And this was
+Today, what I'm going to talk to you about
+is what is digital identity. And there's
 
 6
 00:00:27,660 --> 00:00:32,720
-a little bit of bias in this, But I'm going
+a little bit of bias in this, but I'm going
 to try to get through about 30 years
 
 7
 00:00:32,720 --> 00:00:41,360
-of lessons in what I have left here.
+of lessons in what time I have left here.
 Identity is not new. This is a picture of
 
 8
@@ -49,8 +49,7 @@ is a point
 
 11
 00:00:55,780 --> 00:01:00,000
-that authentication is of transaction
-actions is something that we've been
+that authentication of transactions is something that we've been
 
 12
 00:01:00,000 --> 00:01:04,160
@@ -60,7 +59,7 @@ this is the earliest example I could find.
 13
 00:01:04,920 --> 00:01:09,800
 But we've been trying over and over to
-solve this problem and each generation of
+solve this problem, and each generation
 
 14
 00:01:09,800 --> 00:01:13,580
@@ -84,7 +83,7 @@ that you can follow for a paper on
 
 18
 00:01:24,720 --> 00:01:30,060
-successes and failures in this space
+successes and failures in this space,
 as I'm going to go fairly fast here. What
 
 19
@@ -95,7 +94,7 @@ identity is. It is not a better document.
 20
 00:01:35,520 --> 00:01:42,060
 Digital identity is materially different
-than the one-time issuance of a document
+from the one-time issuance of a document
 
 21
 00:01:42,060 --> 00:01:48,180
@@ -120,22 +119,22 @@ important? Because seven out of ten of the
 25
 00:02:04,540 --> 00:02:08,740
 projects that I've looked at over the last
-several decades and then you'll see those
+several decades, and you'll see those
 
 26
 00:02:08,740 --> 00:02:12,160
-in that white paper have failed and they
-failed because they looked at this as a
+in that white paper, have failed. They
+failed because they looked at this not as a
 
 27
 00:02:12,160 --> 00:02:15,860
-government not as a governance problem
-but as a technology problem as IT or
+governance problem but as a technology
+problem, as IT or
 
 28
 00:02:15,860 --> 00:02:20,060
 procurement. That's why it's
-important that we're all here today and
+important that we're all here today, and
 
 29
 00:02:20,060 --> 00:02:25,160
@@ -144,8 +143,8 @@ this conversation. This is a model shift.
 
 30
 00:02:25,660 --> 00:02:30,240
-State issues document you carry it,
-verifier inspects it. That's what we're
+The state issues a document, you carry it,
+the verifier inspects it. That's what we're
 
 31
 00:02:30,240 --> 00:02:36,000
@@ -155,7 +154,7 @@ it mean to have civic digital identity,
 32
 00:02:36,260 --> 00:02:40,540
 it's much larger than just my name is Ryan
-Hurst. There's many endorsements about
+Hurst. There are many endorsements about
 
 33
 00:02:40,540 --> 00:02:44,900
@@ -170,11 +169,11 @@ thing, but I also am a parent. I also have
 35
 00:02:51,280 --> 00:02:55,340
 other attributes about me that are
-important and the state is involved in
+important, and the state is involved in
 
 36
 00:02:55,340 --> 00:02:59,620
-many elements of those and being able
+many elements of those, and being able
 to prove that to third parties is becoming
 
 37
@@ -194,7 +193,7 @@ and we have to start with a set of guiding
 
 40
 00:03:14,240 --> 00:03:20,620
-principles which is why again I think
+principles, which is why, again, I think
 SEDI is an important project. One of the
 
 41
@@ -204,7 +203,7 @@ look at digital identity versus our paper
 
 42
 00:03:24,360 --> 00:03:31,040
-history historical analog is that they
+historical analog is that they
 actually codify the policy that you all
 
 43
@@ -220,7 +219,7 @@ verify it may also need to be changing.
 45
 00:03:41,060 --> 00:03:44,720
 We have to think a little bit more
-holistically than that issuance moment. We
+holistically than just that issuance moment. We
 
 46
 00:03:44,720 --> 00:03:48,920
@@ -244,12 +243,12 @@ back at the failed systems.
 50
 00:04:02,300 --> 00:04:07,400
 What is maintained over time?
-There's a lot of status changes. Licenses
+There are a lot of status changes. Licenses
 
 51
 00:04:07,400 --> 00:04:12,680
 get suspended, whether it be medical
-or driver's license or credentials may get
+or driver's license, or credentials may get
 
 52
 00:04:12,680 --> 00:04:17,540
@@ -259,12 +258,12 @@ Algorithms may need to be changed over
 53
 00:04:17,540 --> 00:04:21,780
 time. These are probabilistically secure
-methods to prove these things and so we
+methods to prove these things, and so we
 
 54
 00:04:21,780 --> 00:04:25,540
 may have to change them. For example,
-post -quantum cryptography is coming in the
+post-quantum cryptography is coming in the
 
 55
 00:04:25,540 --> 00:04:31,980
@@ -279,7 +278,7 @@ is going to become increasingly important.
 57
 00:04:37,680 --> 00:04:43,380
 If we look at these failure patterns,
-there's many that we can point at. One of
+there are many that we can point at. One of
 
 58
 00:04:43,380 --> 00:04:48,980
@@ -293,7 +292,7 @@ pure and perfect. From their definition of
 
 60
 00:04:55,120 --> 00:05:00,260
-technically pure, and perfect and it
+technically pure, and it
 was an abysmal failure. Nobody adopted it
 
 61
@@ -313,7 +312,7 @@ money spent with no return on investment.
 
 64
 00:05:17,180 --> 00:05:22,320
-Not something that we can afford. UK is
+Not something that we can afford. The UK is
 another great example. I can't go into the
 
 65
@@ -353,13 +352,13 @@ government service that is loved, but I
 
 72
 00:05:54,200 --> 00:05:59,160
-think that it's fair to say that that
-particular program is. U.S. government has
+think it's fair to say that particular
+program is. The U.S. government has
 
 73
 00:05:59,160 --> 00:06:04,740
-its own as well and there's others that
-have elements of success but we'll go into
+its own as well, and there are others that
+have elements of success, but we'll go into
 
 74
 00:06:04,740 --> 00:06:10,200
@@ -368,8 +367,8 @@ Why is this important? I'm from the state
 
 75
 00:06:10,200 --> 00:06:14,520
-of Washington. We have the honor of I
-believe being the largest COVID fraud for
+of Washington. We have the honor of, I
+believe, being the largest COVID fraud in
 
 76
 00:06:14,520 --> 00:06:22,060
@@ -378,7 +377,7 @@ Africa got more than we did. This is a
 
 77
 00:06:22,060 --> 00:06:26,620
-big problem and it's a problem because
+big problem, and it's a problem because
 we didn't invest ahead of time. We didn't
 
 78
@@ -388,7 +387,7 @@ the government to be able to identify its
 
 79
 00:06:29,960 --> 00:06:37,400
-citizens online and we can't let this
+citizens online, and we can't let this
 pattern repeat again. Why does this
 
 80
@@ -403,8 +402,8 @@ a fake utility bill, birth certificate, and
 
 82
 00:06:46,980 --> 00:06:50,820
-whatever easily with just a few types
-of on my keyboard that you're going to
+whatever easily with just a few taps
+on my keyboard that you're going to
 
 83
 00:06:50,820 --> 00:06:55,960
@@ -439,12 +438,12 @@ that in the context of security breaches,
 89
 00:07:16,760 --> 00:07:21,480
 88% of security breaches tracked by
-two companies, roughly that figure, I think
+two companies, roughly that figure — I think
 
 90
 00:07:21,480 --> 00:07:26,200
-they have two slightly different numbers
-but very similar, were just using stolen
+they have two slightly different numbers,
+but very similar — were just using stolen
 
 91
 00:07:26,200 --> 00:07:31,440
@@ -478,7 +477,7 @@ does this matter for you? You don't manage
 
 97
 00:07:58,040 --> 00:08:01,720
-digital identity in abstract. There's a
+digital identity in the abstract. There are a
 lot of different examples of this that
 
 98
@@ -503,12 +502,12 @@ get a driver's license. Many of these other
 
 102
 00:08:19,260 --> 00:08:23,180
-elements, my wife carries our marriage
+elements. My wife carries our marriage
 license because she's from another
 
 103
 00:08:23,180 --> 00:08:26,600
-country. When we travel because it's
+country when we travel, because it's
 part of her digital identity. All of these
 
 104
@@ -533,12 +532,12 @@ that particularly well. Since this is a
 
 108
 00:08:48,980 --> 00:08:52,500
-codified thing, the question becomes
+codified thing, the question becomes:
 when policy changes, how does the digital
 
 109
 00:08:52,500 --> 00:08:58,020
-identity get affected? It. Because it's
+identity get affected? Because it's
 policy-based, how are you actually going
 
 110
@@ -548,8 +547,8 @@ you have no utility function for your
 
 111
 00:09:01,940 --> 00:09:05,240
-deployment, some scenarios that are
-enabled that are actually meaningful to
+deployment, no scenarios enabled that are
+actually meaningful to
 
 112
 00:09:05,240 --> 00:09:08,420
@@ -559,7 +558,7 @@ go through the hassle of doing it no matter
 113
 00:09:08,420 --> 00:09:13,180
 how beautiful the solution you build is.
-Because it's how are you going to maintain
+And how are you going to maintain
 
 114
 00:09:13,180 --> 00:09:17,560
@@ -579,7 +578,7 @@ using things online anymore. We don't
 117
 00:09:26,640 --> 00:09:29,840
 want to exclude an entire segment of
-our society and there's of course other
+our society, and there are, of course, other
 
 118
 00:09:29,840 --> 00:09:34,940
@@ -623,6 +622,6 @@ should have set out to do. That is my
 
 126
 00:10:06,180 --> 00:10:09,500
-presentations. Ladies and
-gentlemen, I appreciate your time today.!
+presentation. Ladies and
+gentlemen, I appreciate your time today.
 

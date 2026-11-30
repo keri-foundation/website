@@ -25,8 +25,8 @@ trusted relationship online. And we used
 
 6
 00:00:26,520 --> 00:00:32,580
-to talk about with trust credentials
-that was going to be like with identity and
+to talk about, with trust credentials,
+that it was going to be like with identity and
 
 7
 00:00:32,580 --> 00:00:37,680
@@ -35,7 +35,7 @@ something you know and something you have.
 
 8
 00:00:38,020 --> 00:00:43,740
-But that is becoming not sufficient. And
+But that is becoming insufficient. And
 what we need is something you can prove.
 
 9
@@ -51,7 +51,7 @@ of the credential. And I just want to
 11
 00:00:53,940 --> 00:00:59,520
 point out that this is actually new
-territory for states to be leaning in to
+territory for states to be leaning into
 
 12
 00:00:59,520 --> 00:01:04,600
@@ -70,7 +70,7 @@ online age changes the nature of these
 
 15
 00:01:15,520 --> 00:01:22,540
-things. Okay, in the digital age where
+things. In the digital age, where
 so much of our lives have moved online
 
 16
@@ -85,7 +85,7 @@ relationships have moved online, this
 
 18
 00:01:33,080 --> 00:01:37,520
-identity, digital identity becomes
+digital identity becomes
 absolutely critical infrastructure.
 
 19
@@ -105,8 +105,8 @@ good identity verification. For
 
 22
 00:01:54,680 --> 00:02:00,780
-at the state level, public social services
-systems like food stamps or unemployment
+example, at the state level, public social
+services systems like food stamps or unemployment
 
 23
 00:02:00,780 --> 00:02:06,200
@@ -150,7 +150,7 @@ trustworthy for identity. Professional
 
 31
 00:02:46,480 --> 00:02:51,580
-licenses and education credential and
+licenses and education credentials and
 also our corrections and public safety
 
 32
@@ -160,7 +160,7 @@ we have a plethora of use cases as well
 
 33
 00:02:58,100 --> 00:03:02,880
-that that rely on secure online
+that rely on secure online
 infrastructure, whether it's verifying
 
 34
@@ -185,8 +185,8 @@ But we have a big problem. As part of
 
 38
 00:03:24,240 --> 00:03:29,580
-my organization, we have the state cyber
-security center. And what we see is we're
+my organization, we have the state cybersecurity
+center. And what we see is we're
 
 39
 00:03:29,580 --> 00:03:34,700
@@ -251,17 +251,17 @@ to recover. When we think about SEDI and
 51
 00:04:46,760 --> 00:04:52,780
 we think about keys, cryptographic keys
-that are the backing that credential. What
+that are the backing of that credential. What
 
 52
 00:04:52,780 --> 00:04:56,500
-I'm talking about for the technical person
-and the technical people in the room is we
+I'm talking about, for the technical
+people in the room, is we
 
 53
 00:04:56,500 --> 00:05:02,460
 need a way to rotate those keys. One of
-the concerns I have about the current MDL
+the concerns I have about the current mDL
 
 54
 00:05:02,460 --> 00:05:07,500

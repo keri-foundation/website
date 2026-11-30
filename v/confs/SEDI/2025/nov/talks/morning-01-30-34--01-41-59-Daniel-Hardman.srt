@@ -46,11 +46,11 @@ things that are going on in identity that
 10
 00:01:00,720 --> 00:01:08,800
 have been widely reported. This is what
-it came up with and this is of course an
+it came up with, and this is, of course, an
 
 11
 00:01:08,800 --> 00:01:14,180
-AI summary but the point of this is not
+AI summary, but the point of this is not
 the specific headlines. The main point of
 
 12
@@ -65,12 +65,12 @@ in the space. And as I was watching this
 
 14
 00:01:25,580 --> 00:01:29,000
-list come in from AI what was going
-through my head that is that Billy Joel
+list come in from AI, what was going
+through my head was that Billy Joel
 
 15
 00:01:29,000 --> 00:01:34,200
-song, We Didn't Start the Fire. You know
+song, "We Didn't Start the Fire." You know
 what I'm talking about? There's just so
 
 16
@@ -95,7 +95,7 @@ generalizations. These generalizations are
 
 20
 00:01:55,440 --> 00:02:00,020
-partly subjective, perspective, but I
+partly subjective perspective, but I
 think they're a useful mental model for
 
 21
@@ -111,12 +111,12 @@ around it. My generalizations basically say
 23
 00:02:11,840 --> 00:02:17,040
 that there have been three waves of
-innovation in identity and I would start
+innovation in identity. And
 
 24
 00:02:17,040 --> 00:02:21,400
-the really interesting and this is digital
-identity by the way. I would start these
+this is digital
+identity, by the way. I would start these
 
 25
 00:02:21,400 --> 00:02:26,060
@@ -130,17 +130,17 @@ in 1976. You could possibly go back to
 
 27
 00:02:31,240 --> 00:02:36,640
-email which was a little bit earlier than
+email, which was a little bit earlier than
 Diffie-Hellman. But anyway, and then I
 
 28
 00:02:36,640 --> 00:02:41,180
-would say that there's these three bands
-of or waves of innovation and they have
+would say that there are these three bands
+or waves of innovation, and they have
 
 29
 00:02:41,180 --> 00:02:47,040
-characteristics that are common or
+characteristics that are common, or
 commonalities in the way they think about
 
 30
@@ -199,7 +199,7 @@ happened since then that kind of keeps
 
 41
 00:03:48,800 --> 00:03:55,320
-those key assumptions. Solutions. And
+those key assumptions. And
 by the way, when I represent these three
 
 42
@@ -239,12 +239,12 @@ The second band of identity innovation
 
 49
 00:04:37,920 --> 00:04:43,200
-I would kind of track back HIPA is kind of
+I would kind of track back HIPAA is kind of
 an outlier in the fact that it came about
 
 50
 00:04:43,200 --> 00:04:47,980
-pretty early and by the way HIPA has Utah
+pretty early and by the way HIPAA has Utah
 roots. I didn't know that until yesterday
 
 51
@@ -285,7 +285,7 @@ keys. Now we're identifying people by
 58
 00:05:20,020 --> 00:05:27,900
 identifiers. And we're using probably
-upgraded cryptography like elliptic curve
+upgraded cryptography, like elliptic curve
 
 59
 00:05:27,900 --> 00:05:31,680
@@ -300,12 +300,12 @@ band. But there's a lot of the notion of
 61
 00:05:36,800 --> 00:05:42,120
 wallets, digital wallets was a big deal.
-And then there are a lot of dissonance
+And then there was a lot of dissonance
 
 62
 00:05:42,120 --> 00:05:48,440
 around privacy issues as this yellow band
-kind of came about. Out. The third wave of
+kind of came about. The third wave of
 
 63
 00:05:48,440 --> 00:05:55,220
@@ -350,7 +350,7 @@ that things will go wrong. The question
 71
 00:06:43,320 --> 00:06:47,200
 becomes what do you do when things
-go wrong? Wrong, not how do you prevent
+go wrong, not how do you prevent
 
 72
 00:06:47,200 --> 00:06:52,220
@@ -359,7 +359,7 @@ unrealistic question in some ways. And
 
 73
 00:06:52,220 --> 00:06:56,760
-there's different cryptographic
+there are different cryptographic
 primitives. There's identifiers, yes, but
 
 74
@@ -369,8 +369,8 @@ which have certain desirable properties,
 
 75
 00:07:02,760 --> 00:07:09,220
-so forth. And an emphasis on look post
--quantum is going to be a reality soon.
+so forth. And an emphasis on—look,
+post-quantum is going to be a reality soon.
 
 76
 00:07:09,460 --> 00:07:14,440
@@ -380,11 +380,11 @@ foolish to build an identity system that's
 77
 00:07:14,440 --> 00:07:20,380
 not ready for post-quantum at this point
-when NIST has already announced post
+when NIST has already announced post-
 
 78
 00:07:20,380 --> 00:07:22,800
--quantum standards.
+quantum standards.
 
 79
 00:07:24,360 --> 00:07:30,420
@@ -403,7 +403,7 @@ things that are pulling solutions to the
 
 82
 00:07:44,580 --> 00:07:52,300
-yellow and the red band. Hands and you can
+yellow and the red band. And you can
 see what I've said roughly kind of argues
 
 83
@@ -439,7 +439,7 @@ the EUDI initiative has enormous, enormous
 89
 00:08:32,560 --> 00:08:38,680
 momentum. It's a juggernaut in Europe.
-But it doesn't, it's not without its
+But it's not without its
 
 90
 00:08:38,680 --> 00:08:44,740
@@ -559,11 +559,11 @@ of dimensions to losslessness. There's
 113
 00:10:55,540 --> 00:11:01,420
 time-related dimensions like how long does
-this evidence persist. There's governance
+this evidence persist. There's governance-
 
 114
 00:11:01,420 --> 00:11:06,940
--related dimensions to evidence.
+related dimensions to evidence.
 There's post-quantum cryptography related
 
 115

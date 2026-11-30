@@ -45,7 +45,7 @@ that you are stuck with and you cannot get
 
 10
 00:00:48,560 --> 00:00:52,760
-rid of that will track you across
+rid of, that will track you across
 different areas. If one company is
 
 11
@@ -61,11 +61,11 @@ their silos, that is good for privacy. A
 13
 00:00:59,260 --> 00:01:04,760
 national identity system creates a unique
-identifier. And we've always… We oppose
+identifier. We've always… we oppose
 
 14
 00:01:04,760 --> 00:01:12,440
-RealID because it basically turned
+REAL ID because it basically turned
 our driver's licenses into a de facto
 
 15
@@ -75,7 +75,7 @@ Now, a lot of the bad consequences that we
 
 16
 00:01:16,760 --> 00:01:20,780
-feared that would come from that have
+feared would come from that have
 not materialized. It's sort of a low-key
 
 17
@@ -125,7 +125,7 @@ as a license to drive. You need
 
 26
 00:02:02,720 --> 00:02:07,080
-to, it's probably in the public interest
+to— it's probably in the public interest
 to license people who are drivers, but it
 
 27
@@ -145,17 +145,17 @@ digital identity proponents, of course.
 
 30
 00:02:24,160 --> 00:02:28,940
-We, I was ignoring the digital
+I was ignoring the digital
 identity issue for a while because it
 
 31
 00:02:28,940 --> 00:02:32,340
 seemed like nothing was going to happen.
-And then in around 2001, I wrote a big
+And then in around 2021, I wrote a big
 
 32
 00:02:32,340 --> 00:02:36,520
-report because it seemed like this MDL
+report because it seemed like this mDL
 thing was really happening in the States.
 
 33
@@ -176,7 +176,7 @@ tech companies like Apple and Google and
 36
 00:02:52,880 --> 00:02:59,200
 some government agencies like DHS and
-AMVA. And we don't know who else is on it.
+AAMVA. And we don't know who else is on it.
 
 37
 00:02:59,280 --> 00:03:03,360
@@ -206,7 +206,7 @@ government and the governed, that was very
 42
 00:03:16,680 --> 00:03:22,040
 dubious. And in fact, the ISO standard,
-the MDL standard, reflects the interests
+the mDL standard, reflects the interests
 
 43
 00:03:22,040 --> 00:03:25,200
@@ -230,7 +230,7 @@ been granted to them by the DMVs under
 
 47
 00:03:37,180 --> 00:03:45,120
-this thing. We did a report in 2001
+this thing. We did a report in 2021
 called Identity Crisis. And then over
 
 48
@@ -240,7 +240,7 @@ our technologist and others, refined our
 
 49
 00:03:49,600 --> 00:03:55,900
-thinking and put out a last year a set
+thinking and put out last year a set
 of state legislative recommendations for
 
 50
@@ -255,13 +255,13 @@ second version now. But the question
 
 52
 00:04:05,800 --> 00:04:09,140
-we've been hearing talk all day today. We
-need a privacy protecting digital identity
+we've been hearing all day today. We
+need a privacy-protecting digital identity
 
 53
 00:04:09,140 --> 00:04:11,660
-system. We're going to have digital
-identity needs to be privacy protective.
+system. Digital identity needs to be
+privacy protective.
 
 54
 00:04:12,300 --> 00:04:15,500
@@ -276,7 +276,7 @@ answer and put some meat on the bones
 56
 00:04:18,900 --> 00:04:23,180
 there. This report basically has 12
-items that we think state legislature
+items that we think state legislatures
 
 57
 00:04:23,180 --> 00:04:27,460
@@ -301,7 +301,7 @@ you can with technology because it's much
 61
 00:04:38,580 --> 00:04:45,020
 harder to change and to back out of.
-Let me just I'm going to mention quickly
+Let me just— I'm going to mention quickly
 
 62
 00:04:45,020 --> 00:04:48,280
@@ -311,7 +311,7 @@ so you have a flavor. You can look it up if
 63
 00:04:48,280 --> 00:04:51,180
 you're interested in any of those more. I
-might highlight one two, which might be
+might highlight one or two, which might be
 
 64
 00:04:51,180 --> 00:04:54,020
@@ -345,12 +345,12 @@ the companies that are their contractors to
 
 70
 00:05:20,000 --> 00:05:24,120
-see that that I've done that and what time
+see that I've done that and what time
 and at what liquor store and everywhere
 
 71
 00:05:24,120 --> 00:05:33,700
-else that I show my ID. Locker's offices,
+else that I show my ID. doctors' offices,
 etc. And it needs to be built without that
 
 72
@@ -375,18 +375,18 @@ doctor's offices, the companies involved
 
 76
 00:05:56,220 --> 00:06:00,180
-should not be able to… First of all, if I,
-for example, if I have to prove I'm over
+should not be able to… First of all, if,
+for example, I have to prove I'm over
 
 77
 00:06:00,180 --> 00:06:06,740
 18 or I'm over 21, they should just get a
-binary which a binary bit which says, yes,
+binary bit which says, yes,
 
 78
 00:06:06,820 --> 00:06:11,340
-no, this person's over 21 and it's
-encrypted and proofed. But there shouldn't
+no, this person's over 21, and it's
+encrypted and proven. But there shouldn't
 
 79
 00:06:11,340 --> 00:06:16,380
@@ -395,12 +395,12 @@ identifier that is passed over as part of
 
 80
 00:06:16,380 --> 00:06:20,020
-that that can later be used to correlate
+that can later be used to correlate
 all your presentations. And there are
 
 81
 00:06:20,020 --> 00:06:24,600
-there are readily available cryptographic
+readily available cryptographic
 techniques that can make that possible.
 
 82
@@ -410,12 +410,12 @@ protecting digital identity system. New
 
 83
 00:06:30,540 --> 00:06:37,500
-Jersey, which may have outside of Utah
+Jersey, which may have, outside of Utah,
 the best digital driver's license law, has
 
 84
 00:06:37,500 --> 00:06:40,960
-this. They say their law says, which
+this. Their law says, which
 was just passed a couple months ago, the
 
 85
@@ -426,11 +426,11 @@ driver's license or non-digital license
 86
 00:06:44,640 --> 00:06:49,220
 includes techniques and methodologies that
-ensure that multiple presentations of non
+ensure that multiple presentations of non-
 
 87
 00:06:49,220 --> 00:06:53,020
--unique data by a the holder cannot be
+unique data by the holder cannot be
 linked together by one or more verifiers.
 
 88
@@ -461,11 +461,11 @@ more than they need for that transaction.
 93
 00:07:17,980 --> 00:07:20,680
 Here's an interesting one and I talked
-about this in one of breakouts, there
+about this in one of the breakouts, there
 
 94
 00:07:20,680 --> 00:07:23,940
-shouldn't be a government's kill switch
+shouldn't be a government kill switch
 for your identity. And I think that's
 
 95
@@ -476,7 +476,7 @@ the government endorses your identity and
 96
 00:07:27,980 --> 00:07:32,140
 doesn't create or bestow upon you
-your identity. But in bureaucratic sense,
+your identity. But in a bureaucratic sense,
 
 97
 00:07:32,280 --> 00:07:37,520
@@ -501,11 +501,11 @@ of our proposals are trying to avoid this
 101
 00:07:51,960 --> 00:07:55,760
 so that your digital identity doesn't
-become the key to actually doing your
+become the key to actually doing
 
 102
 00:07:55,760 --> 00:08:00,960
-ability to do anything in life, which is
+anything in life, which is
 a real threat. Make it so you can't live
 
 103
@@ -530,7 +530,7 @@ had before. But with a central digital
 
 107
 00:08:17,060 --> 00:08:23,180
-identity becomes a very real possibility
+identity, it becomes a very real possibility
 and danger. We think that there should be
 
 108
@@ -560,8 +560,8 @@ people have a choice of wallets. We think
 
 113
 00:08:45,740 --> 00:08:49,360
-that like forcing people to run government
-code on their personal phones is bad idea.
+that forcing people to run government
+code on their personal phones is a bad idea.
 
 114
 00:08:49,700 --> 00:08:54,280
@@ -571,7 +571,7 @@ it is, it should certainly be open source.
 115
 00:08:55,280 --> 00:08:59,780
 But it's better to have the free market
-provide lots of different wallets provided
+provide lots of different wallets, provided
 
 116
 00:08:59,780 --> 00:09:02,800
@@ -581,7 +581,7 @@ people can pick whose wallet they want to
 117
 00:09:02,800 --> 00:09:06,540
 put it in whether it's Google's or
-Samsung's or Apple's or maybe you know
+Samsung's or Apple's or maybe, you know,
 
 118
 00:09:06,540 --> 00:09:10,260
@@ -590,7 +590,7 @@ that you have more trust in or what have
 
 119
 00:09:10,260 --> 00:09:16,760
-you. And we call for and one of
+you. And we call for, and one of
 our biggest things is restrictions on ID
 
 120
@@ -605,12 +605,12 @@ When you go into websites, unless they
 
 122
 00:09:26,200 --> 00:09:29,380
-really need you to approve ID, they do
-not ask you to approve your ID. They're not
+really need you to prove your ID, they do
+not ask you to prove your ID. They're not
 
 123
 00:09:29,380 --> 00:09:33,800
-going to like make you get a camera and go
+going to make you get a camera and go
 in different angles and show your ID. It's
 
 124
@@ -620,7 +620,7 @@ customers and they know that. But if they
 
 125
 00:09:37,460 --> 00:09:40,300
-can send you a pop-up says click here
+can send you a pop-up that says click here
 to send us your digital driver's license,
 
 126
@@ -630,13 +630,13 @@ incentives to do it for advertising and to
 
 127
 00:09:43,960 --> 00:09:49,360
-make sure you know who you are as cookies
+make sure they know who you are as cookies
 go away potentially. For security and
 
 128
 00:09:49,360 --> 00:09:52,940
 forensics. The real danger is that we
-wake up one day, say, oh, you want to
+wake up one day and they say, oh, you want to
 
 129
 00:09:52,940 --> 00:09:55,360
@@ -665,7 +665,7 @@ running out of time rapidly. Let me just
 
 134
 00:10:14,220 --> 00:10:20,060
-finish up by saying that that the really
+finish up by saying that the really
 important thing here is that legislators
 
 135
@@ -675,7 +675,7 @@ we think are important parts of privacy.
 
 136
 00:10:24,120 --> 00:10:26,980
-Maybe some people disagree with we're
+Maybe some people disagree. We're
 going to have disagreements over some of
 
 137
@@ -700,7 +700,7 @@ be back in the hands of the legislature. It
 
 141
 00:10:42,040 --> 00:10:46,080
-should not be in the hands of secret
+should not be in the hands of a secret
 international committee, China and Russia.
 
 142
@@ -710,8 +710,8 @@ of the smaller committee. It should not be
 
 143
 00:10:50,340 --> 00:10:53,360
-technologists in the DMV who are just been
-told to implement it or get to make the
+technologists in the DMV who have just been
+told to implement it, or get to make the
 
 144
 00:10:53,360 --> 00:10:57,580
@@ -720,7 +720,7 @@ not be unaccountable private organizations
 
 145
 00:10:57,580 --> 00:11:02,360
-like AMVA. No shade on AMVA, but they
+like AAMVA. No shade on AAMVA, but they
 came out of the old world where it's about
 
 146
@@ -731,7 +731,7 @@ this is much, much bigger than that. I'm
 147
 00:11:05,960 --> 00:11:09,760
 sorry, licensing your ability to drive.
-This is much bigger than that. And it's,
+This is much bigger than that. And
 
 148
 00:11:09,880 --> 00:11:14,280
@@ -745,13 +745,13 @@ them. Let alone not being subject to the
 
 150
 00:11:18,220 --> 00:11:21,920
-privacy action FOIA and so forth, checks
+Privacy Act, FOIA, and so forth, checks
 and balances on government. And it should
 
 151
 00:11:21,920 --> 00:11:28,060
 not be the TSA. The TSA right now, because
-of RealID, has the power to shape what our
+of REAL ID, has the power to shape what our
 
 152
 00:11:28,060 --> 00:11:33,860
@@ -771,7 +771,7 @@ are questions and I don't know what it'll
 155
 00:11:43,500 --> 00:11:46,980
 look like as it evolves and what the
-ACLU you will think of it, but I think it's
+ACLU will think of it, but I think it's
 
 156
 00:11:46,980 --> 00:11:51,880

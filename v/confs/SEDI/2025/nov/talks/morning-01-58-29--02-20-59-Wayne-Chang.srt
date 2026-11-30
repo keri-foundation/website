@@ -6,7 +6,7 @@ the opportunity to be here and talk more
 2
 00:00:07,880 --> 00:00:12,840
 about the different approaches, especially
-in the context of how do we start with
+in the context of how we start with
 
 3
 00:00:12,840 --> 00:00:17,800
@@ -16,7 +16,7 @@ before we rush to the technology, right?
 4
 00:00:17,920 --> 00:00:22,460
 Because there's an implicit social
-contract, right? That is the use of these
+contract, right, in the use of these
 
 5
 00:00:22,460 --> 00:00:26,280
@@ -30,7 +30,7 @@ convenient or imposed or anything else.
 
 7
 00:00:29,980 --> 00:00:33,980
-else, right? I think we're all here for
+right? I think we're all here for
 the same thing. And being able to move
 
 8
@@ -50,7 +50,7 @@ boulder of time rolls towards them, plant
 
 11
 00:00:48,240 --> 00:00:51,900
-themselves before it and throughout their
+themselves before it and throw out their
 hands. All their lives they've been told
 
 12
@@ -66,17 +66,17 @@ cup of milk. Those people end up squished.
 14
 00:01:00,820 --> 00:01:05,720
 Others step to the side as the boulder
-passes, but are quick to say, see what I
+passes, but are quick to say, "See what I
 
 15
 00:01:05,720 --> 00:01:10,320
 did? I made it roll there. Don't make me
-do it again. These are the ones who get
+do it again." These are the ones who get
 
 16
 00:01:10,320 --> 00:01:15,760
-everyone else squished. Is there not a
-third type of person? There is, but they
+everyone else squished. "Is there not a
+third type of person?" "There is, but they
 
 17
 00:01:15,760 --> 00:01:21,240
@@ -90,8 +90,8 @@ ever so slightly to bend its path. These
 
 19
 00:01:27,200 --> 00:01:31,200
-are the ones who actually changed
-the world, and they terrify me for people
+are the ones who actually change
+the world, and they terrify me, for people
 
 20
 00:01:31,200 --> 00:01:36,340
@@ -100,8 +100,8 @@ And I think the wisdom in that is it takes
 
 21
 00:01:36,340 --> 00:01:41,160
-a diversity of thought approaches and
-use cases and opinions to actually consider
+a diversity of thought, approaches, and
+use cases, and opinions to actually consider
 
 22
 00:01:41,160 --> 00:01:45,600
@@ -120,7 +120,7 @@ I'm really happy that we're in a room with
 
 25
 00:01:56,360 --> 00:02:01,040
-a ton of diverse thinkers from people
+a ton of diverse thinkers, from people
 who are experts on individual rights, what
 
 26
@@ -135,8 +135,8 @@ and privacy aspects of it, adoption, change
 
 28
 00:02:10,000 --> 00:02:16,720
-management and user experience. I think
-that we're very excited to show how these
+management, and user experience. I think
+we're very excited to show how these
 
 29
 00:02:16,720 --> 00:02:22,380
@@ -150,13 +150,13 @@ That's really what we want to showcase and
 
 31
 00:02:26,740 --> 00:02:32,820
-how it can help our existing investments
+how it can help our existing investments;
 we can derive value from those. And
 
 32
 00:02:32,820 --> 00:02:40,320
 especially as we saw with the adoption,
-MDL is in I think 17 states at this point.
+mDL is in, I think, 17 states at this point.
 
 33
 00:02:40,680 --> 00:02:43,680
@@ -170,7 +170,7 @@ million on machines that can accept the
 
 35
 00:02:48,960 --> 00:02:54,320
-MDL. Is that all to waste if it doesn't
+mDL. Is that all to waste if it doesn't
 comply? Or what are we thinking about
 
 36
@@ -196,11 +196,11 @@ a fantastic experience and we're really
 40
 00:03:17,860 --> 00:03:21,920
 happy, of course, with all the work
-that they perform and we had the honor to
+that they performed and we had the honor to
 
 41
 00:03:21,920 --> 00:03:28,720
-support them to have a successful MDL
+support them to have a successful mDL
 issued and being used and utilized in many
 
 42
@@ -231,11 +231,11 @@ a verifier. A verifier is something a
 47
 00:04:03,380 --> 00:04:09,840
 relying party would have. A relying party
-being anything, anyone that accepts and
+being anyone that accepts and
 
 48
 00:04:09,840 --> 00:04:17,000
-consumes a digital identity and MDL. And
+consumes a digital identity, such as an mDL. And
 that can be a government agency that asks
 
 49
@@ -245,22 +245,22 @@ It can be anyone in the private sector. It
 
 50
 00:04:21,540 --> 00:04:27,160
-could be a bank, could be AIDS restricted
+could be a bank, could be age-restricted
 alcohol sales, tobacco, and so on.
 
 51
 00:04:27,160 --> 00:04:34,700
-Whenever they ask for that ID card of your
-driver's license, you can present the MDL
+Whenever they ask for that ID card or your
+driver's license, you can present the mDL
 
 52
 00:04:34,700 --> 00:04:41,300
-or at least that is the purpose and you
+or at least that is the purpose, and you
 can use verifiers as simple as an app or
 
 53
 00:04:41,300 --> 00:04:47,500
-in a fixed point with a scanner or
+at a fixed point with a scanner or
 eventually online. All that technology
 
 54
@@ -275,7 +275,7 @@ between this SEDI wallet and what kind
 
 56
 00:04:57,940 --> 00:05:03,340
-of how is the data transmitted?
+of—how is the data transmitted?
 What happens between this application
 
 57
@@ -286,32 +286,32 @@ that holds a credential on my phone? Well,
 58
 00:05:08,940 --> 00:05:14,240
 originally the ISO standard, which
-is what the Utah MDL is complying to,
+is what the Utah mDL is complying with,
 
 59
 00:05:14,520 --> 00:05:18,960
-along with our close to 20 other
-jurisdictions that issue an MDL that
+along with close to 20 other
+jurisdictions that issue an mDL that
 
 60
 00:05:18,960 --> 00:05:29,640
-complies to the ISO 18013-5, which is the
+complies with ISO 18013-5, which is the
 in-person standard. It had a phone home,
 
 61
 00:05:29,980 --> 00:05:34,240
-it had a connection to the system on
-record that is no longer the case. And
+it had a connection to the system of
+record. That is no longer the case. And
 
 62
 00:05:34,240 --> 00:05:40,280
 similarly, any verification we would
-conduct with a SEDI, it will only consume
+conduct with a SEDI will only consume
 
 63
 00:05:40,280 --> 00:05:45,340
 whatever you have on the phone and you
-present. – And it goes, this could work in
+present. – And this could work in
 
 64
 00:05:45,340 --> 00:05:49,060
@@ -320,7 +320,7 @@ internet or anything. – Correct. It will
 
 65
 00:05:49,060 --> 00:05:56,580
-be done offline because again, it will
+be done offline because, again, it will
 cryptographically analyze whatever you
 
 66
@@ -331,12 +331,12 @@ your digital identity. I always really like
 67
 00:06:01,880 --> 00:06:07,620
 this part where it goes over Bluetooth and
-NFC proximity technologies that involve no
+NFC, proximity technologies that involve no
 
 68
 00:06:07,620 --> 00:06:11,660
 servers, right? It's just peer-to-peer
-over device. That's actually the best
+device to device. That's actually the best
 
 69
 00:06:11,660 --> 00:06:15,460
@@ -351,7 +351,7 @@ valuable from a privacy and usability
 71
 00:06:19,860 --> 00:06:24,480
 perspective. And what we see in that
-wallet is not an MDL. There's no driving
+wallet is not an mDL. There's no driving
 
 72
 00:06:24,480 --> 00:06:29,420
@@ -365,7 +365,7 @@ SEDI credential is that it conforms to the
 
 74
 00:06:37,680 --> 00:06:43,500
-code in SEDI, right? Is the idea. If
+code in SEDI, right? That's the idea. If
 we start looking over here, I told you it
 
 75
@@ -375,18 +375,18 @@ looked in the Utah code, right? And there
 
 76
 00:06:48,320 --> 00:06:54,300
-is SEDI enshrined in it as statutes. And
+is SEDI enshrined in it as statute. And
 when you click in, you're able to see the
 
 77
 00:06:54,300 --> 00:06:58,780
-different definitions, and requirement
+different definitions and requirements
 from Senate Bill 260 that was signed into
 
 78
 00:06:58,780 --> 00:07:03,560
 law by Governor Cox earlier this spring.
-And thank you to representative and
+And thank you to the representative and
 
 79
 00:07:03,560 --> 00:07:09,140
@@ -406,7 +406,7 @@ Data formats, everything else, those
 82
 00:07:19,940 --> 00:07:25,200
 are things to figure out, but making it
-policy-based and starting it from there is
+policy-based and starting from there is
 
 83
 00:07:25,200 --> 00:07:29,520
@@ -416,7 +416,7 @@ the social contract, right? To express the
 84
 00:07:29,520 --> 00:07:33,560
 will of a people and have those as the
-agreed upon controls if someone is to
+agreed-upon controls if someone is to
 
 85
 00:07:33,560 --> 00:07:39,300
@@ -436,11 +436,11 @@ We have looked into the mobile driver's
 88
 00:07:48,160 --> 00:07:53,600
 license technical specification. Sure. We
-have looked at the sub component called a
+have looked at the subcomponent called a
 
 89
 00:07:53,600 --> 00:07:58,780
-mobile document or an MDOT. And that is
+mobile document, or mdoc. And that is
 just a data format. That doesn't describe
 
 90
@@ -456,12 +456,12 @@ to the SEDI framework. That is the idea
 92
 00:08:07,660 --> 00:08:11,180
 and what you're going to see with this
-demonstration. – And similar, of course,
+demonstration. – And similarly, of course,
 
 93
 00:08:11,300 --> 00:08:15,980
 any digital identity, the benefits are
-you're not using your card, you don't
+that you're not using your card, you don't
 
 94
 00:08:15,980 --> 00:08:19,740
@@ -480,7 +480,7 @@ If you want just your age to enter a
 
 97
 00:08:34,900 --> 00:08:40,580
-bar or alcohol sales, that's that is all
+bar or alcohol sales, that is all
 you share, not the entire ID. Unless of
 
 98
@@ -491,12 +491,12 @@ for a loan or law enforcement is asking
 99
 00:08:44,120 --> 00:08:51,080
 for the entire ID, that is when you
-share if you choose the entire information.
+share the entire information if you choose.
 
 100
 00:08:51,240 --> 00:08:54,880
-That's right. And the MDOC data format
-here point supports selective disclosure
+That's right. And the mdoc data format
+here supports selective disclosure
 
 101
 00:08:54,880 --> 00:08:58,380
@@ -510,13 +510,13 @@ demonstrate and there's no contact. You
 
 103
 00:09:02,060 --> 00:09:11,360
-can do it's a QR barcode scanning. It is
-via Bluetooth through a good range or a
+can do QR barcode scanning. It is
+via Bluetooth at a good range, or a
 
 104
 00:09:11,360 --> 00:09:17,900
-tap NFC just like as everyone is
-familiar with the Apple pay and so on. Yep.
+tap NFC, just like everyone is
+familiar with Apple Pay and so on. Yep.
 
 105
 00:09:17,900 --> 00:09:22,180
@@ -525,7 +525,7 @@ let's call it law enforcement. Let's say
 
 106
 00:09:22,180 --> 00:09:27,220
-there is warranted ability to request
+there is a warranted ability to request
 information, right? There's going to be
 
 107
@@ -561,11 +561,11 @@ Bluetooth. It adds encryption on top of
 113
 00:09:58,580 --> 00:10:02,740
 Bluetooth because Bluetooth itself has
-challenges. That's how the MDL protocol
+challenges. That's how the mDL protocol
 
 114
 00:10:02,740 --> 00:10:08,700
-worked. That part of the MDOC and standard
+worked. That part of the mdoc standard
 seemed to be pretty promising. And we were
 
 115
@@ -591,7 +591,7 @@ the protocol that was supported. And when
 119
 00:10:33,380 --> 00:10:40,280
 I press approve, it's transmitted over
-basically the Bluetooth connection peer-to
+the Bluetooth connection, basically peer-to
 
 120
 00:10:40,280 --> 00:10:44,280
@@ -631,7 +631,7 @@ course, I have the verification on the age
 127
 00:11:18,260 --> 00:11:23,200
 verification. – Yeah. Let's say I'm
-at a bar right at night and I want to
+at a bar at night and I want to
 
 128
 00:11:23,200 --> 00:11:27,560
@@ -641,21 +641,21 @@ you to know my full name and where I live,
 129
 00:11:27,660 --> 00:11:34,040
 my address, right? How do we do that?
-– I will just the one that is asking for
+– The one that is asking for
 
 130
 00:11:34,040 --> 00:11:42,580
 the information can ask only for the
-age. Unlike of what you choose, I can
+age. Regardless of what you choose, I can
 
 131
 00:11:42,580 --> 00:11:48,360
-only ask for the age and whatever
+only ask for the age, and whatever
 you share, I will only get the age. And of
 
 132
 00:11:48,360 --> 00:11:55,880
-course, as you saw, once my hey, I leave
+course, as you saw, once I leave,
 that verified information I had is gone.
 
 133
@@ -685,7 +685,7 @@ are all really relevant for programs like
 
 138
 00:12:18,480 --> 00:12:23,040
-Wix and others that that require expedient
+WIC and others that require expedient
 access, but we also want to eliminate the
 
 139
@@ -701,7 +701,7 @@ with one of these very complex interagency
 141
 00:12:32,900 --> 00:12:38,160
 data sharing agreements if we faithfully
-present an opportunity consent for people,
+present an opportunity for consent for people,
 
 142
 00:12:38,380 --> 00:12:41,740
@@ -778,7 +778,7 @@ definitely seen that work with this app
 157
 00:14:01,700 --> 00:14:06,080
 though. – You want to try again? –
-Sure. – Let's give it an answer. Right.
+Sure. – Let's give it another go. Right.
 
 158
 00:14:12,640 --> 00:14:21,300
@@ -787,8 +787,8 @@ only data fields that ever left the wallet,
 
 159
 00:14:21,440 --> 00:14:27,080
-right? During that specific interaction..
-See us after will definitely show
+right? During that specific interaction.
+See us after, we'll definitely show
 
 160
 00:14:27,080 --> 00:14:32,040
@@ -798,7 +798,7 @@ I think that I have a version of the GT
 161
 00:14:32,040 --> 00:14:36,640
 mobile app where I can just ask for
-the age of mine. But you'll see other
+the age only. But you'll see other
 
 162
 00:14:36,640 --> 00:14:43,540
@@ -846,8 +846,8 @@ of Excellence, right? And we're trying to
 
 171
 00:15:33,020 --> 00:15:36,680
-figure out how are we going to do banking
-KYC? Privacy with the mobile driver's
+figure out how we're going to do banking
+KYC with privacy using the mobile driver's
 
 172
 00:15:36,680 --> 00:15:40,160
@@ -880,12 +880,12 @@ these kinds of use cases.
 
 178
 00:16:11,720 --> 00:16:14,700
-They're even talking about shapes
-that it's going to work. But right now it's
+They're even talking about the shape
+of how it's going to work. But right now it's
 
 179
 00:16:14,700 --> 00:16:17,680
-just called the MDL program. There's
+just called the mDL program. There's
 no reason why it needs to be. It could just
 
 180
@@ -896,7 +896,7 @@ kind of the only thing that popped up,
 181
 00:16:20,760 --> 00:16:25,180
 right? To have a credential that has
-steady controls over it would be very
+SEDI controls over it would be very
 
 182
 00:16:25,180 --> 00:16:31,280
@@ -906,7 +906,7 @@ banking example, and this is where a lot
 183
 00:16:31,280 --> 00:16:35,600
 of tech companies have invested a ton of
-effort. They're best UX people. Their best
+effort. Their best UX people. Their best
 
 184
 00:16:35,600 --> 00:16:42,620
@@ -915,13 +915,13 @@ good? And the interface is mostly for the
 
 185
 00:16:42,620 --> 00:16:47,700
-MDL, but those technologists have
+mDL, but those technologists have
 agreed that, hey, other things might be
 
 186
 00:16:47,700 --> 00:16:53,340
-acceptable here. Passports, EIDs in Europe
-are not driver's licenses, right? MDL
+acceptable here. Passports, eIDs in Europe
+are not driver's licenses, right? mDL
 
 187
 00:16:53,340 --> 00:16:58,040
@@ -974,8 +974,8 @@ Right now it's a phone number, but you
 
 197
 00:17:48,920 --> 00:17:52,760
-know future approaches like pass keys and
-digital credentials will hopefully leave
+know, future approaches like passkeys and
+digital credentials will hopefully remove
 
 198
 00:17:52,760 --> 00:17:58,240
@@ -1009,12 +1009,12 @@ driver's license or upload a picture of
 
 204
 00:18:23,440 --> 00:18:28,260
-utility bill. And none of those security
+a utility bill. And none of those security
 features are actually valid when you just
 
 205
 00:18:28,260 --> 00:18:32,060
-take a picture of it, right? Like that's
+take a picture of it, right? Like, the
 the new world of security needs to be
 
 206
@@ -1030,7 +1030,7 @@ cryptography. That's making very complex
 208
 00:18:41,940 --> 00:18:46,500
 computational predictions about physics
-and how light refracts on things or how
+and how light refracts on things, or how
 
 209
 00:18:46,500 --> 00:18:51,360
@@ -1074,7 +1074,7 @@ parts. It tells me only connect to
 
 217
 00:19:25,060 --> 00:19:32,100
-devices you trust. And when I connect what
+devices you trust. And when I connect, what
 happens, you'll see a lower popover. This
 
 218
