@@ -103,9 +103,6 @@
   ],
   "transcriptsDir": "transcripts/html",
   "defaultPoster": "promo/poster-sedi-summit.jpg",
-  "speakerPhotos": {
-    "Legislative Panel": "speaker-photos/Legislative-Panel.jpg"
-  },
   "videos": [
     {
       "order": 1,
