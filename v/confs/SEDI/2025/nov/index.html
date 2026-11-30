@@ -648,7 +648,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin: -2px 0 10px;
+            margin: 0 0 10px;
             padding: 0;
             list-style: none;
         }
@@ -2998,15 +2998,14 @@
         .video-title {
             font-size: 1.1rem;
             font-weight: 600;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             line-height: 1.4;
         }
 
         .video-meta {
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
             font-size: 0.9rem;
             color: var(--muted);
             margin-top: 6px;
@@ -3018,9 +3017,10 @@
             font-weight: 600;
         }
 
-        .video-meta-sep {
-            margin: 0 0.4em;
-            opacity: 0.55;
+        .video-speakers {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            line-height: 1.35;
         }
 
         .video-modal-speakers {
@@ -9009,6 +9009,14 @@
                 titleEl.appendChild(titleText);
                 infoDiv.appendChild(titleEl);
 
+                const speakerName = speakerDisplayName(video);
+                if (speakerName) {
+                    const speakerEl = document.createElement('p');
+                    speakerEl.className = 'video-speakers';
+                    speakerEl.textContent = speakerName;
+                    infoDiv.appendChild(speakerEl);
+                }
+
                 const audienceLabels = labelsForVideo(video);
                 if (audienceLabels.length) {
                     const audienceList = document.createElement('ul');
@@ -9031,19 +9039,6 @@
                 durLabel.textContent = 'Duration: ';
                 durSpan.appendChild(durLabel);
                 durSpan.appendChild(document.createTextNode(video.duration));
-
-                const speakerName = speakerDisplayName(video);
-                if (speakerName) {
-                    const speakerSpan = document.createElement('span');
-                    speakerSpan.className = 'video-speakers';
-                    speakerSpan.textContent = speakerName;
-                    const sep = document.createElement('span');
-                    sep.className = 'video-meta-sep';
-                    sep.setAttribute('aria-hidden', 'true');
-                    sep.textContent = '·';
-                    metaDiv.appendChild(speakerSpan);
-                    metaDiv.appendChild(sep);
-                }
                 metaDiv.appendChild(durSpan);
                 infoDiv.appendChild(metaDiv);
 

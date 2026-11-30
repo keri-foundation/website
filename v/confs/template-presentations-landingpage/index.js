@@ -5057,6 +5057,14 @@
         titleEl.appendChild(titleText);
         infoDiv.appendChild(titleEl);
 
+        const speakerName = speakerDisplayName(video);
+        if (speakerName) {
+            const speakerEl = document.createElement('p');
+            speakerEl.className = 'video-speakers';
+            speakerEl.textContent = speakerName;
+            infoDiv.appendChild(speakerEl);
+        }
+
         const audienceLabels = labelsForVideo(video);
         if (audienceLabels.length) {
             const audienceList = document.createElement('ul');
@@ -5079,19 +5087,6 @@
         durLabel.textContent = 'Duration: ';
         durSpan.appendChild(durLabel);
         durSpan.appendChild(document.createTextNode(video.duration));
-
-        const speakerName = speakerDisplayName(video);
-        if (speakerName) {
-            const speakerSpan = document.createElement('span');
-            speakerSpan.className = 'video-speakers';
-            speakerSpan.textContent = speakerName;
-            const sep = document.createElement('span');
-            sep.className = 'video-meta-sep';
-            sep.setAttribute('aria-hidden', 'true');
-            sep.textContent = '·';
-            metaDiv.appendChild(speakerSpan);
-            metaDiv.appendChild(sep);
-        }
         metaDiv.appendChild(durSpan);
         infoDiv.appendChild(metaDiv);
 
