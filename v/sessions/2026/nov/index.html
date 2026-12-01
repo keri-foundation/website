@@ -1729,6 +1729,7 @@
             justify-content: center;
             gap: 8px;
             margin-top: 30px;
+            margin-bottom: 30px;
         }
 
         .open-video-modal-btn,
@@ -3104,6 +3105,16 @@
         }
 
         .video-info .talk-summary {
+            margin-top: 0;
+        }
+
+        .video-info .video-card-actions + .talk-summary,
+        .video-info .video-card-actions + .video-audiences {
+            margin-top: 0;
+        }
+
+        /* No action buttons: keep a modest gap above the summary. */
+        .video-info .video-meta + .talk-summary {
             margin-top: 14px;
         }
 
