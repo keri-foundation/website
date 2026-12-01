@@ -4517,6 +4517,7 @@
         btn.appendChild(label);
         btn.insertAdjacentHTML('beforeend', CHAPTERS_CHEVRON_SVG);
         btn.setAttribute('aria-label', `Show ${count} chapters for ${video.title}`);
+        btn.title = `Chapters (${count})`;
     }
 
     function labelLinksToggle(btn, video) {
@@ -4533,6 +4534,7 @@
         btn.appendChild(label);
         btn.insertAdjacentHTML('beforeend', LINKS_CHEVRON_SVG);
         btn.setAttribute('aria-label', `Show ${count} links for ${video.title}`);
+        btn.title = `Links (${count})`;
     }
 
     function createChaptersToggleButton(video) {
@@ -4608,6 +4610,7 @@
         }
         modalPdfBtn.href = pdfUrl;
         modalPdfBtn.setAttribute('aria-label', `Open presentation PDF for ${video.title} in a new tab`);
+        modalPdfBtn.title = 'Open PDF';
         modalPdfBtn.innerHTML = `${OPEN_PDF_ICON_SVG} PDF`;
         mountModalHeaderAction(modalPdfBtn, modalCopyBtn);
     }
@@ -5057,29 +5060,17 @@
         titleEl.appendChild(titleText);
         infoDiv.appendChild(titleEl);
 
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'video-meta';
+
         const speakerName = speakerDisplayName(video);
         if (speakerName) {
             const speakerEl = document.createElement('p');
             speakerEl.className = 'video-speakers';
             speakerEl.textContent = speakerName;
-            infoDiv.appendChild(speakerEl);
+            metaDiv.appendChild(speakerEl);
         }
 
-        const audienceLabels = labelsForVideo(video);
-        if (audienceLabels.length) {
-            const audienceList = document.createElement('ul');
-            audienceList.className = 'video-audiences';
-            audienceList.setAttribute('aria-label', 'Target groups');
-            audienceLabels.forEach((label) => {
-                const item = document.createElement('li');
-                item.textContent = label;
-                audienceList.appendChild(item);
-            });
-            infoDiv.appendChild(audienceList);
-        }
-
-        const metaDiv = document.createElement('div');
-        metaDiv.className = 'video-meta';
         const durSpan = document.createElement('span');
         durSpan.className = 'video-duration';
         const durLabel = document.createElement('span');
@@ -5099,7 +5090,8 @@
                 modalBtn.type = 'button';
                 modalBtn.className = 'open-video-modal-btn';
                 modalBtn.setAttribute('aria-label', `Watch ${video.title}`);
-                modalBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Watch video';
+                modalBtn.title = 'Watch video';
+                modalBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Watch';
                 modalBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     openVideoModal(video, readClock(video.path));
@@ -5112,7 +5104,8 @@
                     transcriptLink.className = 'read-transcript-btn';
                     transcriptLink.href = resolveAssetUrl(transcriptPath);
                     transcriptLink.setAttribute('aria-label', `Read full transcript for ${video.title}`);
-                    transcriptLink.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> Read transcript';
+                    transcriptLink.title = 'Read transcript';
+                    transcriptLink.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> Transcript';
                     transcriptLink.addEventListener('click', (e) => e.stopPropagation());
                     actionsRow.appendChild(transcriptLink);
                 }
@@ -5128,23 +5121,14 @@
 
             if (video.presentation) {
                 const pdfUrl = resolveAssetUrl(video.presentation);
-
-                const pdfDownload = document.createElement('a');
-                pdfDownload.className = 'download-presentation-btn';
-                pdfDownload.href = pdfUrl;
-                pdfDownload.download = '';
-                pdfDownload.setAttribute('aria-label', `Download presentation PDF for ${video.title}`);
-                pdfDownload.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg> Download PDF';
-                pdfDownload.addEventListener('click', (e) => e.stopPropagation());
-                actionsRow.appendChild(pdfDownload);
-
                 const pdfView = document.createElement('a');
                 pdfView.className = 'view-presentation-btn';
                 pdfView.href = pdfUrl;
                 pdfView.target = '_blank';
                 pdfView.rel = 'noopener noreferrer';
                 pdfView.setAttribute('aria-label', `Open presentation PDF for ${video.title} in a new tab`);
-                pdfView.innerHTML = `${OPEN_PDF_ICON_SVG} Open PDF`;
+                pdfView.title = 'Open PDF';
+                pdfView.innerHTML = `${OPEN_PDF_ICON_SVG} PDF`;
                 pdfView.addEventListener('click', (e) => e.stopPropagation());
                 actionsRow.appendChild(pdfView);
             }
@@ -5153,6 +5137,19 @@
         }
 
         attachTalkSummary(infoDiv, video);
+
+        const audienceLabels = labelsForVideo(video);
+        if (audienceLabels.length) {
+            const audienceList = document.createElement('ul');
+            audienceList.className = 'video-audiences';
+            audienceList.setAttribute('aria-label', 'Target groups');
+            audienceLabels.forEach((label) => {
+                const item = document.createElement('li');
+                item.textContent = label;
+                audienceList.appendChild(item);
+            });
+            infoDiv.appendChild(audienceList);
+        }
 
         card.appendChild(infoDiv);
 

@@ -574,7 +574,7 @@ html:not(.js) .v-site-nav-panel + .v-site-nav-panel {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 0 0 10px;
+    margin: 12px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -1652,21 +1652,23 @@ h1 {
 .video-card-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 30px;
 }
 
 .open-video-modal-btn,
 .read-transcript-btn,
-.download-presentation-btn,
 .view-presentation-btn,
 .chapters-toggle-btn,
 .links-toggle-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    flex: 1 1 10rem;
+    gap: 6px;
+    flex: 0 1 auto;
+    width: max-content;
+    max-width: 100%;
     background: color-mix(in srgb, var(--accent) 18%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
     border-radius: 8px;
@@ -1674,16 +1676,16 @@ h1 {
     font-size: 0.9rem;
     font-weight: 600;
     letter-spacing: 0.03em;
-    padding: 10px 14px;
+    padding: 8px 8px;
     cursor: pointer;
     transition: background 0.2s;
     text-decoration: none;
     box-sizing: border-box;
+    white-space: nowrap;
 }
 
 .open-video-modal-btn:hover,
 .read-transcript-btn:hover,
-.download-presentation-btn:hover,
 .view-presentation-btn:hover,
 .chapters-toggle-btn:hover,
 .links-toggle-btn:hover {
@@ -1691,7 +1693,7 @@ h1 {
 }
 
 .open-video-modal-btn:focus-visible,
-.download-presentation-btn:focus-visible,
+.read-transcript-btn:focus-visible,
 .view-presentation-btn:focus-visible,
 .chapters-toggle-btn:focus-visible,
 .links-toggle-btn:focus-visible {
@@ -1715,7 +1717,7 @@ h1 {
 
 .video-card-actions .chapters-toggle-btn,
 .video-card-actions .links-toggle-btn {
-    flex: 1 1 7rem;
+    flex: 0 1 auto;
 }
 
 .chapters-toggle-btn[aria-expanded="true"],
@@ -2931,7 +2933,8 @@ html.ios-native-fullscreen .promo-player video::cue {
 .video-meta {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    gap: 12px;
     font-size: 0.9rem;
     color: var(--muted);
     margin-top: 6px;
@@ -2944,7 +2947,9 @@ html.ios-native-fullscreen .promo-player video::cue {
 }
 
 .video-speakers {
-    margin: 0 0 10px;
+    margin: 0;
+    min-width: 0;
+    flex: 1 1 auto;
     font-size: 0.95rem;
     line-height: 1.35;
 }
@@ -2956,10 +2961,13 @@ html.ios-native-fullscreen .promo-player video::cue {
 }
 
 .video-duration {
+    flex: 0 0 auto;
+    margin-left: auto;
     background: color-mix(in srgb, var(--ink) 10%, transparent);
     padding: 3px 8px;
     border-radius: 20px;
     color: var(--ink);
+    white-space: nowrap;
 }
 
 /* Summaries are real HTML for crawlers and for browsers without JS.
