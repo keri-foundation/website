@@ -3612,11 +3612,49 @@ footer::after {
         display: inline-flex;
         flex-shrink: 0;
     }
+
+    .clip-timer {
+        top: 8px;
+        right: 8px;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 1rem;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .clip-timer-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+    }
+
+    .clip-timer-value {
+        min-width: 2.8em;
+        font-size: 1.15rem;
+    }
 }
 
 @media (max-width: 480px) {
     h1 {
         font-size: 1.8rem;
+    }
+
+    .clip-timer {
+        top: 6px;
+        right: 6px;
+        gap: 4px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+
+    .clip-timer-label {
+        font-size: 0.58rem;
+    }
+
+    .clip-timer-value {
+        min-width: 2.5em;
+        font-size: 1rem;
     }
 
     .search-section,
