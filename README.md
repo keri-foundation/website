@@ -173,6 +173,7 @@ v/
 ├── overview.json                   page copy for the /v/ overview
 ├── index.html                      generated overview of every gallery
 ├── sitemap.xml                     generated; listed in robots.txt
+├── template-presentations-landingpage/   shared gallery shell and overview template
 ├── confs/                          conferences: confs/<ORG>/<YEAR>/<month>/
 └── sessions/                       other talks: sessions/<YEAR>/<month>/
 ```
@@ -210,22 +211,27 @@ v/confs/
 │   └── transcripts/
 │       ├── html/talks/
 │       └── pdf/talks/
-└── template-presentations-landingpage/   shared gallery shell and overview template
-    ├── index.html                  gallery markup (CSS/JS inlined at build)
-    ├── index.css                   gallery styles
-    ├── index.js                    gallery app
-    ├── index.json                  example gallery config
-    ├── brand.json                  site name, icons, share image, wave, and colors
-    ├── speaker-photos.json         name → /v/assets/…-icon.jpg (optional per-gallery overlay)
-    ├── overview.html               overview markup for /v/, /v/confs/, and /v/sessions/
-    ├── overview.css                overview styles
-    ├── overview.js                 overview page script
-    └── overview.json               example overview config
+```
+
+Shared template (used by every gallery and the three overviews):
+
+```text
+v/template-presentations-landingpage/
+├── index.html                  gallery markup (CSS/JS inlined at build)
+├── index.css                   gallery styles
+├── index.js                    gallery app
+├── index.json                  example gallery config
+├── brand.json                  site name, icons, share image, wave, and colors
+├── speaker-photos.json         name → /v/assets/…-icon.jpg (optional per-gallery overlay)
+├── overview.html               overview markup for /v/, /v/confs/, and /v/sessions/
+├── overview.css                overview styles
+├── overview.js                 overview page script
+└── overview.json               example overview config
 ```
 
 `index.json` → `transcriptsDir` (`transcripts/html`) tells both the gallery and the generator where HTML transcript pages live, for example `transcripts/html/talks/<video-id>.html`. Concatenated PDFs go under `transcripts/pdf/talks/`.
 
-`build` / `deploy` always copy `v/confs/template-presentations-landingpage/index.html` over each gallery’s `index.html` (conference and session galleries alike), inlining `index.css` and `index.js` so the published page stays self-contained. Edit the template files only; page copy and the header `nav` live in each gallery’s `index.json`. Speaker headshots come from `speaker-photos.json` (name → `/v/assets/…-icon.jpg`); a gallery may add or override entries with its own `speakerPhotos` object. The top-left links (Home, All videos, Conference index, Other videos) come from `brand.json` → `galleryLinks`, the same on every gallery and on the three overviews. Talk, interview, and PDF links are added when those files exist under `transcripts/`. That copy step writes the page header and those links into the HTML, and stamps the rest of the site chrome from `v/confs/template-presentations-landingpage/brand.json` (name, icons, share image, wave, colors). A gallery may override that with its own `brand` object. See `v/confs/template-presentations-landingpage/index.json` for a full example shape. Paths in `brand.json` that start with `/` are site-root paths; the stamp turns icon and share-image URLs into absolute links with `SITE_URL`.
+`build` / `deploy` always copy `v/template-presentations-landingpage/index.html` over each gallery’s `index.html` (conference and session galleries alike), inlining `index.css` and `index.js` so the published page stays self-contained. Edit the template files only; page copy and the header `nav` live in each gallery’s `index.json`. Speaker headshots come from `speaker-photos.json` (name → `/v/assets/…-icon.jpg`); a gallery may add or override entries with its own `speakerPhotos` object. The top-left links (Home, All videos, Conference index, Other videos) come from `brand.json` → `galleryLinks`, the same on every gallery and on the three overviews. Talk, interview, and PDF links are added when those files exist under `transcripts/`. That copy step writes the page header and those links into the HTML, and stamps the rest of the site chrome from `v/template-presentations-landingpage/brand.json` (name, icons, share image, wave, colors). A gallery may override that with its own `brand` object. See `v/template-presentations-landingpage/index.json` for a full example shape. Paths in `brand.json` that start with `/` are site-root paths; the stamp turns icon and share-image URLs into absolute links with `SITE_URL`.
 
 The same step writes `v/index.html`, `v/confs/index.html`, and `v/sessions/index.html` from `overview.html`, inlining `overview.css` and `overview.js`. Page copy for those overviews lives in `v/overview.json`, `v/confs/overview.json`, and `v/sessions/overview.json` (copy `template-presentations-landingpage/overview.json` and tailor it; `scope` is `all`, `confs`, or `sessions`). Each card is filled from that gallery’s `index.json` (heading, subtitle, poster, video counts). Do not edit the generated `index.html` files by hand.
 
@@ -325,7 +331,7 @@ The year pages (`v/sessions/2026/index.html` and friends) forward old hash links
 
 ### New conference
 
-1. Create `v/confs/<ORG>/<YEAR>/<month>/` and copy `index.json` from `v/confs/template-presentations-landingpage/` (edit page copy, nav, `transcriptLinks`, videos there). Links to other galleries use the `/v/…` paths.
+1. Create `v/confs/<ORG>/<YEAR>/<month>/` and copy `index.json` from `v/template-presentations-landingpage/` (edit page copy, nav, `transcriptLinks`, videos there). Links to other galleries use the `/v/…` paths.
 2. Add media to `talks/` (and `interviews/`, `slides/`, … when present) and fill in `index.json`. `build` writes a podcast `.mp3` next to each `.mp4` when that `.mp3` is not there yet. New speaker headshots go in `v/assets/` and `speaker-photos.json` (a gallery `speakerPhotos` overlay is only for a one-off local file).
 3. Run `scripts/deploy-confs.sh landing-pages` (or `build`) so `index.html` is copied from the template and the `/v/` and `/v/confs/` overviews are rewritten.
 4. Edit `.srt` files in that conference folder. `scripts/subtitle-sources.tsv` is only for an optional copy from somewhere else.
@@ -397,7 +403,7 @@ On macOS, Homebrew’s `ffmpeg` formula includes `ffprobe` and LAME.
 
 ### Overviews and directory listings (`/v/`, `/v/confs/`, `/v/sessions/`)
 
-`/v/` (every gallery), `/v/confs/`, and `/v/sessions/` are static overview pages in the same visual style as a gallery. `landing-pages` (and therefore `build` / `deploy`) writes them from `v/confs/template-presentations-landingpage/overview.html`, inlining `overview.css` and `overview.js`. Edit `v/overview.json`, `v/confs/overview.json`, or `v/sessions/overview.json` for the heading, subtitle, optional `introduction` (lead copy below the masthead), nav, and footer.
+`/v/` (every gallery), `/v/confs/`, and `/v/sessions/` are static overview pages in the same visual style as a gallery. `landing-pages` (and therefore `build` / `deploy`) writes them from `v/template-presentations-landingpage/overview.html`, inlining `overview.css` and `overview.js`. Edit `v/overview.json`, `v/confs/overview.json`, or `v/sessions/overview.json` for the heading, subtitle, optional `introduction` (lead copy below the masthead), nav, and footer.
 
 Below the introduction, each overview lists every talk and interview in that tree, with filters for title, speaker, event (the gallery heading: congress or session), and date (the gallery month, or the day when the media filename starts with `YYYY-MM-DD`). A title opens the existing gallery URL with the same hash the gallery already uses (`#` plus the slug of `videos[].title`). Those paths are not rewritten. `v/overview.json` may also list `lists`: ordered selections shown as **Start here** on `/v/`. Each entry has `id`, `label`, `description`, and `videos` (`galleryId#title-slug`, the same slug as the gallery hash). Choosing one sets `?list=` on the page address, for example `https://keri.foundation/v/?list=new-to-keri`. A missing or duplicate video fails the overview build. Each `videos[]` entry has `speakers`, an array of people, in both conference and session galleries. The overview speaker filter uses that array. `topClips[].speaker` stays a single clip label. `/v/confs/` and `/v/sessions/` also show gallery cards under an Events heading; `/v/` is the filtered talk list only.
 
@@ -410,14 +416,14 @@ Hostinger runs **LiteSpeed**, not Apache. LiteSpeed’s built-in autoindex HTML-
 | `.htaccess` | `Options -Indexes`, `DirectoryIndex index.html index.php`, rewrite bare subdirs to `index.php?path=…` |
 | `index.php` | Dark-themed folder list for bare subdirectories (dirs first; media/config file types hidden) |
 
-`RewriteBase` must match the public URL of that tree (`/v/confs/` or `/v/sessions/`). The PHP script derives link prefixes from its location under `DOCUMENT_ROOT`, so the same `index.php` works in either tree—only `.htaccess`’s `RewriteBase` must differ. `v/` itself has no `index.php`; its only subfolders are the two trees.
+`RewriteBase` must match the public URL of that tree (`/v/confs/` or `/v/sessions/`). The PHP script derives link prefixes from its location under `DOCUMENT_ROOT`, so the same `index.php` works in either tree—only `.htaccess`’s `RewriteBase` must differ. `v/` itself has no `index.php`; gallery trees live under `confs/` and `sessions/`, with shared templates under `template-presentations-landingpage/`.
 
 Behaviour:
 
 - `/v/`, `/v/confs/`, and `/v/sessions/` serve the generated `index.html` (`DirectoryIndex` prefers it over `index.php`).
 - A directory **with** its own `index.html` (a gallery) or its own `index.php` is left alone.
 - A bare directory (e.g. `/v/confs/KERI/`, `/v/confs/KERI/2026/`) is rewritten to that tree’s `index.php`.
-- Entries named in the script’s ignore list are omitted (including `template-presentations-landingpage` under `v/confs/`).
+- Entries named in the script’s ignore list are omitted from bare-directory listings.
 
 Do not rely on `HEADER.html` or LiteSpeed `AutoIndexUri` on this host.
 

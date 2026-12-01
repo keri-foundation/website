@@ -14,7 +14,6 @@ export const BRAND_FILE = join(
   dirname(fileURLToPath(import.meta.url)),
   "..",
   "v",
-  "confs",
   "template-presentations-landingpage",
   "brand.json"
 );
