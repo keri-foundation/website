@@ -12,12 +12,12 @@
       {
         "label": "Program",
         "href": "https://kericonf.com/program/",
-        "external": false
+        "external": true
       },
       {
         "label": "Speakers",
         "href": "https://kericonf.com/speakers/",
-        "external": false
+        "external": true
       },
       {
         "label": "YouTube",
