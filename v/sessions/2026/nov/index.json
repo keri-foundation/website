@@ -44,6 +44,9 @@
       "speakers": [
         "Karla McKenna"
       ],
+      "speakerImages": [
+        "/v/assets/Karla-McKenna-icon.jpg"
+      ],
       "path": "talks/2026-11-24-16-01-50-KFMCA-Veridian-intro.mp4",
       "duration": "0:38",
       "subtitle": "talks/2026-11-24-16-01-50-KFMCA-Veridian-intro.srt"
@@ -55,6 +58,9 @@
       "slug": "veridian-wallet-recovery-with-smart-cards-jaime-caso",
       "speakers": [
         "Jaime Caso"
+      ],
+      "speakerImages": [
+        "/v/assets/Jaime-Caso-icon.jpg"
       ],
       "path": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-1.mp4",
       "duration": "19:07",
@@ -69,6 +75,9 @@
       "slug": "keri-acdcs-as-openid-connect-roberto-c-morano",
       "speakers": [
         "Roberto C. Morano"
+      ],
+      "speakerImages": [
+        "/v/assets/Roberto-C-Morano-icon.jpg"
       ],
       "path": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-2.mp4",
       "duration": "21:58",

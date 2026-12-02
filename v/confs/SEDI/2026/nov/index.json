@@ -6,13 +6,13 @@
     "statusNotice": "",
     "subtitle": "KERI talks at the SEDI Summit 2026",
     "footer": "State Endorsed Digital Identity Summit (SEDI) 2026",
-    "searchPlaceholder": "Type to search across all sessions\u2026",
+    "searchPlaceholder": "Type to search across all sessions…",
     "searchLabel": "Search all transcripts"
   },
   "topClips": {
     "enabled": true,
     "title": "Top Ten Clips",
-    "subtitle": "Ten bite-size moments from the talks \u2014 each clip plays for 10\u201320 seconds.",
+    "subtitle": "Ten bite-size moments from the talks — each clip plays for 10–20 seconds.",
     "clips": []
   },
   "transcriptsDir": "transcripts/html",
@@ -24,6 +24,9 @@
       "slug": "sam-smith-sedi-acdcs-for-utah-s-state-endorsed-digital-identity",
       "speakers": [
         "Samuel M. Smith"
+      ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg"
       ],
       "path": "talks/2026-11-17-Samuel-m-Smith.mp4",
       "duration": "01:03:59",
@@ -47,6 +50,9 @@
       "slug": "sam-smith-survivability-engineering-basis-of-keri-s-fault-tolerant-security-model-tradespace-ux-friction-security",
       "speakers": [
         "Samuel M. Smith"
+      ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg"
       ],
       "path": "talks/2026-11-18-Samuel-m-Smith.mp4",
       "duration": "57:16",

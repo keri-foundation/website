@@ -222,7 +222,6 @@ v/template-presentations-landingpage/
 ├── index.js                    gallery app
 ├── index.json                  example gallery config
 ├── brand.json                  site name, icons, share image, wave, and colors
-├── speaker-photos.json         name → /v/assets/…-icon.jpg (optional per-gallery overlay)
 ├── overview.html               overview markup for /v/, /v/confs/, and /v/sessions/
 ├── overview.css                overview styles
 ├── overview.js                 overview page script
@@ -231,7 +230,7 @@ v/template-presentations-landingpage/
 
 `index.json` → `transcriptsDir` (`transcripts/html`) tells both the gallery and the generator where HTML transcript pages live, for example `transcripts/html/talks/<video-id>.html`. Concatenated PDFs go under `transcripts/pdf/talks/`.
 
-`build` / `deploy` always copy `v/template-presentations-landingpage/index.html` over each gallery’s `index.html` (conference and session galleries alike), inlining `index.css` and `index.js` so the published page stays self-contained. Edit the template files only; page copy and the header `nav` live in each gallery’s `index.json`. Speaker headshots come from `speaker-photos.json` (name → `/v/assets/…-icon.jpg`); a gallery may add or override entries with its own `speakerPhotos` object. The top-left links (Home, All videos, Conference index, Other videos) come from `brand.json` → `galleryLinks`, the same on every gallery and on the three overviews. Talk, interview, and PDF links are added when those files exist under `transcripts/`. That copy step writes the page header and those links into the HTML, and stamps the rest of the site chrome from `v/template-presentations-landingpage/brand.json` (name, icons, share image, wave, colors). A gallery may override that with its own `brand` object. See `v/template-presentations-landingpage/index.json` for a full example shape. Paths in `brand.json` that start with `/` are site-root paths; the stamp turns icon and share-image URLs into absolute links with `SITE_URL`.
+`build` / `deploy` always copy `v/template-presentations-landingpage/index.html` over each gallery’s `index.html` (conference and session galleries alike), inlining `index.css` and `index.js` so the published page stays self-contained. Edit the template files only; page copy and the header `nav` live in each gallery’s `index.json`. Speaker headshots come from `videos[].speakerImages` (paths parallel to `videos[].speakers`, usually `/v/assets/…-icon.jpg`). The top-left links (Home, All videos, Conference index, Other videos) come from `brand.json` → `galleryLinks`, the same on every gallery and on the three overviews. Talk, interview, and PDF links are added when those files exist under `transcripts/`. That copy step writes the page header and those links into the HTML, and stamps the rest of the site chrome from `v/template-presentations-landingpage/brand.json` (name, icons, share image, wave, colors). A gallery may override that with its own `brand` object. See `v/template-presentations-landingpage/index.json` for a full example shape. Paths in `brand.json` that start with `/` are site-root paths; the stamp turns icon and share-image URLs into absolute links with `SITE_URL`.
 
 The same step writes `v/index.html`, `v/confs/index.html`, and `v/sessions/index.html` from `overview.html`, inlining `overview.css` and `overview.js`. Page copy for those overviews lives in `v/overview.json`, `v/confs/overview.json`, and `v/sessions/overview.json` (copy `template-presentations-landingpage/overview.json` and tailor it; `scope` is `all`, `confs`, or `sessions`). Each card is filled from that gallery’s `index.json` (heading, subtitle, poster, video counts). Do not edit the generated `index.html` files by hand.
 
@@ -332,7 +331,7 @@ The year pages (`v/sessions/2026/index.html` and friends) forward old hash links
 ### New conference
 
 1. Create `v/confs/<ORG>/<YEAR>/<month>/` and copy `index.json` from `v/template-presentations-landingpage/` (edit page copy, nav, `transcriptLinks`, videos there). Links to other galleries use the `/v/…` paths.
-2. Add media to `talks/` (and `interviews/`, `slides/`, … when present) and fill in `index.json`. `build` writes a podcast `.mp3` next to each `.mp4` when that `.mp3` is not there yet. New speaker headshots go in `v/assets/` and `speaker-photos.json` (a gallery `speakerPhotos` overlay is only for a one-off local file).
+2. Add media to `talks/` (and `interviews/`, `slides/`, … when present) and fill in `index.json`. `build` writes a podcast `.mp3` next to each `.mp4` when that `.mp3` is not there yet. New speaker headshots go in `v/assets/` and are listed on each video as `speakerImages` (parallel to `speakers`).
 3. Run `scripts/deploy-confs.sh landing-pages` (or `build`) so `index.html` is copied from the template and the `/v/` and `/v/confs/` overviews are rewritten.
 4. Edit `.srt` files in that conference folder. `scripts/subtitle-sources.tsv` is only for an optional copy from somewhere else.
 

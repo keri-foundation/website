@@ -112,6 +112,9 @@
       "speakers": [
         "Christopher Bramwell"
       ],
+      "speakerImages": [
+        "/v/assets/Christopher-Bramwell-icon.jpg"
+      ],
       "path": "talks/morning-00-03-34--00-18-20-Chris-Bramwell.mp4",
       "duration": "14:50",
       "subtitle": "talks/morning-00-03-34--00-18-20-Chris-Bramwell.srt"
@@ -123,6 +126,9 @@
       "slug": "ryan-hurst",
       "speakers": [
         "Ryan Hurst"
+      ],
+      "speakerImages": [
+        "/v/assets/Ryan-Hurst-icon.jpg"
       ],
       "path": "talks/morning-00-19-05--00-29-15-Ryan-Hurst.mp4",
       "duration": "10:10",
@@ -136,6 +142,9 @@
       "speakers": [
         "Cindy George"
       ],
+      "speakerImages": [
+        "/v/assets/Cindy-George-icon.jpg"
+      ],
       "path": "talks/morning-00-31-20--00-55-41-Cindy-George.mp4",
       "duration": "24:21",
       "subtitle": "talks/morning-00-31-20--00-55-41-Cindy-George.srt"
@@ -147,6 +156,9 @@
       "slug": "legislative-panel",
       "speakers": [
         "Legislative Panel"
+      ],
+      "speakerImages": [
+        "/v/assets/Legislative-Panel-icon.jpg"
       ],
       "path": "talks/morning-00-59-44--01-29-30-Legislative-Panel.mp4",
       "duration": "29:50",
@@ -160,6 +172,9 @@
       "speakers": [
         "Daniel Hardman"
       ],
+      "speakerImages": [
+        "/v/assets/Daniel-Hardman-icon.jpg"
+      ],
       "path": "talks/morning-01-30-34--01-41-59-Daniel-Hardman.mp4",
       "duration": "11:29",
       "subtitle": "talks/morning-01-30-34--01-41-59-Daniel-Hardman.srt"
@@ -171,6 +186,9 @@
       "slug": "phil-windley",
       "speakers": [
         "Phil Windley"
+      ],
+      "speakerImages": [
+        "/v/assets/Phil-Windley-icon.jpg"
       ],
       "path": "talks/morning-01-43-00--01-50-14-Phil-Windley.mp4",
       "duration": "7:14",
@@ -184,6 +202,9 @@
       "speakers": [
         "Joe Jackson"
       ],
+      "speakerImages": [
+        "/v/assets/Joe-Jackson-icon.jpg"
+      ],
       "path": "talks/morning-01-50-35--01-58-24-Joe-Jackson.mp4",
       "duration": "7:49",
       "subtitle": "talks/morning-01-50-35--01-58-24-Joe-Jackson.srt"
@@ -195,6 +216,9 @@
       "slug": "wayne-chang",
       "speakers": [
         "Wayne Chang"
+      ],
+      "speakerImages": [
+        "/v/assets/Wayne-Chang-icon.jpg"
       ],
       "path": "talks/morning-01-58-29--02-20-59-Wayne-Chang.mp4",
       "duration": "22:34",
@@ -208,6 +232,9 @@
       "speakers": [
         "Paul Cutler"
       ],
+      "speakerImages": [
+        "/v/assets/Paul-Cutler-icon.jpg"
+      ],
       "path": "talks/morning-02-21-20--02-32-35-Paul-Cutler.mp4",
       "duration": "11:15",
       "subtitle": "talks/morning-02-21-20--02-32-35-Paul-Cutler.srt"
@@ -219,6 +246,9 @@
       "slug": "jay-stanley",
       "speakers": [
         "Jay Stanley"
+      ],
+      "speakerImages": [
+        "/v/assets/Jay-Stanley-icon.jpg"
       ],
       "path": "talks/lunch-00-20-51--00-32-51-Jay-Stanley.mp4",
       "duration": "12:01",
@@ -232,6 +262,9 @@
       "speakers": [
         "Jason Chipman"
       ],
+      "speakerImages": [
+        "/v/assets/Jason-Chipman-icon.jpg"
+      ],
       "path": "talks/lunch-00-33-30--00-41-34-Jason-Chipman.mp4",
       "duration": "8:04",
       "subtitle": "talks/lunch-00-33-30--00-41-34-Jason-Chipman.srt"
@@ -243,6 +276,9 @@
       "slug": "jeremy-grant",
       "speakers": [
         "Jeremy Grant"
+      ],
+      "speakerImages": [
+        "/v/assets/Jeremy-Grant-icon.jpg"
       ],
       "path": "talks/lunch-00-41-41--00-48-06-Jeremy-Grant.mp4",
       "duration": "6:26",
@@ -256,6 +292,9 @@
       "speakers": [
         "Christian Reza"
       ],
+      "speakerImages": [
+        "/v/assets/Christian-Reza-icon.jpg"
+      ],
       "path": "talks/lunch-00-48-12--00-52-35-Christian-Reza.mp4",
       "duration": "4:25",
       "subtitle": "talks/lunch-00-48-12--00-52-35-Christian-Reza.srt"
@@ -267,6 +306,9 @@
       "slug": "scott-stornetta",
       "speakers": [
         "Scott Stornetta"
+      ],
+      "speakerImages": [
+        "/v/assets/Scott-Stornetta-icon.jpg"
       ],
       "path": "talks/lunch-00-52-44--00-58-51-Scott-Stornetta.mp4",
       "duration": "6:11",
@@ -280,6 +322,9 @@
       "speakers": [
         "Alan Fuller"
       ],
+      "speakerImages": [
+        "/v/assets/Alan-Fuller-icon.jpg"
+      ],
       "path": "talks/afternoon-00-10-05--00-16-06-Alan-Fuller.mp4",
       "duration": "6:01",
       "subtitle": "talks/afternoon-00-10-05--00-16-06-Alan-Fuller.srt"
@@ -291,6 +336,9 @@
       "slug": "scott-perry",
       "speakers": [
         "Scott Perry"
+      ],
+      "speakerImages": [
+        "/v/assets/Scott-Perry-icon.jpg"
       ],
       "path": "talks/afternoon-00-16-06--00-26-12-Scott-Perry.mp4",
       "duration": "10:07",
@@ -304,6 +352,9 @@
       "speakers": [
         "Timothy Ruff"
       ],
+      "speakerImages": [
+        "/v/assets/Timothy-Ruff-icon.jpg"
+      ],
       "path": "talks/afternoon-00-26-28--00-44-25-Timothy-Ruff.mp4",
       "duration": "18:00",
       "subtitle": "talks/afternoon-00-26-28--00-44-25-Timothy-Ruff.srt"
@@ -315,6 +366,9 @@
       "slug": "thomas-mayfield",
       "speakers": [
         "Thomas Mayfield"
+      ],
+      "speakerImages": [
+        "/v/assets/Thomas-Mayfield-icon.jpg"
       ],
       "path": "talks/afternoon-00-45-26--01-02-47-Thomas-Mayfield.mp4",
       "duration": "17:22",
@@ -328,6 +382,9 @@
       "speakers": [
         "Michael Proper"
       ],
+      "speakerImages": [
+        "/v/assets/Michael-Proper-icon.jpg"
+      ],
       "path": "talks/afternoon-01-06-53--01-10-02-Utah-Life.mp4",
       "duration": "3:12",
       "subtitle": "talks/afternoon-01-06-53--01-10-02-Utah-Life.srt"
@@ -339,6 +396,9 @@
       "slug": "steve-mccown",
       "speakers": [
         "Steve McCown"
+      ],
+      "speakerImages": [
+        "/v/assets/Steve-McCown-icon.jpg"
       ],
       "path": "talks/afternoon-01-11-15--01-21-17-Steve-McCown.mp4",
       "duration": "10:02",
@@ -352,6 +412,9 @@
       "speakers": [
         "Simon Wood"
       ],
+      "speakerImages": [
+        "/v/assets/Simon-Wood-icon.jpg"
+      ],
       "path": "talks/afternoon-01-22-14--01-31-45-Simon-Wood.mp4",
       "duration": "9:35",
       "subtitle": "talks/afternoon-01-22-14--01-31-45-Simon-Wood.srt"
@@ -363,6 +426,9 @@
       "slug": "closing-q-a-christopher-bramwell",
       "speakers": [
         "Christopher Bramwell"
+      ],
+      "speakerImages": [
+        "/v/assets/Christopher-Bramwell-icon.jpg"
       ],
       "path": "talks/afternoon-01-32-08--02-32-06-Chris-Bramwell.mp4",
       "duration": "1:00:01",

@@ -2,19 +2,15 @@
  * Shared video gallery app. Content comes from index.json next to index.html.
  * Override config path with: window.GALLERY_CONFIG = 'index.json';
  * Site chrome is stamped from brand.json. Optional config.brand overrides it.
- * Headshots are stamped from speaker-photos.json. Optional config.speakerPhotos
- * overlays that map for this gallery.
  *
- * Posters: video.poster, then speaker photos keyed by videos[].speakers or a name
- * found in the title / filename, then defaultPoster.
+ * Posters: video.poster, then videos[].speakerImages (parallel to speakers),
+ * then defaultPoster.
  */
 (function () {
     'use strict';
 
     // landing-pages replaces the marker with the site brand object.
     const SITE_BRAND = /*__SITE_BRAND__*/ null;
-    // landing-pages replaces the marker with the shared speaker-photos.json map.
-    const SITE_SPEAKER_PHOTOS = /*__SITE_SPEAKER_PHOTOS__*/{};
 
     const BRAND_COLOR_VARS = {
         ink: '--ink',
@@ -796,35 +792,19 @@
         }
     }
 
-    let speakerPhotos = {};
-
-    function longestSpeakerPhotoMatch(text) {
-        if (!text) return '';
-        const haystack = text.toLowerCase();
-        let bestSrc = '';
-        let bestLen = 0;
-        for (const [name, src] of Object.entries(speakerPhotos)) {
-            if (!name) continue;
-            const needle = name.toLowerCase();
-            if (needle.length > bestLen && haystack.includes(needle)) {
-                bestSrc = src;
-                bestLen = needle.length;
-            }
-        }
-        return bestSrc;
-    }
-
-    function filenameToSearchText(path) {
-        const stem = (path.split('/').pop() || '').replace(/\.[^.]+$/i, '');
-        return stem.replace(/[^\p{L}\p{N}'’]+/gu, ' ').replace(/\s+/g, ' ').trim();
-    }
-
-
     const MULTI_SPEAKER_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="10" fill="currentColor" opacity="0.92"/><circle cx="42" cy="24" r="9" fill="currentColor" opacity="0.78"/><path d="M10 50c0-7.732 6.268-14 14-14h4c7.732 0 14 6.268 14 14v2H10z" fill="currentColor" opacity="0.92"/><path d="M34 52c0-6.075 4.925-11 11-11h1c4.971 0 9 4.029 9 9v2H34z" fill="currentColor" opacity="0.72"/></svg>';
 
     function videoSpeakerNames(video) {
         if (!Array.isArray(video?.speakers)) return [];
         return video.speakers.map((name) => String(name || '').trim()).filter(Boolean);
+    }
+
+    /** Site- or gallery-relative headshot paths, parallel to videos[].speakers. */
+    function videoSpeakerImages(video) {
+        if (!Array.isArray(video?.speakerImages)) return [];
+        return video.speakerImages
+            .map((src) => resolveAssetUrl(String(src || '').trim()))
+            .filter(Boolean);
     }
 
     /** Speaker line for a card or modal. Omitted when the title is already that name. */
@@ -839,8 +819,7 @@
     function speakerPhotoSources(video, limit = 3) {
         const seen = new Set();
         const sources = [];
-        videoSpeakerNames(video).forEach((name) => {
-            const src = speakerPhotos[name];
+        videoSpeakerImages(video).forEach((src) => {
             if (!src || seen.has(src)) return;
             seen.add(src);
             sources.push(src);
@@ -893,16 +872,8 @@
 
     function getSpeakerPoster(video) {
         if (video.poster) return resolveAssetUrl(video.poster);
-        for (const name of videoSpeakerNames(video)) {
-            if (speakerPhotos[name]) return speakerPhotos[name];
-        }
-
-        const fromTitle = longestSpeakerPhotoMatch(video.title || '');
-        if (fromTitle) return fromTitle;
-
-        const fromPath = longestSpeakerPhotoMatch(filenameToSearchText(video.path || ''));
-        if (fromPath) return fromPath;
-
+        const images = videoSpeakerImages(video);
+        if (images.length) return images[0];
         return defaultPoster;
     }
 
@@ -5211,11 +5182,12 @@
                 }
             }
             if (v.presentation) v.presentation = resolveAssetUrl(v.presentation);
+            if (Array.isArray(v.speakerImages)) {
+                v.speakerImages = v.speakerImages
+                    .map((src) => resolveAssetUrl(String(src || '').trim()))
+                    .filter(Boolean);
+            }
         });
-        speakerPhotos = Object.fromEntries(
-            Object.entries({ ...(SITE_SPEAKER_PHOTOS || {}), ...(config.speakerPhotos || {}) })
-                .map(([name, src]) => [name, resolveAssetUrl(src)])
-        );
         defaultPoster = resolveAssetUrl(config.defaultPoster || '');
         topClips = (config.topClips && Array.isArray(config.topClips.clips))
             ? config.topClips.clips.map(normalizeTopClip).filter(Boolean)

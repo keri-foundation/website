@@ -160,6 +160,9 @@
       "speakers": [
         "Samuel M. Smith"
       ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg"
+      ],
       "youtubeId": "S5MRx_fszOI",
       "targetGroups": [
         "developer",
@@ -183,6 +186,9 @@
       "speakers": [
         "Daniel Hardman"
       ],
+      "speakerImages": [
+        "/v/assets/Daniel-Hardman-icon.jpg"
+      ],
       "youtubeId": "ihgVA7M6rZ8",
       "targetGroups": [
         "developer",
@@ -205,6 +211,11 @@
         "Mark Scrimshire",
         "Jared Jeffery"
       ],
+      "speakerImages": [
+        "/v/assets/Scott-Stuewe-icon.jpg",
+        "/v/assets/Mark-Scrimshire-icon.jpg",
+        "/v/assets/Jared-Jeffery-icon.jpg"
+      ],
       "youtubeId": "94xWRH_arug",
       "targetGroups": [
         "developer",
@@ -222,6 +233,9 @@
       "slug": "the-landscape-of-sedi-george-mcewan",
       "speakers": [
         "George McEwan"
+      ],
+      "speakerImages": [
+        "/v/assets/George-McEwan-icon.jpg"
       ],
       "youtubeId": "Q7YBSwKgtZM",
       "targetGroups": [
@@ -242,6 +256,9 @@
       "speakers": [
         "Cole Davis"
       ],
+      "speakerImages": [
+        "/v/assets/Cole-Davis-icon.jpg"
+      ],
       "youtubeId": "s5KrWnV4t3s",
       "targetGroups": [
         "developer",
@@ -260,6 +277,9 @@
       "speakers": [
         "Phil Feairheller"
       ],
+      "speakerImages": [
+        "/v/assets/Phil-Feairheller-icon.jpg"
+      ],
       "youtubeId": "MFQLJ2IMnNw",
       "targetGroups": [
         "developer"
@@ -275,6 +295,9 @@
       "slug": "open-keri-infrastructure-jay-alexander-elliot",
       "speakers": [
         "Jay Alexander Elliot"
+      ],
+      "speakerImages": [
+        "/v/assets/Jay-Alexander-Elliot-icon.jpg"
       ],
       "youtubeId": "bGzi_eza_Yw",
       "targetGroups": [
@@ -299,6 +322,9 @@
       "speakers": [
         "Ari Argoud"
       ],
+      "speakerImages": [
+        "/v/assets/Ari-Argoud-icon.jpg"
+      ],
       "youtubeId": "sUVD_qdH3XQ",
       "targetGroups": [
         "developer"
@@ -314,6 +340,9 @@
       "slug": "signify-security-architecture-fergal-o-conner",
       "speakers": [
         "Fergal O'Connor"
+      ],
+      "speakerImages": [
+        "/v/assets/Fergal-OConnor-icon.jpg"
       ],
       "youtubeId": "XklpffGGvFc",
       "targetGroups": [
@@ -332,6 +361,9 @@
       "speakers": [
         "Ryan Hansen"
       ],
+      "speakerImages": [
+        "/v/assets/Ryan-Hansen-icon.jpg"
+      ],
       "youtubeId": "0-q78pVZnik",
       "targetGroups": [
         "developer"
@@ -347,6 +379,9 @@
       "slug": "fhir-and-cms-jared-jefferey",
       "speakers": [
         "Jared Jeffery"
+      ],
+      "speakerImages": [
+        "/v/assets/Jared-Jeffery-icon.jpg"
       ],
       "youtubeId": "jYWqcI1KTx0",
       "targetGroups": [
@@ -366,6 +401,9 @@
       "speakers": [
         "Samuel M. Smith"
       ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg"
+      ],
       "youtubeId": "wOVs1m3ju0A",
       "targetGroups": [
         "developer",
@@ -382,6 +420,9 @@
       "slug": "keria-tutorial-kent-bull",
       "speakers": [
         "Kent Bull"
+      ],
+      "speakerImages": [
+        "/v/assets/Kent-Bull-icon.jpg"
       ],
       "youtubeId": "pyUfe8uB3As",
       "targetGroups": [
@@ -400,6 +441,9 @@
       "speakers": [
         "George McEwan"
       ],
+      "speakerImages": [
+        "/v/assets/George-McEwan-icon.jpg"
+      ],
       "youtubeId": "OU8fdXKVpJA",
       "targetGroups": [
         "policymaker",
@@ -416,6 +460,9 @@
       "slug": "the-future-of-keri-samuel-smith",
       "speakers": [
         "Samuel M. Smith"
+      ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg"
       ],
       "youtubeId": "CkLXjabk7xI",
       "targetGroups": [
@@ -435,6 +482,9 @@
       "speakers": [
         "Phil Feairheller"
       ],
+      "speakerImages": [
+        "/v/assets/Phil-Feairheller-icon.jpg"
+      ],
       "youtubeId": "rgDwzABvO6U",
       "targetGroups": [
         "developer",
@@ -453,6 +503,9 @@
       "speakers": [
         "Thomas Mayfield"
       ],
+      "speakerImages": [
+        "/v/assets/Thomas-Mayfield-icon.jpg"
+      ],
       "youtubeId": "mhZnlQRWfTM",
       "targetGroups": [
         "developer",
@@ -470,6 +523,9 @@
       "slug": "acdcs-for-enterprises-alan-davies",
       "speakers": [
         "Alan Davies"
+      ],
+      "speakerImages": [
+        "/v/assets/Alan-Davies-icon.jpg"
       ],
       "youtubeId": "EVqNPLRfeg8",
       "targetGroups": [
@@ -490,6 +546,9 @@
       "speakers": [
         "Jonathan Rayback"
       ],
+      "speakerImages": [
+        "/v/assets/Jonathan-Rayback-icon.jpg"
+      ],
       "youtubeId": "y8ITm9lwIiI",
       "targetGroups": [
         "developer"
@@ -507,6 +566,9 @@
       "speakers": [
         "Evan Asakawa"
       ],
+      "speakerImages": [
+        "/v/assets/Evan-Asakawa-icon.jpg"
+      ],
       "youtubeId": "tWsLnm3GQBo",
       "targetGroups": [
         "developer"
@@ -523,6 +585,9 @@
       "slug": "digital-identity-needs-a-legal-foundation-phil-windley",
       "speakers": [
         "Phil Windley"
+      ],
+      "speakerImages": [
+        "/v/assets/Phil-Windley-icon.jpg"
       ],
       "youtubeId": "AirKxtdYAIo",
       "targetGroups": [
@@ -547,6 +612,9 @@
       "slug": "keripy-async-architecture-kent-bull",
       "speakers": [
         "Kent Bull"
+      ],
+      "speakerImages": [
+        "/v/assets/Kent-Bull-icon.jpg"
       ],
       "youtubeId": "TVrYxqw1YiQ",
       "targetGroups": [
@@ -575,6 +643,9 @@
       "speakers": [
         "Ned Smith"
       ],
+      "speakerImages": [
+        "/v/assets/Ned-Smith-icon.jpg"
+      ],
       "youtubeId": "y4GNshSUBDM",
       "targetGroups": [
         "developer",
@@ -592,6 +663,9 @@
       "speakers": [
         "Nicholas Racz"
       ],
+      "speakerImages": [
+        "/v/assets/Nicholas-Racz-icon.jpg"
+      ],
       "youtubeId": "innX3p-RcTA",
       "targetGroups": [
         "policymaker",
@@ -608,6 +682,9 @@
       "slug": "applying-keri-to-general-evidence-problems-daniel-hardman",
       "speakers": [
         "Daniel Hardman"
+      ],
+      "speakerImages": [
+        "/v/assets/Daniel-Hardman-icon.jpg"
       ],
       "youtubeId": "XDs9-9SXcwk",
       "targetGroups": [
@@ -627,6 +704,9 @@
       "speakers": [
         "Keanu Pahio"
       ],
+      "speakerImages": [
+        "/v/assets/Keanu-Pahio-icon.jpg"
+      ],
       "youtubeId": "NIE37MChKQc",
       "targetGroups": [
         "developer"
@@ -643,6 +723,9 @@
       "slug": "spac-tsp-samuel-smith",
       "speakers": [
         "Samuel M. Smith"
+      ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg"
       ],
       "youtubeId": "j8gGty1pyvQ",
       "targetGroups": [
@@ -663,6 +746,9 @@
       "speakers": [
         "Fergal O'Connor"
       ],
+      "speakerImages": [
+        "/v/assets/Fergal-OConnor-icon.jpg"
+      ],
       "youtubeId": "Dcld6UO2ocA",
       "targetGroups": [
         "developer"
@@ -679,6 +765,9 @@
       "slug": "what-keri-allows-us-to-do-that-we-couldn-t-before-ryan-hansen-panel",
       "speakers": [
         "Ryan Hansen"
+      ],
+      "speakerImages": [
+        "/v/assets/Ryan-Hansen-icon.jpg"
       ],
       "youtubeId": "CSC0QNh2pzc",
       "targetGroups": [
@@ -698,6 +787,9 @@
       "speakers": [
         "Ari Argoud"
       ],
+      "speakerImages": [
+        "/v/assets/Ari-Argoud-icon.jpg"
+      ],
       "targetGroups": [
         "developer",
         "policymaker"
@@ -714,6 +806,9 @@
       "speakers": [
         "Cole Davis"
       ],
+      "speakerImages": [
+        "/v/assets/Cole-Davis-icon.jpg"
+      ],
       "targetGroups": [
         "developer",
         "legal-professional"
@@ -729,6 +824,9 @@
       "slug": "interview-daniel-hardman",
       "speakers": [
         "Daniel Hardman"
+      ],
+      "speakerImages": [
+        "/v/assets/Daniel-Hardman-icon.jpg"
       ],
       "targetGroups": [
         "policymaker",
@@ -747,6 +845,9 @@
       "speakers": [
         "Fergal O'Connor"
       ],
+      "speakerImages": [
+        "/v/assets/Fergal-OConnor-icon.jpg"
+      ],
       "targetGroups": [
         "developer"
       ],
@@ -761,6 +862,9 @@
       "slug": "interview-jared-jefferey",
       "speakers": [
         "Jared Jeffery"
+      ],
+      "speakerImages": [
+        "/v/assets/Jared-Jeffery-icon.jpg"
       ],
       "targetGroups": [
         "developer",
@@ -778,6 +882,9 @@
       "speakers": [
         "Jonathan Rayback"
       ],
+      "speakerImages": [
+        "/v/assets/Jonathan-Rayback-icon.jpg"
+      ],
       "targetGroups": [
         "developer"
       ],
@@ -792,6 +899,9 @@
       "slug": "interview-keanu-pahio",
       "speakers": [
         "Keanu Pahio"
+      ],
+      "speakerImages": [
+        "/v/assets/Keanu-Pahio-icon.jpg"
       ],
       "targetGroups": [
         "developer"
@@ -808,6 +918,9 @@
       "speakers": [
         "Kent Bull"
       ],
+      "speakerImages": [
+        "/v/assets/Kent-Bull-icon.jpg"
+      ],
       "targetGroups": [
         "developer"
       ],
@@ -822,6 +935,9 @@
       "slug": "interview-ned-smith",
       "speakers": [
         "Ned Smith"
+      ],
+      "speakerImages": [
+        "/v/assets/Ned-Smith-icon.jpg"
       ],
       "targetGroups": [
         "developer",
@@ -839,6 +955,9 @@
       "speakers": [
         "Nicholas Racz"
       ],
+      "speakerImages": [
+        "/v/assets/Nicholas-Racz-icon.jpg"
+      ],
       "targetGroups": [
         "policymaker"
       ],
@@ -853,6 +972,9 @@
       "slug": "interview-phil-feairheller",
       "speakers": [
         "Phil Feairheller"
+      ],
+      "speakerImages": [
+        "/v/assets/Phil-Feairheller-icon.jpg"
       ],
       "targetGroups": [
         "developer",
@@ -870,6 +992,9 @@
       "speakers": [
         "Phil Windley"
       ],
+      "speakerImages": [
+        "/v/assets/Phil-Windley-icon.jpg"
+      ],
       "targetGroups": [
         "policymaker",
         "legal-professional",
@@ -886,6 +1011,9 @@
       "slug": "interview-ryan-hansen",
       "speakers": [
         "Ryan Hansen"
+      ],
+      "speakerImages": [
+        "/v/assets/Ryan-Hansen-icon.jpg"
       ],
       "targetGroups": [
         "developer"

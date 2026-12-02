@@ -123,6 +123,9 @@
       "speakers": [
         "Samuel M. Smith"
       ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg"
+      ],
       "youtubeId": "KMieUSLQ4WA",
       "targetGroups": [
         "developer",
@@ -164,6 +167,10 @@
         "Ryan Hansen",
         "Samuel M. Smith"
       ],
+      "speakerImages": [
+        "/v/assets/Ryan-Hansen-icon.jpg",
+        "/v/assets/Samuel-Smith-icon.jpg"
+      ],
       "youtubeId": "Rkw1eMqAqCY",
       "targetGroups": [
         "developer",
@@ -204,6 +211,9 @@
       "speakers": [
         "Kent Bull"
       ],
+      "speakerImages": [
+        "/v/assets/Kent-Bull-icon.jpg"
+      ],
       "youtubeId": "u7Np4oU2LLM",
       "targetGroups": [
         "developer"
@@ -242,6 +252,9 @@
       "slug": "samuel-m-smith-utah-sedi-public-identity-utility-as-bootstrap-for-ai-agent-surveillance-protection-with-keri",
       "speakers": [
         "Samuel M. Smith"
+      ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg"
       ],
       "youtubeId": "96k4Is9xmMM",
       "targetGroups": [
@@ -285,6 +298,10 @@
       "speakers": [
         "Ryan Hansen",
         "Evan Asakawa"
+      ],
+      "speakerImages": [
+        "/v/assets/Ryan-Hansen-icon.jpg",
+        "/v/assets/Evan-Asakawa-icon.jpg"
       ],
       "youtubeId": "BKCFwTMDQic",
       "targetGroups": [
@@ -330,6 +347,10 @@
       "speakers": [
         "Samuel M. Smith",
         "Ryan Hansen"
+      ],
+      "speakerImages": [
+        "/v/assets/Samuel-Smith-icon.jpg",
+        "/v/assets/Ryan-Hansen-icon.jpg"
       ],
       "youtubeId": "IUU4BOt4wWo",
       "targetGroups": [

@@ -24,8 +24,8 @@
  *                 meta tags from that gallery's index.json. Site name, icons, share image, wave, and
  *                 colors come from template-presentations-landingpage/brand.json
  *                 (a gallery index.json "brand" object overrides that gallery).
- *                 Speaker headshots come from speaker-photos.json (a gallery
- *                 index.json "speakerPhotos" object is an overlay for that gallery).
+ *                 Speaker headshots come from videos[].speakerImages (paths
+ *                 parallel to videos[].speakers, usually /v/assets/…-icon.jpg).
  *                 Also writes the page header into the HTML as real content.
  *                 The shared top-left links (KF Home, Videos Home, Conference
  *                 index, Other videos) come from brand.json galleryLinks. Talk / interview /
@@ -107,46 +107,7 @@ const LEGACY_REDIRECTS_FILE = join(SCRIPT_DIR, "legacy-redirects.tsv");
 const LANDING_TEMPLATE_DIR = join(V_ROOT, "template-presentations-landingpage");
 const LANDING_TEMPLATE = join(LANDING_TEMPLATE_DIR, "index.html");
 const OVERVIEW_TEMPLATE = join(LANDING_TEMPLATE_DIR, "overview.html");
-const SPEAKER_PHOTOS_FILE = join(LANDING_TEMPLATE_DIR, "speaker-photos.json");
 const SITE_URL = (process.env.SITE_URL || "https://keri.foundation").replace(/\/+$/, "");
-
-function asPhotoMap(value) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  const out = {};
-  for (const [name, src] of Object.entries(value)) {
-    const key = String(name || "").trim();
-    const href = String(src || "").trim();
-    if (key && href) out[key] = href;
-  }
-  return out;
-}
-
-function mergeSpeakerPhotos(base, extra) {
-  return { ...asPhotoMap(base), ...asPhotoMap(extra) };
-}
-
-let speakerPhotosCache = null;
-function loadSpeakerPhotos() {
-  if (speakerPhotosCache) return speakerPhotosCache;
-  if (!existsSync(SPEAKER_PHOTOS_FILE)) {
-    throw new Error(`Missing speaker photos: ${SPEAKER_PHOTOS_FILE}`);
-  }
-  speakerPhotosCache = asPhotoMap(JSON.parse(readFileSync(SPEAKER_PHOTOS_FILE, "utf8")));
-  for (const [name, href] of Object.entries(speakerPhotosCache)) {
-    if (!href.startsWith("/v/") || href.includes("..")) {
-      throw new Error(`speaker-photos.json: ${name} must be a /v/… path (got ${href})`);
-    }
-    if (!existsSync(join(SITE_ROOT, href.slice(1)))) {
-      throw new Error(`speaker-photos.json: missing ${href} (${name})`);
-    }
-  }
-  return speakerPhotosCache;
-}
-
-/** Central map plus optional gallery overlay (`index.json` → `speakerPhotos`). */
-function speakerPhotosFor(config) {
-  return mergeSpeakerPhotos(loadSpeakerPhotos(), config?.speakerPhotos);
-}
 
 function isRemoteAsset(url) {
   return /^(https?:)?\/\//i.test(url);
@@ -245,7 +206,6 @@ const SUBTITLE_LANG_MARKER = "/*__DISCOVERED_SUBTITLE_LANGS__*/{}";
 const SUBTITLE_MTIME_MARKER = "/*__DISCOVERED_SUBTITLE_MTIMES__*/{}";
 const TRANSCRIPT_LINKS_MARKER = "/*__DISCOVERED_TRANSCRIPT_LINKS__*/[]";
 const SITE_BRAND_MARKER = "/*__SITE_BRAND__*/ null";
-const SITE_SPEAKER_PHOTOS_MARKER = "/*__SITE_SPEAKER_PHOTOS__*/{}";
 const BRAND_THEME_RE = /<style id="brand-theme">[\s\S]*?<\/style>/;
 const V_SITE_NAV_MARKER = "<!--__V_SITE_NAV__-->";
 const GALLERY_HEADER_MARKER = "<!--__GALLERY_HEADER__-->";
@@ -913,10 +873,6 @@ function stampLandingMeta(templateHtml, { title, description, url, brand }) {
 async function cmdLandingPages(opts) {
   const templateHtml = await loadTemplate(LANDING_TEMPLATE);
   const siteBrand = loadBrand();
-  const siteSpeakerPhotos = loadSpeakerPhotos();
-  if (!templateHtml.includes(SITE_SPEAKER_PHOTOS_MARKER)) {
-    throw new Error("landing-pages: template missing SITE_SPEAKER_PHOTOS marker");
-  }
   if (!templateHtml.includes(SUBTITLE_LANG_MARKER)) {
     throw new Error("landing-pages: template missing DISCOVERED_SUBTITLE_LANGS marker");
   }
@@ -953,7 +909,6 @@ async function cmdLandingPages(opts) {
       stampGalleryHeader(
         stampSiteNav(
           stampLandingMeta(templateHtml, { title, description, url, brand })
-            .replace(SITE_SPEAKER_PHOTOS_MARKER, embedJson(siteSpeakerPhotos))
             .replace(SUBTITLE_LANG_MARKER, embedJson(langMap))
             .replace(SUBTITLE_MTIME_MARKER, embedJson(mtimeMap)),
           { page, pageUrl: url, galleryId: id, confDir, brand, catalog: navCatalog }
@@ -1087,12 +1042,7 @@ function galleryPosterUrl(config, id) {
   if (config.defaultPoster) candidates.push(config.defaultPoster);
   for (const video of config.videos || []) {
     if (video && video.poster) candidates.push(video.poster);
-  }
-  const photos = speakerPhotosFor(config);
-  for (const video of config.videos || []) {
-    for (const name of videoSpeakers(video)) {
-      if (photos[name]) candidates.push(photos[name]);
-    }
+    for (const src of videoSpeakerImages(video)) candidates.push(src);
   }
   for (const raw of candidates) {
     const url = resolveGalleryAsset(id, raw);
@@ -1102,20 +1052,13 @@ function galleryPosterUrl(config, id) {
 }
 
 /**
- * Same poster order as the gallery player: video.poster, speakerPhotos for
- * videos[].speakers, a name found in the title or filename, then defaultPoster.
+ * Same poster order as the gallery player: video.poster, videos[].speakerImages,
+ * then defaultPoster.
  */
 function videoPosterUrl(config, id, video) {
-  const photos = speakerPhotosFor(config);
   const candidates = [];
   if (video?.poster) candidates.push(video.poster);
-  for (const name of videoSpeakers(video)) {
-    if (photos[name]) candidates.push(photos[name]);
-  }
-  const fromTitle = longestSpeakerPhotoMatch(video?.title || "", photos);
-  if (fromTitle) candidates.push(fromTitle);
-  const fromPath = longestSpeakerPhotoMatch(filenameToSearchText(video?.path || ""), photos);
-  if (fromPath) candidates.push(fromPath);
+  for (const src of videoSpeakerImages(video)) candidates.push(src);
   if (config.defaultPoster) candidates.push(config.defaultPoster);
   for (const raw of candidates) {
     const url = resolveGalleryAsset(id, raw);
@@ -1125,12 +1068,9 @@ function videoPosterUrl(config, id, video) {
 }
 
 function speakerThumbUrls(config, id, video, limit = 3) {
-  const photos = speakerPhotosFor(config);
   const seen = new Set();
   const urls = [];
-  for (const name of videoSpeakers(video)) {
-    const raw = photos[name];
-    if (!raw) continue;
+  for (const raw of videoSpeakerImages(video)) {
     const url = resolveGalleryAsset(id, raw);
     if (!url || seen.has(url)) continue;
     seen.add(url);
@@ -1138,31 +1078,6 @@ function speakerThumbUrls(config, id, video, limit = 3) {
     if (urls.length >= limit) break;
   }
   return urls;
-}
-
-function filenameToSearchText(path) {
-  const stem = String(path || "").split("/").pop() || "";
-  return stem
-    .replace(/\.[^.]+$/i, "")
-    .replace(/[^\p{L}\p{N}'’]+/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function longestSpeakerPhotoMatch(text, photos) {
-  if (!text) return "";
-  const haystack = text.toLowerCase();
-  let bestSrc = "";
-  let bestLen = 0;
-  for (const [name, src] of Object.entries(photos || {})) {
-    if (!name) continue;
-    const needle = name.toLowerCase();
-    if (needle.length > bestLen && haystack.includes(needle)) {
-      bestSrc = src;
-      bestLen = needle.length;
-    }
-  }
-  return bestSrc;
 }
 
 function normName(value) {
@@ -1204,6 +1119,12 @@ function videoKind(path, presentation = "") {
 function videoSpeakers(video) {
   if (!Array.isArray(video?.speakers)) return [];
   return video.speakers.map((name) => String(name || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+
+/** Headshot paths on `videos[].speakerImages`, parallel to `speakers`. */
+function videoSpeakerImages(video) {
+  if (!Array.isArray(video?.speakerImages)) return [];
+  return video.speakerImages.map((src) => String(src || "").trim()).filter(Boolean);
 }
 
 function galleryYearMonth(id) {
@@ -1794,7 +1715,7 @@ function speakerIconAssetExists(href) {
   return existsSync(join(SITE_ROOT, href.slice(1)));
 }
 
-/** Prefer stamped speakerPhotos icon URLs; else a conventional /v/assets/{Slug}-icon.jpg. */
+/** Prefer an explicit speakerImages path; else a conventional /v/assets/{Slug}-icon.jpg. */
 function resolveSpeakerIcon(name, photos) {
   const fromPhotos = photos.get(name);
   if (fromPhotos && speakerIconAssetExists(fromPhotos)) return fromPhotos;
@@ -1809,20 +1730,18 @@ function resolveSpeakerIcon(name, photos) {
 
 async function buildSpeakersDirectory() {
   const counts = new Map();
-  const photos = new Map(Object.entries(loadSpeakerPhotos()));
+  const photos = new Map();
   for (const id of await findConferences()) {
     const config = await loadConfig(id);
-    const galleryPhotos = asPhotoMap(config.speakerPhotos);
-    for (const [name, url] of Object.entries(galleryPhotos)) {
-      if (!photos.has(name) && String(url || "").startsWith("/v/assets/") && String(url).endsWith("-icon.jpg")) {
-        photos.set(name, String(url));
-      }
-    }
     for (const video of config.videos || []) {
-      for (const name of videoSpeakers(video)) {
-        if (SPEAKER_PLACEHOLDERS.has(name)) continue;
+      const names = videoSpeakers(video);
+      const images = videoSpeakerImages(video);
+      names.forEach((name, index) => {
+        if (SPEAKER_PLACEHOLDERS.has(name)) return;
         counts.set(name, (counts.get(name) || 0) + 1);
-      }
+        const src = String(images[index] || "").trim();
+        if (src && !photos.has(name)) photos.set(name, src);
+      });
     }
   }
   const speakers = [...counts.keys()].sort((a, b) =>
@@ -2124,14 +2043,6 @@ function collectRefs(config, confDir = null, galleryId = null) {
     add("promo", "promo poster", config.promo.poster);
   }
   add("poster", "defaultPoster", config.defaultPoster);
-  const photos = speakerPhotosFor(config);
-  const photoNames = new Set(Object.keys(asPhotoMap(config.speakerPhotos)));
-  for (const video of config.videos || []) {
-    for (const name of videoSpeakers(video)) photoNames.add(name);
-  }
-  for (const name of photoNames) {
-    if (photos[name]) add("photo", name, photos[name]);
-  }
 
   const sections = new Set();
   for (const v of config.videos || []) {
@@ -2140,6 +2051,10 @@ function collectRefs(config, confDir = null, galleryId = null) {
     for (const sub of collectSubtitlePaths(v, confDir)) add("subtitle", v.title, sub);
     add("slides", v.title, v.presentation);
     add("poster", v.title, v.poster);
+    videoSpeakerImages(v).forEach((src, index) => {
+      const name = videoSpeakers(v)[index] || `speaker ${index + 1}`;
+      add("photo", `${v.title}: ${name}`, src);
+    });
     const summaryRel = summaryMarkdownRel(v);
     if (summaryRel && confDir && existsSync(join(confDir, ...summaryRel.split("/")))) {
       add("summary", v.title, summaryRel);

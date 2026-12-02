@@ -58,7 +58,12 @@
       "title": "Talk Title",
       "slug": "talk-title-speaker-name",
       "youtubeId": "YOUTUBE_VIDEO_ID",
-      "speakers": ["Speaker Name"],
+      "speakers": [
+        "Speaker Name"
+      ],
+      "speakerImages": [
+        "/v/assets/Speaker-Name-icon.jpg"
+      ],
       "path": "talks/Speaker-Name-Talk-Title.mp4",
       "duration": "20:00",
       "subtitle": "talks/Speaker-Name-Talk-Title.srt",
@@ -79,7 +84,10 @@
         }
       ],
       "links": [
-        ["Related resource", "https://example.com/related"]
+        [
+          "Related resource",
+          "https://example.com/related"
+        ]
       ]
     },
     {
@@ -88,7 +96,12 @@
       "title": "Interview",
       "slug": "interview-speaker-name",
       "youtubeId": "YOUTUBE_VIDEO_ID",
-      "speakers": ["Speaker Name"],
+      "speakers": [
+        "Speaker Name"
+      ],
+      "speakerImages": [
+        "/v/assets/Speaker-Name-icon.jpg"
+      ],
       "path": "interviews/Speaker-Name-Interview.mp4",
       "duration": "1:30",
       "subtitle": "interviews/Speaker-Name-Interview.srt"
