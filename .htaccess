@@ -69,8 +69,6 @@ RewriteRule ^confs/2026/videos/SEDI/2025-11-SEDI/State-Endorsed-Digital-Identity
 RewriteCond %{THE_REQUEST} \s(?:https?://[^/\s]+)?/confs/2026/videos/SEDI/2025-11-SEDI/State-Endorsed-Digital-Identity-Summit-Afternoon-Session/speakers/([^?\s]+)
 RewriteRule ^confs/2026/videos/SEDI/2025-11-SEDI/State-Endorsed-Digital-Identity-Summit-Afternoon-Session/speakers/[^/]+$ /v/confs/SEDI/2025/nov/talks/afternoon-%1 [R=301,L,NE]
 
-RewriteCond %{THE_REQUEST} \s(?:https?://[^/\s]+)?/confs/2026/videos/SEDI/2025-11-SEDI/speaker-photos/([^?\s]+)
-RewriteRule ^confs/2026/videos/SEDI/2025-11-SEDI/speaker-photos/[^/]+$ /v/confs/SEDI/2025/nov/speaker-photos/%1 [R=301,L,NE]
 RewriteRule ^confs/2026/videos/SEDI/2025-11-SEDI/poster-sedi-summit\.jpg$ /v/confs/SEDI/2025/nov/promo/poster-sedi-summit.jpg [R=301,L]
 RewriteCond %{THE_REQUEST} \s(?:https?://[^/\s]+)?/confs/2026/videos/SEDI/2025-11-SEDI/transcripts/([^?\s]*)
 RewriteRule ^confs/2026/videos/SEDI/2025-11-SEDI/transcripts/ /v/confs/SEDI/2025/nov/transcripts/html/talks/%1 [R=301,L,NE]
