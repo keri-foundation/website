@@ -32,6 +32,44 @@
       "duration": "01:03:59",
       "subtitle": "talks/2026-11-17-Samuel-m-Smith.srt",
       "presentation": "talks/2026-11-17-Samuel-m-Smith.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: KERI Foundation and open standards"
+        },
+        {
+          "start": "02:18",
+          "description": "ACDCs as authentic chained data containers"
+        },
+        {
+          "start": "08:17",
+          "description": "Public utility identity infrastructure"
+        },
+        {
+          "start": "14:21",
+          "description": "Blindable registries and herd privacy"
+        },
+        {
+          "start": "16:37",
+          "description": "Durable issuances via key event logs"
+        },
+        {
+          "start": "26:08",
+          "description": "State root of trust and delegation"
+        },
+        {
+          "start": "32:53",
+          "description": "Citizen AIDs and SEDI credentials"
+        },
+        {
+          "start": "42:42",
+          "description": "Selective disclosure with Merkle trees"
+        },
+        {
+          "start": "50:05",
+          "description": "Guardianship and durable delegation"
+        }
+      ],
       "links": [
         [
           "https://sedi.utah.gov",
@@ -58,6 +96,40 @@
       "duration": "57:16",
       "subtitle": "talks/2026-11-18-Samuel-m-Smith.srt",
       "presentation": "talks/2026-11-18-Samuel-m-Smith.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: why and how of KERI"
+        },
+        {
+          "start": "04:31",
+          "description": "Signed-everything, no shared secrets"
+        },
+        {
+          "start": "09:25",
+          "description": "Fault tolerance vs system failure"
+        },
+        {
+          "start": "16:04",
+          "description": "Survivability engineering principles"
+        },
+        {
+          "start": "29:33",
+          "description": "Key compromise as a recoverable fault"
+        },
+        {
+          "start": "34:38",
+          "description": "Duplicity detection as the core defense"
+        },
+        {
+          "start": "41:03",
+          "description": "Layered threshold structures"
+        },
+        {
+          "start": "50:39",
+          "description": "Witness pools and watchers"
+        }
+      ],
       "links": [
         [
           "Veridian Wallet Recovery with Smart Cards - Jaime Caso",
