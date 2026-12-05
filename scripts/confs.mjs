@@ -24,6 +24,10 @@
  *                 meta tags from that gallery's index.json. Site name, icons, share image, wave, and
  *                 colors come from template-presentations-landingpage/brand.json
  *                 (a gallery index.json "brand" object overrides that gallery).
+ *                 Audience labels come from v/targetGroups.json (stamped into
+ *                 every gallery). A gallery may override with its own
+ *                 index.json targetGroups catalog; videos[].targetGroups still
+ *                 list which ids apply to each talk.
  *                 Speaker headshots come from videos[].speakerImages (paths
  *                 parallel to videos[].speakers, usually /v/assets/…-icon.jpg).
  *                 Also writes the page header into the HTML as real content.
@@ -206,6 +210,8 @@ const SUBTITLE_LANG_MARKER = "/*__DISCOVERED_SUBTITLE_LANGS__*/{}";
 const SUBTITLE_MTIME_MARKER = "/*__DISCOVERED_SUBTITLE_MTIMES__*/{}";
 const TRANSCRIPT_LINKS_MARKER = "/*__DISCOVERED_TRANSCRIPT_LINKS__*/[]";
 const SITE_BRAND_MARKER = "/*__SITE_BRAND__*/ null";
+const SITE_TARGET_GROUPS_MARKER = "/*__SITE_TARGET_GROUPS__*/ null";
+const TARGET_GROUPS_PATH = join(V_ROOT, "targetGroups.json");
 const BRAND_THEME_RE = /<style id="brand-theme">[\s\S]*?<\/style>/;
 const V_SITE_NAV_MARKER = "<!--__V_SITE_NAV__-->";
 const GALLERY_HEADER_MARKER = "<!--__GALLERY_HEADER__-->";
@@ -832,7 +838,34 @@ function clientBrand(brand, origin) {
   };
 }
 
-function stampLandingMeta(templateHtml, { title, description, url, brand }) {
+/** Site-wide audience catalog from v/targetGroups.json. */
+function loadTargetGroups() {
+  if (!existsSync(TARGET_GROUPS_PATH)) {
+    throw new Error(`landing-pages: missing ${TARGET_GROUPS_PATH}`);
+  }
+  const raw = JSON.parse(readFileSync(TARGET_GROUPS_PATH, "utf8"));
+  if (!Array.isArray(raw)) {
+    throw new Error("landing-pages: v/targetGroups.json must be an array");
+  }
+  const seen = new Set();
+  const groups = [];
+  for (const item of raw) {
+    if (!item || typeof item.id !== "string" || typeof item.label !== "string") {
+      throw new Error("landing-pages: each target group needs string id and label");
+    }
+    const id = item.id.trim();
+    const label = item.label.trim();
+    if (!id || !label) {
+      throw new Error("landing-pages: target group id and label must be non-empty");
+    }
+    if (seen.has(id)) throw new Error(`landing-pages: duplicate target group id: ${id}`);
+    seen.add(id);
+    groups.push({ id, label });
+  }
+  return groups;
+}
+
+function stampLandingMeta(templateHtml, { title, description, url, brand, targetGroups }) {
   const b = brand || {};
   const origin = originOf(url);
   const abs = (value) => absoluteAsset(origin, value);
@@ -867,12 +900,16 @@ function stampLandingMeta(templateHtml, { title, description, url, brand }) {
   if (html.includes(SITE_BRAND_MARKER)) {
     html = html.replace(SITE_BRAND_MARKER, embedJson(clientBrand(b, origin)));
   }
+  if (html.includes(SITE_TARGET_GROUPS_MARKER) && targetGroups) {
+    html = html.replace(SITE_TARGET_GROUPS_MARKER, embedJson(targetGroups));
+  }
   return html;
 }
 
 async function cmdLandingPages(opts) {
   const templateHtml = await loadTemplate(LANDING_TEMPLATE);
   const siteBrand = loadBrand();
+  const siteTargetGroups = loadTargetGroups();
   if (!templateHtml.includes(SUBTITLE_LANG_MARKER)) {
     throw new Error("landing-pages: template missing DISCOVERED_SUBTITLE_LANGS marker");
   }
@@ -891,6 +928,9 @@ async function cmdLandingPages(opts) {
   if (!templateHtml.includes(TALK_SUMMARIES_MARKER)) {
     throw new Error("landing-pages: template missing talk summaries marker");
   }
+  if (!templateHtml.includes(SITE_TARGET_GROUPS_MARKER)) {
+    throw new Error("landing-pages: template missing SITE_TARGET_GROUPS marker");
+  }
   let updated = 0;
   let unchanged = 0;
   const navCatalog = await buildSiteNavCatalog();
@@ -908,7 +948,13 @@ async function cmdLandingPages(opts) {
     const html = stampTalkSummaries(
       stampGalleryHeader(
         stampSiteNav(
-          stampLandingMeta(templateHtml, { title, description, url, brand })
+          stampLandingMeta(templateHtml, {
+            title,
+            description,
+            url,
+            brand,
+            targetGroups: siteTargetGroups,
+          })
             .replace(SUBTITLE_LANG_MARKER, embedJson(langMap))
             .replace(SUBTITLE_MTIME_MARKER, embedJson(mtimeMap)),
           { page, pageUrl: url, galleryId: id, confDir, brand, catalog: navCatalog }

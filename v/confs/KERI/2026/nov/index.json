@@ -96,24 +96,6 @@
   },
   "transcriptsDir": "transcripts/html",
   "defaultPoster": "https://kericonf.com/wp-content/uploads/2026/05/KERI-mini-CONF26-scaled.png",
-  "targetGroups": [
-    {
-      "id": "developer",
-      "label": "Developer"
-    },
-    {
-      "id": "policymaker",
-      "label": "Policymaker"
-    },
-    {
-      "id": "legal-professional",
-      "label": "Legal Professional"
-    },
-    {
-      "id": "general-citizen",
-      "label": "General Citizen"
-    }
-  ],
   "videos": [
     {
       "order": 1,

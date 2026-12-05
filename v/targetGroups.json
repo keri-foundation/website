@@ -1,0 +1,18 @@
+[
+  {
+    "id": "developer",
+    "label": "Developer"
+  },
+  {
+    "id": "policymaker",
+    "label": "Policymaker"
+  },
+  {
+    "id": "legal-professional",
+    "label": "Legal Professional"
+  },
+  {
+    "id": "general-citizen",
+    "label": "General Citizen"
+  }
+]

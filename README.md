@@ -171,6 +171,7 @@ custom/
 v/
 ├── .htaccess                       Options -Indexes, DirectoryIndex index.html
 ├── overview.json                   page copy for the /v/ overview
+├── targetGroups.json               shared audience catalog for every gallery
 ├── index.html                      generated overview of every gallery
 ├── sitemap.xml                     generated; listed in robots.txt
 ├── template-presentations-landingpage/   shared gallery shell and overview template
@@ -284,6 +285,10 @@ Optional jump list on a talk card and in the full-screen player. Add a `chapters
 ```
 
 A **Chapters** button on the talk card (and in the full-screen player) opens a slide-up sheet on mobile / centered panel on larger screens. Choosing a chapter seeks that video, plays from there, updates the URL hash (`&t=`), and closes the sheet. Chapters with unparseable times or an empty description are skipped. See `v/sessions/2026/jul/index.json` (“It's KERI or Surveillance”) for a full example.
+
+### Target groups (`targetGroups`)
+
+Audience labels for the gallery filter live once in `v/targetGroups.json` (id + label). `landing-pages` stamps that catalog into every gallery. Each talk still lists which groups apply as `videos[].targetGroups` (one or more ids). A gallery may override the shared catalog with its own top-level `targetGroups` array; omit that key to use the site catalog. Choosing a group keeps `?audience=` on the page address.
 
 ### Talk summaries
 

@@ -2,6 +2,8 @@
  * Shared video gallery app. Content comes from index.json next to index.html.
  * Override config path with: window.GALLERY_CONFIG = 'index.json';
  * Site chrome is stamped from brand.json. Optional config.brand overrides it.
+ * Audience labels come from /v/targetGroups.json (stamped at build). A gallery
+ * may override with its own index.json targetGroups catalog.
  *
  * Posters: video.poster, then videos[].speakerImages (parallel to speakers),
  * then defaultPoster.
@@ -11,6 +13,8 @@
 
     // landing-pages replaces the marker with the site brand object.
     const SITE_BRAND = /*__SITE_BRAND__*/ null;
+    // landing-pages replaces the marker with /v/targetGroups.json.
+    const SITE_TARGET_GROUPS = /*__SITE_TARGET_GROUPS__*/ null;
 
     const BRAND_COLOR_VARS = {
         ink: '--ink',
@@ -5161,7 +5165,10 @@
         renderPromo(config.promo);
 
         videos = Array.isArray(config.videos) ? config.videos : [];
-        audienceCatalog = normalizeTargetGroups(config.targetGroups);
+        const localGroups = normalizeTargetGroups(config.targetGroups);
+        audienceCatalog = localGroups.length
+            ? localGroups
+            : normalizeTargetGroups(SITE_TARGET_GROUPS);
         activeAudience = readAudienceFromUrl();
         transcriptsDir = typeof config.transcriptsDir === 'string'
             ? config.transcriptsDir.replace(/\/+$/, '')
