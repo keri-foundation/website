@@ -4312,6 +4312,21 @@
         }
     }
 
+    function placeAudienceBanner(banner) {
+        const container = document.getElementById('videoContainer');
+        if (!banner || !container) return;
+        const sections = Array.from(container.querySelectorAll('.day-section'));
+        const firstVisible = sections.find((section) => !section.classList.contains('audience-empty'))
+            || sections[0];
+        if (!firstVisible) {
+            container.prepend(banner);
+            return;
+        }
+        const title = firstVisible.querySelector(':scope > h2');
+        if (title) title.after(banner);
+        else firstVisible.prepend(banner);
+    }
+
     function applyAudienceFilter() {
         let shown = 0;
         document.querySelectorAll('#videoContainer .day-section').forEach((section) => {
@@ -4360,6 +4375,27 @@
                 status.textContent = shown === 1
                     ? `Showing 1 video for ${label}`
                     : `Showing ${shown} videos for ${label}`;
+            }
+        }
+
+        const banner = document.getElementById('audienceActiveBanner');
+        const bannerText = document.getElementById('audienceActiveBannerText');
+        if (banner && bannerText) {
+            if (!activeAudience) {
+                banner.hidden = true;
+                bannerText.replaceChildren();
+            } else {
+                const label = audienceLabel(activeAudience);
+                const countText = shown === 1 ? '1 video' : `${shown} videos`;
+                const strong = document.createElement('strong');
+                strong.textContent = label;
+                bannerText.replaceChildren(
+                    document.createTextNode('Target group active: '),
+                    strong,
+                    document.createTextNode(` — showing ${countText}`)
+                );
+                placeAudienceBanner(banner);
+                banner.hidden = false;
             }
         }
 
@@ -5501,6 +5537,14 @@
 
         const audienceSection = document.getElementById('audienceFilter');
         const audienceOptions = document.getElementById('audienceFilterOptions');
+        const setAudience = (id) => {
+            if (activeAudience === id) return;
+            activeAudience = id;
+            writeAudienceToUrl(id);
+            applyAudienceFilter();
+            const query = searchInput.value.trim();
+            if (query.length >= 2) runSearch(query);
+        };
         if (audienceSection && audienceOptions && audienceCatalog.length) {
             audienceSection.hidden = false;
             const choices = [{ id: '', label: 'All videos' }, ...audienceCatalog];
@@ -5510,17 +5554,14 @@
                 btn.dataset.audience = choice.id;
                 btn.textContent = choice.label;
                 btn.setAttribute('aria-pressed', String(choice.id === activeAudience));
-                btn.addEventListener('click', () => {
-                    if (activeAudience === choice.id) return;
-                    activeAudience = choice.id;
-                    writeAudienceToUrl(choice.id);
-                    applyAudienceFilter();
-                    const query = searchInput.value.trim();
-                    if (query.length >= 2) runSearch(query);
-                });
+                btn.addEventListener('click', () => setAudience(choice.id));
                 audienceOptions.appendChild(btn);
             });
             applyAudienceFilter();
+        }
+        const audienceBannerClear = document.getElementById('audienceActiveBannerClear');
+        if (audienceBannerClear) {
+            audienceBannerClear.addEventListener('click', () => setAudience(''));
         }
 
         // ─────────────────────────────────────────────────────────────────────
