@@ -47,6 +47,12 @@
       "speakerImages": [
         "/v/assets/Karla-McKenna-icon.jpg"
       ],
+      "targetGroups": [
+        "developer",
+        "business-leader",
+        "cybersecurity-professional",
+        "general-citizen"
+      ],
       "path": "talks/2026-11-24-16-01-50-KFMCA-Veridian-intro.mp4",
       "duration": "0:38",
       "subtitle": "talks/2026-11-24-16-01-50-KFMCA-Veridian-intro.srt"
@@ -61,6 +67,12 @@
       ],
       "speakerImages": [
         "/v/assets/Jaime-Caso-icon.jpg"
+      ],
+      "targetGroups": [
+        "developer",
+        "business-leader",
+        "cybersecurity-professional",
+        "general-citizen"
       ],
       "path": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-1.mp4",
       "duration": "19:07",
@@ -78,6 +90,11 @@
       ],
       "speakerImages": [
         "/v/assets/Roberto-C-Morano-icon.jpg"
+      ],
+      "targetGroups": [
+        "developer",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "talks/2026-11-24-16-01-50-KFMCA-Veridian-part-2.mp4",
       "duration": "21:58",

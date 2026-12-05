@@ -28,6 +28,15 @@
       "speakerImages": [
         "/v/assets/Samuel-Smith-icon.jpg"
       ],
+      "targetGroups": [
+        "developer",
+        "policymaker",
+        "legal-professional",
+        "business-leader",
+        "cybersecurity-professional",
+        "government-official",
+        "general-citizen"
+      ],
       "path": "talks/2026-11-17-Samuel-m-Smith.mp4",
       "duration": "01:03:59",
       "subtitle": "talks/2026-11-17-Samuel-m-Smith.srt",
@@ -91,6 +100,14 @@
       ],
       "speakerImages": [
         "/v/assets/Samuel-Smith-icon.jpg"
+      ],
+      "targetGroups": [
+        "developer",
+        "policymaker",
+        "business-leader",
+        "cybersecurity-professional",
+        "government-official",
+        "academic-researcher"
       ],
       "path": "talks/2026-11-18-Samuel-m-Smith.mp4",
       "duration": "57:16",

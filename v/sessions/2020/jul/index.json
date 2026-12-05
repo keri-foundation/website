@@ -47,6 +47,13 @@
       "speakerImages": [
         "/v/assets/Samuel-Smith-icon.jpg"
       ],
+      "targetGroups": [
+        "developer",
+        "policymaker",
+        "business-leader",
+        "academic-researcher",
+        "general-citizen"
+      ],
       "path": "talks/NonconformistKeynoteWeb20200702.mp4",
       "duration": "34:55",
       "subtitle": "talks/NonconformistKeynoteWeb20200702.srt",

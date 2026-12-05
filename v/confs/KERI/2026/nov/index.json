@@ -111,7 +111,11 @@
       "youtubeId": "KMieUSLQ4WA",
       "targetGroups": [
         "developer",
-        "policymaker"
+        "policymaker",
+        "business-leader",
+        "cybersecurity-professional",
+        "government-official",
+        "academic-researcher"
       ],
       "path": "talks/2026-11-02-samuel-m-smith-1.mp4",
       "duration": "57:37",
@@ -157,7 +161,10 @@
       "targetGroups": [
         "developer",
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "cybersecurity-professional",
+        "government-official"
       ],
       "path": "talks/2026-11-02-ryan-hansen-samuel-m-smith.mp4",
       "duration": "55:51",
@@ -198,7 +205,9 @@
       ],
       "youtubeId": "u7Np4oU2LLM",
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "talks/2026-11-02-kent-bull.mp4",
       "duration": "59:26",
@@ -243,7 +252,11 @@
         "developer",
         "policymaker",
         "legal-professional",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "cybersecurity-professional",
+        "government-official",
+        "academic-researcher"
       ],
       "path": "talks/2026-11-02-samuel-m-smith-2.mp4",
       "duration": "57:36",
@@ -287,7 +300,9 @@
       ],
       "youtubeId": "BKCFwTMDQic",
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "talks/2026-11-02-ryan-hansen-evan-asakawa.mp4",
       "duration": "52:31",
@@ -337,7 +352,9 @@
       "youtubeId": "IUU4BOt4wWo",
       "targetGroups": [
         "developer",
-        "policymaker"
+        "policymaker",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "talks/2026-11-02-samuel-m-smith-ryan-hansen.mp4",
       "duration": "58:33",

@@ -148,7 +148,12 @@
       "youtubeId": "S5MRx_fszOI",
       "targetGroups": [
         "developer",
-        "policymaker"
+        "policymaker",
+        "business-leader",
+        "healthcare-professional",
+        "telecom-professional",
+        "cybersecurity-professional",
+        "government-official"
       ],
       "path": "talks/Samuel Smith ｜ State of the KERI Suite ｜ KERI Conference 2026.mp4",
       "duration": "50:10",
@@ -176,7 +181,11 @@
         "developer",
         "policymaker",
         "legal-professional",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "telecom-professional",
+        "cybersecurity-professional",
+        "government-official"
       ],
       "path": "talks/Daniel Hardman ｜ Open Verifiable Communications ｜ KERI Conference 2026.mp4",
       "duration": "39:55",
@@ -202,7 +211,11 @@
       "targetGroups": [
         "developer",
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "healthcare-professional",
+        "cybersecurity-professional",
+        "government-official"
       ],
       "path": "talks/Scott Stuewe Mark Scrimshire Jared Jeffery ｜ Provenanting Patient's Medical Records ｜ KERI Conf 2026.mp4",
       "duration": "35:40",
@@ -223,7 +236,9 @@
       "targetGroups": [
         "policymaker",
         "legal-professional",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "government-official"
       ],
       "path": "talks/George McEwan ｜ The Landscape of SEDI ｜ KERI Conference 2026.mp4",
       "duration": "38:35",
@@ -244,7 +259,9 @@
       "youtubeId": "s5KrWnV4t3s",
       "targetGroups": [
         "developer",
-        "legal-professional"
+        "legal-professional",
+        "business-leader",
+        "financial-services-professional"
       ],
       "path": "talks/Cole Davis ｜ Contract Credentials & Verifiable Identity ｜ KERI Conference 2026.mp4",
       "duration": "39:10",
@@ -264,7 +281,9 @@
       ],
       "youtubeId": "MFQLJ2IMnNw",
       "targetGroups": [
-        "developer"
+        "developer",
+        "healthcare-professional",
+        "cybersecurity-professional"
       ],
       "path": "talks/Phil Feairheller ｜ Infrastructure for Security ｜ Keri Conference 2026.mp4",
       "duration": "41:15",
@@ -283,7 +302,9 @@
       ],
       "youtubeId": "bGzi_eza_Yw",
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "talks/Jay Alexander Elliot ｜ Open KERI Infrastructure ｜ KERI Conference 2026.mp4",
       "duration": "42:50",
@@ -309,7 +330,8 @@
       ],
       "youtubeId": "sUVD_qdH3XQ",
       "targetGroups": [
-        "developer"
+        "developer",
+        "cybersecurity-professional"
       ],
       "path": "talks/Ari Argoud ｜ KRAM IT! with Ari ｜ KERI Conference 2026.mp4",
       "duration": "37:20",
@@ -328,7 +350,8 @@
       ],
       "youtubeId": "XklpffGGvFc",
       "targetGroups": [
-        "developer"
+        "developer",
+        "cybersecurity-professional"
       ],
       "path": "talks/Fergal O'Connor ｜ Signify Security Architecture ｜ KERI Conference 2026.mp4",
       "duration": "37:45",
@@ -348,7 +371,8 @@
       ],
       "youtubeId": "0-q78pVZnik",
       "targetGroups": [
-        "developer"
+        "developer",
+        "cybersecurity-professional"
       ],
       "path": "talks/Ryan Hansen ｜ Witnesses & Watchers ｜ KERI Conference 2026.mp4",
       "duration": "40:30",
@@ -368,7 +392,11 @@
       "youtubeId": "jYWqcI1KTx0",
       "targetGroups": [
         "developer",
-        "policymaker"
+        "policymaker",
+        "business-leader",
+        "healthcare-professional",
+        "cybersecurity-professional",
+        "government-official"
       ],
       "path": "talks/Jared Jeffery ｜ FHIR and CMS ｜ KERI Conference 2026.mp4",
       "duration": "38:25",
@@ -389,7 +417,10 @@
       "youtubeId": "wOVs1m3ju0A",
       "targetGroups": [
         "developer",
-        "policymaker"
+        "policymaker",
+        "business-leader",
+        "cybersecurity-professional",
+        "academic-researcher"
       ],
       "path": "talks/Samuel Smith ｜ The Digital Identity Tradespace ｜ KERI Conference 2026.mp4",
       "duration": "45:30",
@@ -408,7 +439,10 @@
       ],
       "youtubeId": "pyUfe8uB3As",
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader",
+        "financial-services-professional",
+        "cybersecurity-professional"
       ],
       "path": "talks/Kent Bull ｜ KERIA Tutorial ｜ KERI Conference 2026.mp4",
       "duration": "51:20",
@@ -429,7 +463,10 @@
       "youtubeId": "OU8fdXKVpJA",
       "targetGroups": [
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "healthcare-professional",
+        "government-official"
       ],
       "path": "talks/George McEwan ｜ How KERI Enables Better Private-Public Partnerships ｜ KERI Conference 2026.mp4",
       "duration": "44:20",
@@ -450,7 +487,11 @@
       "targetGroups": [
         "developer",
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "cybersecurity-professional",
+        "government-official",
+        "academic-researcher"
       ],
       "path": "talks/Samuel Smith ｜ The Future of KERI ｜ KERI Conference 2026.mp4",
       "duration": "52:10",
@@ -471,7 +512,10 @@
       "targetGroups": [
         "developer",
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "healthcare-professional",
+        "cybersecurity-professional"
       ],
       "path": "talks/Phil Feairheller ｜ ACDCs for Authorization ｜ KERI Conference 2026.mp4",
       "duration": "36:15",
@@ -492,7 +536,9 @@
       "targetGroups": [
         "developer",
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "talks/Thomas Mayfield ｜ KERI Infrastructure & the 5 W's ｜ KERI Conference 2026.mp4",
       "duration": "43:20",
@@ -513,7 +559,10 @@
       "targetGroups": [
         "developer",
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "financial-services-professional",
+        "cybersecurity-professional"
       ],
       "path": "talks/Alan Davies ｜ ACDCs for Enterprises ｜ KERI Conference 2026.mp4",
       "duration": "35:55",
@@ -533,7 +582,8 @@
       ],
       "youtubeId": "y8ITm9lwIiI",
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader"
       ],
       "path": "talks/Jonathan Rayback ｜ KERI Bridge to the DID World ｜ KERI Conference 2026.mp4",
       "duration": "41:35",
@@ -553,7 +603,8 @@
       ],
       "youtubeId": "tWsLnm3GQBo",
       "targetGroups": [
-        "developer"
+        "developer",
+        "cybersecurity-professional"
       ],
       "path": "talks/Evan Asakawa ｜ Mobile Wallet ｜ KERI Conference 2026.mp4",
       "duration": "40:15",
@@ -575,7 +626,10 @@
       "targetGroups": [
         "policymaker",
         "legal-professional",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "government-official",
+        "academic-researcher"
       ],
       "path": "talks/Phil Windley ｜ Digital Identity Needs a Legal Foundation ｜ KERI Conference 2026.mp4",
       "duration": "43:10",
@@ -631,7 +685,10 @@
       "youtubeId": "y4GNshSUBDM",
       "targetGroups": [
         "developer",
-        "legal-professional"
+        "legal-professional",
+        "business-leader",
+        "financial-services-professional",
+        "cybersecurity-professional"
       ],
       "path": "talks/Ned Smith ｜ Secure Asset Transfer Protocol ｜ KERI Conference 2026.mp4",
       "duration": "36:50",
@@ -651,7 +708,10 @@
       "youtubeId": "innX3p-RcTA",
       "targetGroups": [
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "healthcare-professional",
+        "financial-services-professional"
       ],
       "path": "talks/Nicholas Racz ｜ Investigating the Game of Trust ｜ KERI Conference 2026.mp4",
       "duration": "39:15",
@@ -671,7 +731,11 @@
       "youtubeId": "XDs9-9SXcwk",
       "targetGroups": [
         "developer",
-        "legal-professional"
+        "legal-professional",
+        "business-leader",
+        "financial-services-professional",
+        "government-official",
+        "academic-researcher"
       ],
       "path": "talks/Daniel Hardman ｜ Applying KERI to General Evidence Problems ｜ KERI Conference 2026.mp4",
       "duration": "39:45",
@@ -691,7 +755,8 @@
       ],
       "youtubeId": "NIE37MChKQc",
       "targetGroups": [
-        "developer"
+        "developer",
+        "cybersecurity-professional"
       ],
       "path": "talks/Keanu Pahio ｜ KERI Developement & Deployment ｜ KERI Conference 2026.mp4",
       "duration": "48:15",
@@ -714,7 +779,11 @@
         "developer",
         "policymaker",
         "legal-professional",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "cybersecurity-professional",
+        "government-official",
+        "academic-researcher"
       ],
       "path": "talks/Samuel Smith ｜ SPAC & TSP ｜ KERI Conference 2026.mp4",
       "duration": "42:25",
@@ -733,7 +802,9 @@
       ],
       "youtubeId": "Dcld6UO2ocA",
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "talks/Fergal O'Connor ｜ KERIA & Signify Path to Production ｜ KERI Conference 2026.mp4",
       "duration": "38:45",
@@ -755,7 +826,9 @@
       "targetGroups": [
         "developer",
         "policymaker",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "talks/Ryan Hansen Pannel ｜ What KERI allows us to do that we couldn't before ｜ KERI Conference 2026.mp4",
       "duration": "37:30",
@@ -774,7 +847,8 @@
       ],
       "targetGroups": [
         "developer",
-        "policymaker"
+        "policymaker",
+        "cybersecurity-professional"
       ],
       "path": "interviews/Ari-Argoud-Interview.mp4",
       "duration": "1:04",
@@ -793,7 +867,9 @@
       ],
       "targetGroups": [
         "developer",
-        "legal-professional"
+        "legal-professional",
+        "business-leader",
+        "financial-services-professional"
       ],
       "path": "interviews/Cole-Davis-Interview.mp4",
       "duration": "1:54",
@@ -813,7 +889,10 @@
       "targetGroups": [
         "policymaker",
         "legal-professional",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "telecom-professional",
+        "government-official"
       ],
       "path": "interviews/Daniel-Hardman-Interview.mp4",
       "duration": "1:19",
@@ -831,7 +910,9 @@
         "/v/assets/Fergal-OConnor-icon.jpg"
       ],
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "interviews/Fergal-O'Connor.mp4",
       "duration": "2:00",
@@ -850,7 +931,10 @@
       ],
       "targetGroups": [
         "developer",
-        "policymaker"
+        "policymaker",
+        "business-leader",
+        "healthcare-professional",
+        "government-official"
       ],
       "path": "interviews/Jared-Jeffery-Interview.mp4",
       "duration": "3:01",
@@ -868,7 +952,8 @@
         "/v/assets/Jonathan-Rayback-icon.jpg"
       ],
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader"
       ],
       "path": "interviews/Jonathan-Rayback-Interview.mp4",
       "duration": "1:29",
@@ -886,7 +971,8 @@
         "/v/assets/Keanu-Pahio-icon.jpg"
       ],
       "targetGroups": [
-        "developer"
+        "developer",
+        "cybersecurity-professional"
       ],
       "path": "interviews/Keanu-Pahio-Interview.mp4",
       "duration": "1:00",
@@ -904,7 +990,8 @@
         "/v/assets/Kent-Bull-icon.jpg"
       ],
       "targetGroups": [
-        "developer"
+        "developer",
+        "cybersecurity-professional"
       ],
       "path": "interviews/Kent-Bull-Interview.mp4",
       "duration": "1:10",
@@ -923,7 +1010,10 @@
       ],
       "targetGroups": [
         "developer",
-        "legal-professional"
+        "legal-professional",
+        "business-leader",
+        "financial-services-professional",
+        "cybersecurity-professional"
       ],
       "path": "interviews/Ned-Smith-Interview.mp4",
       "duration": "1:41",
@@ -941,7 +1031,10 @@
         "/v/assets/Nicholas-Racz-icon.jpg"
       ],
       "targetGroups": [
-        "policymaker"
+        "policymaker",
+        "business-leader",
+        "healthcare-professional",
+        "financial-services-professional"
       ],
       "path": "interviews/Nicholas-Racz-Interview.mp4",
       "duration": "1:33",
@@ -960,7 +1053,10 @@
       ],
       "targetGroups": [
         "developer",
-        "policymaker"
+        "policymaker",
+        "business-leader",
+        "healthcare-professional",
+        "cybersecurity-professional"
       ],
       "path": "interviews/Phil-Feairheller-Interview.mp4",
       "duration": "0:44",
@@ -980,7 +1076,10 @@
       "targetGroups": [
         "policymaker",
         "legal-professional",
-        "general-citizen"
+        "general-citizen",
+        "business-leader",
+        "government-official",
+        "academic-researcher"
       ],
       "path": "interviews/Phil-Windley-Interview.mp4",
       "duration": "1:24",
@@ -998,7 +1097,9 @@
         "/v/assets/Ryan-Hansen-icon.jpg"
       ],
       "targetGroups": [
-        "developer"
+        "developer",
+        "business-leader",
+        "cybersecurity-professional"
       ],
       "path": "interviews/Ryan-Hansen-Interview.mp4",
       "duration": "1:22",
