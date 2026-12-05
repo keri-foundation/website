@@ -12,6 +12,34 @@
     "label": "Legal Professional"
   },
   {
+    "id": "business-leader",
+    "label": "Business Leader"
+  },
+  {
+    "id": "healthcare-professional",
+    "label": "Healthcare Professional"
+  },
+  {
+    "id": "telecom-professional",
+    "label": "Telecom Professional"
+  },
+  {
+    "id": "financial-services-professional",
+    "label": "Financial Services Professional"
+  },
+  {
+    "id": "cybersecurity-professional",
+    "label": "Cybersecurity Professional"
+  },
+  {
+    "id": "government-official",
+    "label": "Government Official"
+  },
+  {
+    "id": "academic-researcher",
+    "label": "Academic / Researcher"
+  },
+  {
     "id": "general-citizen",
     "label": "General Citizen"
   }
