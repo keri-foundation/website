@@ -357,7 +357,7 @@ step_push() {
     local tree_index_rsync=(-av --human-readable)
     [ "$DRY_RUN" -eq 1 ] && tree_index_rsync+=(--dry-run)
     local overview
-    for overview in "$V/index.html" "$V/search.json" "$CONFS/index.html" "$SESSIONS/index.html" "$V/speakers/index.html"; do
+    for overview in "$V/index.html" "$V/search.generated.json" "$CONFS/index.html" "$SESSIONS/index.html" "$V/speakers/index.html"; do
         if [ ! -f "$overview" ]; then
             echo "Missing $overview — run landing-pages first" >&2
             exit 1
@@ -366,7 +366,7 @@ step_push() {
     rsync "${tree_index_rsync[@]}" \
         "$V/.htaccess" \
         "$V/index.html" \
-        "$V/search.json" \
+        "$V/search.generated.json" \
         "$REMOTE_HOST:$REMOTE_ROOT/v/"
     rsync "${tree_index_rsync[@]}" \
         "$CONFS/.htaccess" \
@@ -382,10 +382,10 @@ step_push() {
         "$V/speakers/index.html" \
         "$REMOTE_HOST:$REMOTE_ROOT/v/speakers/"
     # Drop leftovers: per-tree sitemaps (replaced by v/sitemap.xml; v/sessions/ is
-    # mirrored with --delete, v/confs/ is not) and the earlier HEADER.html /
-    # AutoIndexUri approach.
+    # mirrored with --delete, v/confs/ is not), the earlier HEADER.html /
+    # AutoIndexUri approach, and the old transcript search filename.
     if [ "$DRY_RUN" -eq 0 ]; then
-        ssh "$REMOTE_HOST" "rm -f '$REMOTE_ROOT/v/confs/sitemap.xml' '$REMOTE_ROOT/v/confs/HEADER.html' '$REMOTE_ROOT/v/confs/autoindex.php'"
+        ssh "$REMOTE_HOST" "rm -f '$REMOTE_ROOT/v/confs/sitemap.xml' '$REMOTE_ROOT/v/confs/HEADER.html' '$REMOTE_ROOT/v/confs/autoindex.php' '$REMOTE_ROOT/v/search.json'"
     fi
 }
 

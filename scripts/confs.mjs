@@ -54,9 +54,10 @@
  *                 existing gallery URL plus videos[].slug. An overview.json
  *                 "lists" array becomes Start here selections on that page
  *                 (?list=id). The /v/ page also gets a transcript search backed by
- *                 v/search.json (English cue text from every gallery, rebuilt
- *                 with that page). --conf limits which tree overview is rewritten
- *                 (v/index.html is always rewritten).
+ *                 v/search.generated.json (English cue text from every gallery,
+ *                 rebuilt with that page; do not edit by hand). --conf limits
+ *                 which tree overview is rewritten (v/index.html is always
+ *                 rewritten).
  * sync-subtitles  Copy curated .srt files from the source folders listed in
  *                 scripts/subtitle-sources.tsv into the conference folders. Only
  *                 subtitles referenced by that conference's index.json are copied
@@ -1613,8 +1614,8 @@ async function buildTranscriptSearchIndex(ids) {
 async function writeTranscriptSearchIndex(ids, opts) {
   const index = await buildTranscriptSearchIndex(ids);
   const json = JSON.stringify(index);
-  const dest = join(V_ROOT, "search.json");
-  const label = "v/search.json";
+  const dest = join(V_ROOT, "search.generated.json");
+  const label = "v/search.generated.json";
   let previous = null;
   try {
     previous = await readFile(dest, "utf8");

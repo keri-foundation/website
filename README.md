@@ -173,11 +173,14 @@ v/
 ├── overview.json                   page copy for the /v/ overview
 ├── targetGroups.json               shared audience catalog for every gallery
 ├── index.html                      generated overview of every gallery
+├── search.generated.json           generated transcript search index; do not edit
 ├── sitemap.xml                     generated; listed in robots.txt
 ├── template-presentations-landingpage/   shared gallery shell and overview template
 ├── confs/                          conferences: confs/<ORG>/<YEAR>/<month>/
 └── sessions/                       other talks: sessions/<YEAR>/<month>/
 ```
+
+Hand-edited JSON under `v/` uses plain names (`overview.json`, `targetGroups.json`, each gallery’s `index.json`, `brand.json`). Generated JSON uses a `.generated.json` suffix — today that is only `search.generated.json`.
 
 These used to be `/confs/` and `/vids/`. Every old URL still works through a 301 (see [Old gallery URLs](#legacy-gallery-urls)).
 
@@ -417,6 +420,7 @@ Hostinger runs **LiteSpeed**, not Apache. LiteSpeed’s built-in autoindex HTML-
 | ---- | ---- |
 | `overview.json` | Page copy for that tree’s overview. Not uploaded. |
 | `index.html` | Generated overview. Do not edit by hand. |
+| `search.generated.json` | Generated transcript search index for `/v/` (and the other overviews). Rebuilt by `landing-pages`. Do not edit by hand. |
 | `.htaccess` | `Options -Indexes`, `DirectoryIndex index.html index.php`, rewrite bare subdirs to `index.php?path=…` |
 | `index.php` | Dark-themed folder list for bare subdirectories (dirs first; media/config file types hidden) |
 

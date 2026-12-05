@@ -443,7 +443,7 @@
 
         function loadIndex() {
             if (!indexPromise) {
-                indexPromise = fetch('/v/search.json', { cache: 'no-cache' }).then((res) => {
+                indexPromise = fetch('/v/search.generated.json', { cache: 'no-cache' }).then((res) => {
                     if (!res.ok) throw new Error(String(res.status));
                     return res.json();
                 });
