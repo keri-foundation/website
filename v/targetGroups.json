@@ -9,38 +9,38 @@
   },
   {
     "id": "legal-professional",
-    "label": "Legal Professional"
+    "label": "Legal"
   },
   {
     "id": "business-leader",
-    "label": "Business Leader"
+    "label": "Business"
   },
   {
     "id": "healthcare-professional",
-    "label": "Healthcare Professional"
+    "label": "Healthcare"
   },
   {
     "id": "telecom-professional",
-    "label": "Telecom Professional"
+    "label": "Telecom"
   },
   {
     "id": "financial-services-professional",
-    "label": "Financial Services Professional"
+    "label": "Financial"
   },
   {
     "id": "cybersecurity-professional",
-    "label": "Cybersecurity Professional"
+    "label": "Cybersecurity"
   },
   {
     "id": "government-official",
-    "label": "Government Official"
+    "label": "Government"
   },
   {
     "id": "academic-researcher",
-    "label": "Academic / Researcher"
+    "label": "Academic"
   },
   {
     "id": "general-citizen",
-    "label": "General Citizen"
+    "label": "Citizen"
   }
 ]
