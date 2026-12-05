@@ -506,7 +506,7 @@ html:not(.js) .v-site-nav-panel + .v-site-nav-panel {
     min-width: 0;
     background: var(--panel-bg);
     border-radius: 8px;
-    padding: 20px 24px;
+    padding: 14px 16px;
     border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
     text-align: center;
 }
@@ -516,35 +516,36 @@ html:not(.js) .v-site-nav-panel + .v-site-nav-panel {
 }
 
 .audience-filter h2 {
-    font-size: 1.15rem;
+    font-size: 1rem;
     font-weight: 700;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .audience-filter-hint {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.82rem;
     max-width: 40rem;
-    margin: 0 auto 14px;
-    line-height: 1.45;
+    margin: 0 auto 10px;
+    line-height: 1.35;
 }
 
 .audience-filter-options {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    gap: 5px;
 }
 
 .audience-filter-options button {
     font: inherit;
-    font-weight: 700;
-    font-size: 0.95rem;
+    font-weight: 600;
+    font-size: 0.78rem;
+    line-height: 1.2;
     color: var(--ink);
     background: var(--page-bg);
     border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-    border-radius: 999px;
-    padding: 8px 16px;
+    border-radius: 4px;
+    padding: 3px 9px;
     cursor: pointer;
 }
 
@@ -564,10 +565,10 @@ html:not(.js) .v-site-nav-panel + .v-site-nav-panel {
 }
 
 .audience-filter-status {
-    margin-top: 12px;
-    font-size: 0.9rem;
+    margin-top: 8px;
+    font-size: 0.8rem;
     color: var(--muted);
-    min-height: 1.2em;
+    min-height: 1.1em;
 }
 
 .video-audiences {
@@ -3657,9 +3658,12 @@ footer::after {
         font-size: 1rem;
     }
 
-    .search-section,
-    .audience-filter {
+    .search-section {
         padding: 16px;
+    }
+
+    .audience-filter {
+        padding: 12px;
     }
 
     #transcriptSearch {
