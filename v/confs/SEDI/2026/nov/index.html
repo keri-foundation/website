@@ -580,7 +580,7 @@
             min-width: 0;
             background: var(--panel-bg);
             border-radius: 8px;
-            padding: 20px 24px;
+            padding: 14px 16px;
             border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
             text-align: center;
         }
@@ -590,35 +590,36 @@
         }
 
         .audience-filter h2 {
-            font-size: 1.15rem;
+            font-size: 1rem;
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .audience-filter-hint {
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 0.82rem;
             max-width: 40rem;
-            margin: 0 auto 14px;
-            line-height: 1.45;
+            margin: 0 auto 10px;
+            line-height: 1.35;
         }
 
         .audience-filter-options {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
+            gap: 5px;
         }
 
         .audience-filter-options button {
             font: inherit;
-            font-weight: 700;
-            font-size: 0.95rem;
+            font-weight: 600;
+            font-size: 0.78rem;
+            line-height: 1.2;
             color: var(--ink);
             background: var(--page-bg);
             border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-            border-radius: 999px;
-            padding: 8px 16px;
+            border-radius: 4px;
+            padding: 3px 9px;
             cursor: pointer;
         }
 
@@ -638,10 +639,64 @@
         }
 
         .audience-filter-status {
-            margin-top: 12px;
-            font-size: 0.9rem;
+            margin-top: 8px;
+            font-size: 0.8rem;
             color: var(--muted);
-            min-height: 1.2em;
+            min-height: 1.1em;
+        }
+
+        .audience-active-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 16px;
+            margin: 0;
+            padding: 12px 16px;
+            background: color-mix(in srgb, var(--accent) 14%, var(--panel-bg));
+            border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+        }
+
+        .audience-active-banner[hidden] {
+            display: none !important;
+        }
+
+        .audience-active-banner-text {
+            margin: 0;
+            flex: 1 1 16rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.35;
+        }
+
+        .audience-active-banner-text strong {
+            font-weight: 800;
+        }
+
+        .audience-active-banner-clear {
+            font: inherit;
+            font-weight: 700;
+            font-size: 0.82rem;
+            line-height: 1.2;
+            color: var(--ink);
+            background: var(--page-bg);
+            border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .audience-active-banner-clear:hover {
+            background: var(--hover);
+        }
+
+        .audience-active-banner-clear:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
         .video-audiences {
@@ -3731,9 +3786,12 @@
                 font-size: 1rem;
             }
 
-            .search-section,
-            .audience-filter {
+            .search-section {
                 padding: 16px;
+            }
+
+            .audience-filter {
+                padding: 12px;
             }
 
             #transcriptSearch {
@@ -3821,7 +3879,7 @@
 
             <section class="audience-filter" id="audienceFilter" hidden>
                 <h2 id="audienceFilterLabel">Target group</h2>
-                <p class="audience-filter-hint" id="audienceFilterHint">Choose a group to see only the videos meant for
+                <p class="audience-filter-hint" id="audienceFilterHint">Choose a group to see only the videos selected for
                     them. A video can belong to more than one group.</p>
                 <div class="audience-filter-options" id="audienceFilterOptions" role="group" aria-label="Target groups">
                 </div>
@@ -3851,6 +3909,11 @@
       </div>
     </article>
     </section>
+
+        <aside class="audience-active-banner" id="audienceActiveBanner" hidden>
+            <p class="audience-active-banner-text" id="audienceActiveBannerText" role="status" aria-live="polite"></p>
+            <button type="button" class="audience-active-banner-clear" id="audienceActiveBannerClear">Show all videos</button>
+        </aside>
 
         <div class="video-container" id="videoContainer">
             <!-- Video cards generated from index.json -->
@@ -3883,7 +3946,7 @@
             // landing-pages replaces the marker with the site brand object.
             const SITE_BRAND = {"siteName":"KERI Foundation","titleFallback":"KERI Foundation Videos","descriptionFallback":"Presentations and talks from the KERI Foundation.","footerFallback":"KERI Foundation","galleryLinks":[{"label":"KF Home","href":"/"},{"label":"Videos Home","href":"/v/"},{"label":"Conference index","href":"/v/confs/"},{"label":"Other videos","href":"/v/sessions/"}],"favicon32":"https://keri.foundation/custom/img/favicon-32x32.png","favicon192":"https://keri.foundation/custom/img/favicon-192x192.png","appleTouchIcon":"https://keri.foundation/custom/img/apple-touch-icon.png","msTile":"https://keri.foundation/custom/img/mstile-270x270.png","image":"https://keri.foundation/custom/img/logo-keri-foundation-og.png","imageAlt":"KERI Foundation logo","imageWidth":"1200","imageHeight":"630","wave":"/custom/img/waves-kim-1.png","colors":{"ink":"#060b6f","muted":"#2e3a7a","bg":"#fdefde","panel":"#f4f0e8","stone":"#e8e6de","speaker":"#f6e2b8","accent":"#986c32","link":"#0450a8","onInk":"#ffffff","hover":"#f8e4c8","play":"#5f7c2f","playPress":"#4e6826","surface":"#f8ead8","surface2":"#f3dcc0","surface3":"#f7f1e6","surface4":"#f6e6cf","surface5":"#f8efe2"}};
             // landing-pages replaces the marker with /v/targetGroups.json.
-            const SITE_TARGET_GROUPS = [{"id":"developer","label":"Developer"},{"id":"policymaker","label":"Policymaker"},{"id":"legal-professional","label":"Legal Professional"},{"id":"general-citizen","label":"General Citizen"}];
+            const SITE_TARGET_GROUPS = [{"id":"developer","label":"Developer"},{"id":"policymaker","label":"Policymaker"},{"id":"legal-professional","label":"Legal"},{"id":"business-leader","label":"Business"},{"id":"healthcare-professional","label":"Healthcare"},{"id":"telecom-professional","label":"Telecom"},{"id":"financial-services-professional","label":"Financial"},{"id":"cybersecurity-professional","label":"Cybersecurity"},{"id":"government-official","label":"Government"},{"id":"academic-researcher","label":"Academic"},{"id":"general-citizen","label":"Citizen"}];
 
             const BRAND_COLOR_VARS = {
                 ink: '--ink',
@@ -8181,6 +8244,21 @@
                 }
             }
 
+            function placeAudienceBanner(banner) {
+                const container = document.getElementById('videoContainer');
+                if (!banner || !container) return;
+                const sections = Array.from(container.querySelectorAll('.day-section'));
+                const firstVisible = sections.find((section) => !section.classList.contains('audience-empty'))
+                    || sections[0];
+                if (!firstVisible) {
+                    container.prepend(banner);
+                    return;
+                }
+                const title = firstVisible.querySelector(':scope > h2');
+                if (title) title.after(banner);
+                else firstVisible.prepend(banner);
+            }
+
             function applyAudienceFilter() {
                 let shown = 0;
                 document.querySelectorAll('#videoContainer .day-section').forEach((section) => {
@@ -8229,6 +8307,27 @@
                         status.textContent = shown === 1
                             ? `Showing 1 video for ${label}`
                             : `Showing ${shown} videos for ${label}`;
+                    }
+                }
+
+                const banner = document.getElementById('audienceActiveBanner');
+                const bannerText = document.getElementById('audienceActiveBannerText');
+                if (banner && bannerText) {
+                    if (!activeAudience) {
+                        banner.hidden = true;
+                        bannerText.replaceChildren();
+                    } else {
+                        const label = audienceLabel(activeAudience);
+                        const countText = shown === 1 ? '1 video' : `${shown} videos`;
+                        const strong = document.createElement('strong');
+                        strong.textContent = label;
+                        bannerText.replaceChildren(
+                            document.createTextNode('Target group active: '),
+                            strong,
+                            document.createTextNode(` — showing ${countText}`)
+                        );
+                        placeAudienceBanner(banner);
+                        banner.hidden = false;
                     }
                 }
 
@@ -9370,6 +9469,14 @@
 
                 const audienceSection = document.getElementById('audienceFilter');
                 const audienceOptions = document.getElementById('audienceFilterOptions');
+                const setAudience = (id) => {
+                    if (activeAudience === id) return;
+                    activeAudience = id;
+                    writeAudienceToUrl(id);
+                    applyAudienceFilter();
+                    const query = searchInput.value.trim();
+                    if (query.length >= 2) runSearch(query);
+                };
                 if (audienceSection && audienceOptions && audienceCatalog.length) {
                     audienceSection.hidden = false;
                     const choices = [{ id: '', label: 'All videos' }, ...audienceCatalog];
@@ -9379,17 +9486,14 @@
                         btn.dataset.audience = choice.id;
                         btn.textContent = choice.label;
                         btn.setAttribute('aria-pressed', String(choice.id === activeAudience));
-                        btn.addEventListener('click', () => {
-                            if (activeAudience === choice.id) return;
-                            activeAudience = choice.id;
-                            writeAudienceToUrl(choice.id);
-                            applyAudienceFilter();
-                            const query = searchInput.value.trim();
-                            if (query.length >= 2) runSearch(query);
-                        });
+                        btn.addEventListener('click', () => setAudience(choice.id));
                         audienceOptions.appendChild(btn);
                     });
                     applyAudienceFilter();
+                }
+                const audienceBannerClear = document.getElementById('audienceActiveBannerClear');
+                if (audienceBannerClear) {
+                    audienceBannerClear.addEventListener('click', () => setAudience(''));
                 }
 
                 // ─────────────────────────────────────────────────────────────────────
