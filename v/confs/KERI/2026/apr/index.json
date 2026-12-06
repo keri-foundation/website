@@ -158,6 +158,44 @@
       "path": "talks/Samuel Smith ｜ State of the KERI Suite ｜ KERI Conference 2026.mp4",
       "duration": "50:10",
       "subtitle": "talks/Samuel Smith ｜ State of the KERI Suite ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: state of the KERI Suite in 2026"
+        },
+        {
+          "start": "03:43",
+          "description": "The tipping point and adoption vectors"
+        },
+        {
+          "start": "09:05",
+          "description": "Stickiness: fraud and exhausted alternatives"
+        },
+        {
+          "start": "19:53",
+          "description": "From self-sovereign identity to the ledger wars"
+        },
+        {
+          "start": "25:04",
+          "description": "Pre-rotation, the KEL, CESR, and witnesses"
+        },
+        {
+          "start": "31:16",
+          "description": "The SPAC paper on privacy and confidentiality"
+        },
+        {
+          "start": "35:19",
+          "description": "Mission, key custodians, and the five W's"
+        },
+        {
+          "start": "44:33",
+          "description": "Bulk issuance, sparse Merkle trees, and registries"
+        },
+        {
+          "start": "49:35",
+          "description": "RAP-C3 and questions on witnesses and cost"
+        }
+      ],
       "links": [
         [
           "https://keri.foundation",
@@ -190,7 +228,41 @@
       "path": "talks/Daniel Hardman ｜ Open Verifiable Communications ｜ KERI Conference 2026.mp4",
       "duration": "39:55",
       "subtitle": "talks/Daniel Hardman ｜ Open Verifiable Communications ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Daniel Hardman ｜ Open Verifiable Communications ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Daniel Hardman ｜ Open Verifiable Communications ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: scam calls, Microsoft, and Ofcom"
+        },
+        {
+          "start": "04:56",
+          "description": "Demo: branded calls backed by credentials"
+        },
+        {
+          "start": "13:16",
+          "description": "Revocation, history, and every stakeholder"
+        },
+        {
+          "start": "15:28",
+          "description": "Verifiable Voice Protocol inside the existing JWT"
+        },
+        {
+          "start": "20:07",
+          "description": "Open Verifiable Communications across channels"
+        },
+        {
+          "start": "25:41",
+          "description": "Stranger calls: passport, dossier, and delegation"
+        },
+        {
+          "start": "32:32",
+          "description": "STIR passports, X5U certificates, and an OOBI to a KEL"
+        },
+        {
+          "start": "38:00",
+          "description": "Questions: OOBI targets, watchers, and phone-home"
+        }
+      ]
     },
     {
       "order": 3,
@@ -219,7 +291,41 @@
       ],
       "path": "talks/Scott Stuewe Mark Scrimshire Jared Jeffery ｜ Provenanting Patient's Medical Records ｜ KERI Conf 2026.mp4",
       "duration": "35:40",
-      "subtitle": "talks/Scott Stuewe Mark Scrimshire Jared Jeffery ｜ Provenanting Patient's Medical Records ｜ KERI Conf 2026.srt"
+      "subtitle": "talks/Scott Stuewe Mark Scrimshire Jared Jeffery ｜ Provenanting Patient's Medical Records ｜ KERI Conf 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Introductions: ONYX, DirectTrust, and healthcare trust"
+        },
+        {
+          "start": "03:41",
+          "description": "Fitting vLEI into protocols healthcare already uses"
+        },
+        {
+          "start": "07:16",
+          "description": "Carequality, TEFCA, and weak organizational identity"
+        },
+        {
+          "start": "09:37",
+          "description": "CMS-0057, FHIR, and the 2027 API deadline"
+        },
+        {
+          "start": "12:13",
+          "description": "LEI hierarchy and purpose of use"
+        },
+        {
+          "start": "23:14",
+          "description": "vLEI and ECR credentials for healthKERI"
+        },
+        {
+          "start": "32:40",
+          "description": "FAST Security, dynamic registration, and confidence"
+        },
+        {
+          "start": "42:37",
+          "description": "A CMS-aligned payer network, then questions"
+        }
+      ]
     },
     {
       "order": 4,
@@ -243,7 +349,41 @@
       "path": "talks/George McEwan ｜ The Landscape of SEDI ｜ KERI Conference 2026.mp4",
       "duration": "38:35",
       "subtitle": "talks/George McEwan ｜ The Landscape of SEDI ｜ KERI Conference 2026.srt",
-      "presentation": "slides/George McEwan ｜ The Landscape of SEDI ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/George McEwan ｜ The Landscape of SEDI ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: state boundaries in the KERI stack"
+        },
+        {
+          "start": "08:40",
+          "description": "Perpetual identity versus a mobile driver's license"
+        },
+        {
+          "start": "11:27",
+          "description": "Privacy and autonomy without cross-context correlation"
+        },
+        {
+          "start": "14:59",
+          "description": "Delegation and guardianship for families"
+        },
+        {
+          "start": "20:01",
+          "description": "Security and recovery: seeing the key state"
+        },
+        {
+          "start": "26:18",
+          "description": "Any app can be a wallet; state will not escrow"
+        },
+        {
+          "start": "33:40",
+          "description": "Rural healthcare and an ACDC credential chain"
+        },
+        {
+          "start": "40:56",
+          "description": "Q&A: delegation for people without documents"
+        }
+      ]
     },
     {
       "order": 5,
@@ -266,7 +406,37 @@
       "path": "talks/Cole Davis ｜ Contract Credentials & Verifiable Identity ｜ KERI Conference 2026.mp4",
       "duration": "39:10",
       "subtitle": "talks/Cole Davis ｜ Contract Credentials & Verifiable Identity ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Cole Davis ｜ Contract Credentials & Verifiable Identity ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Cole Davis ｜ Contract Credentials & Verifiable Identity ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: contract credentials and verifiable authority"
+        },
+        {
+          "start": "04:06",
+          "description": "The contract and the credential as one object"
+        },
+        {
+          "start": "08:13",
+          "description": "Why KERI: key state, the KEL, and the TEL"
+        },
+        {
+          "start": "11:11",
+          "description": "An SEC commercial lease as an ACDC chain"
+        },
+        {
+          "start": "15:35",
+          "description": "Building AID, smart lock, and selective disclosure"
+        },
+        {
+          "start": "22:35",
+          "description": "Simulated KERI stack against a real SEC lease"
+        },
+        {
+          "start": "32:49",
+          "description": "Questions: enforceability and legal prose"
+        }
+      ]
     },
     {
       "order": 6,
@@ -287,7 +457,37 @@
       ],
       "path": "talks/Phil Feairheller ｜ Infrastructure for Security ｜ Keri Conference 2026.mp4",
       "duration": "41:15",
-      "subtitle": "talks/Phil Feairheller ｜ Infrastructure for Security ｜ Keri Conference 2026.srt"
+      "subtitle": "talks/Phil Feairheller ｜ Infrastructure for Security ｜ Keri Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: the KERI stack under healthKERI"
+        },
+        {
+          "start": "02:49",
+          "description": "Locksmith: a local wallet instead of the command line"
+        },
+        {
+          "start": "07:22",
+          "description": "A plugin for renting witnesses like cloud VMs"
+        },
+        {
+          "start": "15:03",
+          "description": "An account that is an AID, wrapped in ESSR"
+        },
+        {
+          "start": "21:23",
+          "description": "Uploading a schema creates the credential registry"
+        },
+        {
+          "start": "24:14",
+          "description": "Witness as a service: region, threshold, and rotation"
+        },
+        {
+          "start": "33:05",
+          "description": "A global watcher network, then you sync"
+        }
+      ]
     },
     {
       "order": 7,
@@ -310,6 +510,32 @@
       "duration": "42:50",
       "subtitle": "talks/Jay Alexander Elliot ｜ Open KERI Infrastructure ｜ KERI Conference 2026.srt",
       "presentation": "slides/Jay Alexander Elliot ｜ Open KERI Infrastructure ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: Locksmith keeps control at the edge"
+        },
+        {
+          "start": "02:35",
+          "description": "Local vault and a real plug-in boundary"
+        },
+        {
+          "start": "06:18",
+          "description": "Demo: the smallest path this wallet supports"
+        },
+        {
+          "start": "11:02",
+          "description": "Q&A: local KEL, witnesses, and the TEL"
+        },
+        {
+          "start": "15:01",
+          "description": "Why a wallet has more than one vault"
+        },
+        {
+          "start": "18:52",
+          "description": "What a provider builds into a plug-in"
+        }
+      ],
       "links": [
         [
           "https://github.com/jaelliot/locksmith-demo",
@@ -335,7 +561,41 @@
       ],
       "path": "talks/Ari Argoud ｜ KRAM IT! with Ari ｜ KERI Conference 2026.mp4",
       "duration": "37:20",
-      "subtitle": "talks/Ari Argoud ｜ KRAM IT! with Ari ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Ari Argoud ｜ KRAM IT! with Ari ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: KRAM for non-KEL messages"
+        },
+        {
+          "start": "02:29",
+          "description": "SAIDs, seals, and anchoring into the KEL"
+        },
+        {
+          "start": "05:31",
+          "description": "Cheap drops: key count, multisig, and lag windows"
+        },
+        {
+          "start": "08:27",
+          "description": "Replay attacks, and why nonces do not scale"
+        },
+        {
+          "start": "12:00",
+          "description": "SAID cache, then the timeliness check"
+        },
+        {
+          "start": "17:29",
+          "description": "Gap replay and gap first-play attacks"
+        },
+        {
+          "start": "21:58",
+          "description": "Configuring KRAM by version, type, and route"
+        },
+        {
+          "start": "24:15",
+          "description": "Questions: IPEX, EXN, and async messaging"
+        }
+      ]
     },
     {
       "order": 9,
@@ -356,7 +616,41 @@
       "path": "talks/Fergal O'Connor ｜ Signify Security Architecture ｜ KERI Conference 2026.mp4",
       "duration": "37:45",
       "subtitle": "talks/Fergal O'Connor ｜ Signify Security Architecture ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Fergal O'Connor ｜ Signify Security Architecture ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Fergal O'Connor ｜ Signify Security Architecture ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: Signify and KERIA security architecture"
+        },
+        {
+          "start": "04:19",
+          "description": "Service architecture: cloud agent and edge client"
+        },
+        {
+          "start": "11:21",
+          "description": "Trust between the client AID and its agent"
+        },
+        {
+          "start": "18:57",
+          "description": "Signed HTTP requests and ESSR confidentiality"
+        },
+        {
+          "start": "22:45",
+          "description": "Managed AIDs, salty keepers, and OOBIs"
+        },
+        {
+          "start": "29:45",
+          "description": "AID map: KELs, witnesses, and delegation"
+        },
+        {
+          "start": "32:25",
+          "description": "Switching passcodes without keeping the old one"
+        },
+        {
+          "start": "35:05",
+          "description": "Q&A: offline signing, recovery, and migration"
+        }
+      ]
     },
     {
       "order": 10,
@@ -376,7 +670,37 @@
       ],
       "path": "talks/Ryan Hansen ｜ Witnesses & Watchers ｜ KERI Conference 2026.mp4",
       "duration": "40:30",
-      "subtitle": "talks/Ryan Hansen ｜ Witnesses & Watchers ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Ryan Hansen ｜ Witnesses & Watchers ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: witnesses, watchers, and boot"
+        },
+        {
+          "start": "03:29",
+          "description": "Signing keys, rotation keys, and the KEL"
+        },
+        {
+          "start": "06:29",
+          "description": "Opinionated guide to deploying the stack"
+        },
+        {
+          "start": "14:12",
+          "description": "Witness thresholds, watcher network, and boot"
+        },
+        {
+          "start": "20:32",
+          "description": "Circus and systemd to run the processes"
+        },
+        {
+          "start": "25:12",
+          "description": "Live demo: onboard an AID and issue a credential"
+        },
+        {
+          "start": "32:54",
+          "description": "Questions on deployment, Circus, and OOBIs"
+        }
+      ]
     },
     {
       "order": 11,
@@ -401,7 +725,41 @@
       "path": "talks/Jared Jeffery ｜ FHIR and CMS ｜ KERI Conference 2026.mp4",
       "duration": "38:25",
       "subtitle": "talks/Jared Jeffery ｜ FHIR and CMS ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Jared Jeffery ｜ FHIR and CMS ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Jared Jeffery ｜ FHIR and CMS ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: FHIR, CMS, and the VITAL initiative"
+        },
+        {
+          "start": "04:39",
+          "description": "Why attackers prize healthcare records"
+        },
+        {
+          "start": "08:37",
+          "description": "Health systems, payers, and 1,500 connections"
+        },
+        {
+          "start": "12:24",
+          "description": "How CMS uses payment to move standards"
+        },
+        {
+          "start": "17:30",
+          "description": "From ADT and HL7v2 to FHIR"
+        },
+        {
+          "start": "22:45",
+          "description": "What FHIR is: resources, APIs, and guides"
+        },
+        {
+          "start": "28:08",
+          "description": "CMS-0057 and the prior authorization APIs"
+        },
+        {
+          "start": "33:12",
+          "description": "Trusting a connection: delegation and the vLEI"
+        }
+      ]
     },
     {
       "order": 12,
@@ -424,7 +782,41 @@
       ],
       "path": "talks/Samuel Smith ｜ The Digital Identity Tradespace ｜ KERI Conference 2026.mp4",
       "duration": "45:30",
-      "subtitle": "talks/Samuel Smith ｜ The Digital Identity Tradespace ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Samuel Smith ｜ The Digital Identity Tradespace ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Security first in the identity tradespace"
+        },
+        {
+          "start": "03:23",
+          "description": "ACDCs as graph fragments of authority"
+        },
+        {
+          "start": "09:29",
+          "description": "Least disclosure and bulk-issued instances"
+        },
+        {
+          "start": "12:54",
+          "description": "Registrars, observers, and sparse Merkle trees"
+        },
+        {
+          "start": "17:32",
+          "description": "Blinded state TELs anchored in the KEL"
+        },
+        {
+          "start": "22:05",
+          "description": "Bulk registries that hide creation time"
+        },
+        {
+          "start": "26:00",
+          "description": "Two-state inference and unblinding with a salt"
+        },
+        {
+          "start": "29:13",
+          "description": "Shared blinded registries and no phone home"
+        }
+      ]
     },
     {
       "order": 13,
@@ -447,7 +839,41 @@
       "path": "talks/Kent Bull ｜ KERIA Tutorial ｜ KERI Conference 2026.mp4",
       "duration": "51:20",
       "subtitle": "talks/Kent Bull ｜ KERIA Tutorial ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Kent Bull ｜ KERIA Tutorial ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Kent Bull ｜ KERIA Tutorial ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: KERIA, Signify, and signing at the edge"
+        },
+        {
+          "start": "04:39",
+          "description": "Lightweight client versus a heavyweight wallet"
+        },
+        {
+          "start": "08:09",
+          "description": "Agent as mailbox, store, and delegation proxy"
+        },
+        {
+          "start": "15:27",
+          "description": "Managed AIDs: which identifier actually issues"
+        },
+        {
+          "start": "18:46",
+          "description": "Wallet demo: passcode, managed AID, and witnesses"
+        },
+        {
+          "start": "24:50",
+          "description": "Reading a managed identifier KEL in CESR"
+        },
+        {
+          "start": "33:26",
+          "description": "Gotchas: passcode storage, keys, and CORS"
+        },
+        {
+          "start": "38:17",
+          "description": "KERIA config: agent name, port, and witnesses"
+        }
+      ]
     },
     {
       "order": 14,
@@ -470,7 +896,33 @@
       ],
       "path": "talks/George McEwan ｜ How KERI Enables Better Private-Public Partnerships ｜ KERI Conference 2026.mp4",
       "duration": "44:20",
-      "subtitle": "talks/George McEwan ｜ How KERI Enables Better Private-Public Partnerships ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/George McEwan ｜ How KERI Enables Better Private-Public Partnerships ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: lightbulb moments behind fixing identity"
+        },
+        {
+          "start": "14:58",
+          "description": "Public-private partnerships and SEDI with KERI"
+        },
+        {
+          "start": "24:43",
+          "description": "Healthcare: organizational identity and the vLEI"
+        },
+        {
+          "start": "34:24",
+          "description": "Plain language is the biggest adoption barrier"
+        },
+        {
+          "start": "41:15",
+          "description": "The patient, and one rule that would move CMS"
+        },
+        {
+          "start": "44:32",
+          "description": "Principle-based law: delegation and assurance"
+        }
+      ]
     },
     {
       "order": 1,
@@ -495,7 +947,45 @@
       ],
       "path": "talks/Samuel Smith ｜ The Future of KERI ｜ KERI Conference 2026.mp4",
       "duration": "52:10",
-      "subtitle": "talks/Samuel Smith ｜ The Future of KERI ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Samuel Smith ｜ The Future of KERI ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: perpetually verifiable ACDC issuances"
+        },
+        {
+          "start": "03:01",
+          "description": "Bridging trust domains without privilege escalation"
+        },
+        {
+          "start": "07:07",
+          "description": "Edge verifiable access control"
+        },
+        {
+          "start": "09:59",
+          "description": "Repurposing ACDCs as generic authorizations"
+        },
+        {
+          "start": "16:04",
+          "description": "Reversion when a delegate's authority is revoked"
+        },
+        {
+          "start": "26:18",
+          "description": "A transfer event to move registry control"
+        },
+        {
+          "start": "40:51",
+          "description": "Agentic control on the same delegation chain"
+        },
+        {
+          "start": "51:55",
+          "description": "A safe internet requires accountable participants"
+        },
+        {
+          "start": "56:11",
+          "description": "Trust Spanning Protocol with the KERI Suite"
+        }
+      ]
     },
     {
       "order": 2,
@@ -519,7 +1009,37 @@
       ],
       "path": "talks/Phil Feairheller ｜ ACDCs for Authorization ｜ KERI Conference 2026.mp4",
       "duration": "36:15",
-      "subtitle": "talks/Phil Feairheller ｜ ACDCs for Authorization ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Phil Feairheller ｜ ACDCs for Authorization ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: ACDCs for authentication"
+        },
+        {
+          "start": "03:24",
+          "description": "Putting the vLEI into OAuth for FHIR"
+        },
+        {
+          "start": "07:27",
+          "description": "RACK, then meeting payers where OAuth already is"
+        },
+        {
+          "start": "09:46",
+          "description": "Dynamic client registration with a vLEI"
+        },
+        {
+          "start": "11:42",
+          "description": "A credential offer before any data is revealed"
+        },
+        {
+          "start": "16:18",
+          "description": "IPEX offer, grant, admit, and protected disclosure"
+        },
+        {
+          "start": "21:41",
+          "description": "HK Tracker, a local watcher for key state"
+        }
+      ]
     },
     {
       "order": 3,
@@ -542,7 +1062,37 @@
       ],
       "path": "talks/Thomas Mayfield ｜ KERI Infrastructure & the 5 W's ｜ KERI Conference 2026.mp4",
       "duration": "43:20",
-      "subtitle": "talks/Thomas Mayfield ｜ KERI Infrastructure & the 5 W's ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Thomas Mayfield ｜ KERI Infrastructure & the 5 W's ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: Veridian and the five W's"
+        },
+        {
+          "start": "02:45",
+          "description": "AIDs, key event logs, and no phone home"
+        },
+        {
+          "start": "05:19",
+          "description": "Wallet, witnesses, watchers, web, and wizard"
+        },
+        {
+          "start": "11:10",
+          "description": "Pre-rotation, recovery, and multi-signature control"
+        },
+        {
+          "start": "13:51",
+          "description": "ACDCs and delegation from a root of trust"
+        },
+        {
+          "start": "19:37",
+          "description": "Questions: Cardano, vLEI, and off-chain identity"
+        },
+        {
+          "start": "25:13",
+          "description": "Enterprise adoption and multi-vendor witnesses"
+        }
+      ]
     },
     {
       "order": 4,
@@ -567,7 +1117,33 @@
       "path": "talks/Alan Davies ｜ ACDCs for Enterprises ｜ KERI Conference 2026.mp4",
       "duration": "35:55",
       "subtitle": "talks/Alan Davies ｜ ACDCs for Enterprises ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Alan Davies ｜ ACDCs for Enterprises ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Alan Davies ｜ ACDCs for Enterprises ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: from handshake trust to online fraud"
+        },
+        {
+          "start": "04:39",
+          "description": "Signed intent: AI agents and ACDC requests"
+        },
+        {
+          "start": "11:11",
+          "description": "Trustability: making a real trust decision"
+        },
+        {
+          "start": "13:08",
+          "description": "Execution trust inside existing applications"
+        },
+        {
+          "start": "18:40",
+          "description": "Hard gates, vLEI, and Digital Trust Foundry"
+        },
+        {
+          "start": "25:36",
+          "description": "Questions: trustability and a spoofed bank call"
+        }
+      ]
     },
     {
       "order": 5,
@@ -588,7 +1164,45 @@
       "path": "talks/Jonathan Rayback ｜ KERI Bridge to the DID World ｜ KERI Conference 2026.mp4",
       "duration": "41:35",
       "subtitle": "talks/Jonathan Rayback ｜ KERI Bridge to the DID World ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Jonathan Rayback ｜ KERI Bridge to the DID World ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Jonathan Rayback ｜ KERI Bridge to the DID World ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: did:webs as a bridge from KERI"
+        },
+        {
+          "start": "02:28",
+          "description": "DIDs, DID documents, and four operations"
+        },
+        {
+          "start": "09:37",
+          "description": "did:web on ordinary web infrastructure"
+        },
+        {
+          "start": "13:29",
+          "description": "did:webs: discover on the web, verify with KERI"
+        },
+        {
+          "start": "15:48",
+          "description": "Resolving did.json and the KERI.cesr KEL"
+        },
+        {
+          "start": "19:29",
+          "description": "The DID document is generated from the KEL"
+        },
+        {
+          "start": "24:41",
+          "description": "Explicit ACDC authorization of host and path"
+        },
+        {
+          "start": "32:39",
+          "description": "Multisig verification in the DID document"
+        },
+        {
+          "start": "34:06",
+          "description": "Demo: issue the ACDC, then resolve did:webs"
+        }
+      ]
     },
     {
       "order": 6,
@@ -609,7 +1223,29 @@
       "path": "talks/Evan Asakawa ｜ Mobile Wallet ｜ KERI Conference 2026.mp4",
       "duration": "40:15",
       "subtitle": "talks/Evan Asakawa ｜ Mobile Wallet ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Evan Asakawa ｜ Mobile Wallet ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Evan Asakawa ｜ Mobile Wallet ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: web-native wallet, WASM, and webdber"
+        },
+        {
+          "start": "07:49",
+          "description": "Live demo: Locksmith UI and witness plugins"
+        },
+        {
+          "start": "16:22",
+          "description": "A template so others can ship a plugin"
+        },
+        {
+          "start": "18:25",
+          "description": "Same code on mobile, and separate mailboxes"
+        },
+        {
+          "start": "23:10",
+          "description": "Questions: KERIpy 1.0, KERI 2.0, and the UI"
+        }
+      ]
     },
     {
       "order": 7,
@@ -634,6 +1270,44 @@
       "path": "talks/Phil Windley ｜ Digital Identity Needs a Legal Foundation ｜ KERI Conference 2026.mp4",
       "duration": "43:10",
       "subtitle": "talks/Phil Windley ｜ Digital Identity Needs a Legal Foundation ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: digital identity needs a legal foundation"
+        },
+        {
+          "start": "02:24",
+          "description": "The proof gap and centralized institutions"
+        },
+        {
+          "start": "04:21",
+          "description": "Trust frameworks, starting from credit cards"
+        },
+        {
+          "start": "10:01",
+          "description": "SEDI as a foundation under other frameworks"
+        },
+        {
+          "start": "12:06",
+          "description": "The state endorses your identifier, like a notary"
+        },
+        {
+          "start": "16:49",
+          "description": "Statutory rights, selective disclosure, and wallet choice"
+        },
+        {
+          "start": "22:11",
+          "description": "Observation versus reputation by reference"
+        },
+        {
+          "start": "26:13",
+          "description": "Reputation by behavior and picking the algorithm"
+        },
+        {
+          "start": "35:43",
+          "description": "What builders still have to solve beyond the statute"
+        }
+      ],
       "links": [
         [
           "https://thetrustgraph.substack.com/p/the-proof-gap",
@@ -660,6 +1334,36 @@
       "duration": "43:30",
       "subtitle": "talks/Kent Bull ｜ KERIpy Async Architecture ｜ KERI Conference 2026.srt",
       "presentation": "slides/Kent Bull ｜ KERIpy Async Architecture ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: how the KERIpy runtime executes"
+        },
+        {
+          "start": "05:05",
+          "description": "Structured concurrency, and why goto breaks it"
+        },
+        {
+          "start": "10:57",
+          "description": "Doist, Doer, and DoDoer in HIO"
+        },
+        {
+          "start": "20:19",
+          "description": "The Doist's clock, enter, and exit"
+        },
+        {
+          "start": "27:29",
+          "description": "Driving one task with send and yield from"
+        },
+        {
+          "start": "31:50",
+          "description": "Using doify so subtasks stay in one scope"
+        },
+        {
+          "start": "36:37",
+          "description": "Effection, the JavaScript form of the same idea"
+        }
+      ],
       "links": [
         [
           "https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/",
@@ -692,7 +1396,45 @@
       ],
       "path": "talks/Ned Smith ｜ Secure Asset Transfer Protocol ｜ KERI Conference 2026.mp4",
       "duration": "36:50",
-      "subtitle": "talks/Ned Smith ｜ Secure Asset Transfer Protocol ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Ned Smith ｜ Secure Asset Transfer Protocol ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: secure asset transfer at the IETF"
+        },
+        {
+          "start": "02:02",
+          "description": "The token issuance use case"
+        },
+        {
+          "start": "05:05",
+          "description": "Originator, beneficiary, gateway, and host"
+        },
+        {
+          "start": "09:16",
+          "description": "Four stages and the X.509 assumption"
+        },
+        {
+          "start": "17:05",
+          "description": "Binding SATP fields to a vLEI"
+        },
+        {
+          "start": "20:02",
+          "description": "Stage zero: transfer context and the registry"
+        },
+        {
+          "start": "27:39",
+          "description": "Trusted hardware and what attestation adds"
+        },
+        {
+          "start": "33:02",
+          "description": "KERI-aware next steps: platform, ACDCs, and vLEI"
+        },
+        {
+          "start": "35:36",
+          "description": "Questions: carbon markets and credential extensibility"
+        }
+      ]
     },
     {
       "order": 10,
@@ -715,7 +1457,45 @@
       ],
       "path": "talks/Nicholas Racz ｜ Investigating the Game of Trust ｜ KERI Conference 2026.mp4",
       "duration": "39:15",
-      "subtitle": "talks/Nicholas Racz ｜ Investigating the Game of Trust ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Nicholas Racz ｜ Investigating the Game of Trust ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: funding KERI as the trust spanning layer"
+        },
+        {
+          "start": "03:39",
+          "description": "Three tests for an investable KERI company"
+        },
+        {
+          "start": "09:03",
+          "description": "Provenant: breaking ground instead of a fast exit"
+        },
+        {
+          "start": "14:33",
+          "description": "healthKERI pivots and the healthcare sales problem"
+        },
+        {
+          "start": "22:08",
+          "description": "When proprietary code stops being defensible"
+        },
+        {
+          "start": "24:30",
+          "description": "Multi-sided protocols have to be open source"
+        },
+        {
+          "start": "28:48",
+          "description": "Healthcare breaches and gaps still needing capital"
+        },
+        {
+          "start": "34:08",
+          "description": "Knowing founders: dialogue, patience, and staying in"
+        },
+        {
+          "start": "38:25",
+          "description": "Questions: what makes other investors hesitate"
+        }
+      ]
     },
     {
       "order": 11,
@@ -740,7 +1520,45 @@
       "path": "talks/Daniel Hardman ｜ Applying KERI to General Evidence Problems ｜ KERI Conference 2026.mp4",
       "duration": "39:45",
       "subtitle": "talks/Daniel Hardman ｜ Applying KERI to General Evidence Problems ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Daniel Hardman ｜ Applying KERI to General Evidence Problems ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Daniel Hardman ｜ Applying KERI to General Evidence Problems ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: dossiers and a telco evidence problem"
+        },
+        {
+          "start": "03:44",
+          "description": "Richer evidence than a single credential"
+        },
+        {
+          "start": "06:55",
+          "description": "Evidence lifespans, issuers, and purpose"
+        },
+        {
+          "start": "12:43",
+          "description": "What a dossier is, and how it is shown"
+        },
+        {
+          "start": "14:51",
+          "description": "A SAID or OOBI in a tiny metadata channel"
+        },
+        {
+          "start": "19:17",
+          "description": "Curation in attributes, evidence in edges"
+        },
+        {
+          "start": "24:51",
+          "description": "Dossier lifecycle versus a verifiable presentation"
+        },
+        {
+          "start": "33:55",
+          "description": "Joint issuance across parties and time"
+        },
+        {
+          "start": "36:36",
+          "description": "Sparse and full views of the same dossier"
+        }
+      ]
     },
     {
       "order": 12,
@@ -761,7 +1579,33 @@
       "path": "talks/Keanu Pahio ｜ KERI Developement & Deployment ｜ KERI Conference 2026.mp4",
       "duration": "48:15",
       "subtitle": "talks/Keanu Pahio ｜ KERI Developement & Deployment ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Keanu Pahio ｜ KERI Developement & Deployment ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Keanu Pahio ｜ KERI Developement & Deployment ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: local wallet, witnesses, and watchers"
+        },
+        {
+          "start": "02:27",
+          "description": "Running Locksmith and creating a vault of AIDs"
+        },
+        {
+          "start": "05:47",
+          "description": "Boot server and the KERI Foundation plug-in"
+        },
+        {
+          "start": "13:36",
+          "description": "Witnesses: anchor events and run one locally"
+        },
+        {
+          "start": "17:25",
+          "description": "Watchers: the repo and a local server"
+        },
+        {
+          "start": "20:03",
+          "description": "Provisioning path, and what you can extend"
+        }
+      ]
     },
     {
       "order": 13,
@@ -787,7 +1631,45 @@
       ],
       "path": "talks/Samuel Smith ｜ SPAC & TSP ｜ KERI Conference 2026.mp4",
       "duration": "42:25",
-      "subtitle": "talks/Samuel Smith ｜ SPAC & TSP ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Samuel Smith ｜ SPAC & TSP ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Accountability and liability for shared data"
+        },
+        {
+          "start": "03:36",
+          "description": "Public routing metadata defeats privacy"
+        },
+        {
+          "start": "06:07",
+          "description": "SPAC and TSP: authenticity before privacy"
+        },
+        {
+          "start": "07:44",
+          "description": "The triple tunnel and cover identities"
+        },
+        {
+          "start": "12:39",
+          "description": "Cryptonyms, partitions, and accountability"
+        },
+        {
+          "start": "19:42",
+          "description": "Voting, deniability, and the voter identifier"
+        },
+        {
+          "start": "25:30",
+          "description": "Encrypt-then-sign and impersonation resistance"
+        },
+        {
+          "start": "31:15",
+          "description": "How intermediaries and fan-out hide the route"
+        },
+        {
+          "start": "38:56",
+          "description": "Relation formation and one-time contacts"
+        }
+      ]
     },
     {
       "order": 14,
@@ -809,7 +1691,41 @@
       "path": "talks/Fergal O'Connor ｜ KERIA & Signify Path to Production ｜ KERI Conference 2026.mp4",
       "duration": "38:45",
       "subtitle": "talks/Fergal O'Connor ｜ KERIA & Signify Path to Production ｜ KERI Conference 2026.srt",
-      "presentation": "slides/Fergal O'Connor ｜ KERIA & Signify Path to Production ｜ KERI Conference 2026.pdf"
+      "presentation": "slides/Fergal O'Connor ｜ KERIA & Signify Path to Production ｜ KERI Conference 2026.pdf",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: agent in the cloud, controller at the edge"
+        },
+        {
+          "start": "04:49",
+          "description": "Developer experience: typed Signify from OpenAPI"
+        },
+        {
+          "start": "12:14",
+          "description": "Issue a credential and anchor it in one call"
+        },
+        {
+          "start": "16:11",
+          "description": "Silent failures and operations stuck pending"
+        },
+        {
+          "start": "18:54",
+          "description": "Operational resilience: crashes and API hardening"
+        },
+        {
+          "start": "21:06",
+          "description": "Escrows, retries, and durable group IPEX"
+        },
+        {
+          "start": "29:05",
+          "description": "Scalability: Server-Sent Events and stored state"
+        },
+        {
+          "start": "36:44",
+          "description": "Horizontal scaling and shared LMDB files"
+        }
+      ]
     },
     {
       "order": 15,
@@ -832,7 +1748,37 @@
       ],
       "path": "talks/Ryan Hansen Pannel ｜ What KERI allows us to do that we couldn't before ｜ KERI Conference 2026.mp4",
       "duration": "37:30",
-      "subtitle": "talks/Ryan Hansen Pannel ｜ What KERI allows us to do that we couldn't before ｜ KERI Conference 2026.srt"
+      "subtitle": "talks/Ryan Hansen Pannel ｜ What KERI allows us to do that we couldn't before ｜ KERI Conference 2026.srt",
+      "chapters": [
+        {
+          "start": "00:00",
+          "description": "Opening: what KERI makes newly possible"
+        },
+        {
+          "start": "04:39",
+          "description": "Where earlier identity approaches failed"
+        },
+        {
+          "start": "09:35",
+          "description": "Identity theater and the risk of partial KERI"
+        },
+        {
+          "start": "13:27",
+          "description": "Takeaways from the first KERI Conference"
+        },
+        {
+          "start": "18:22",
+          "description": "What is still not possible with KERI"
+        },
+        {
+          "start": "23:01",
+          "description": "When a watcher detects duplicity"
+        },
+        {
+          "start": "28:52",
+          "description": "Closing statements from the panel"
+        }
+      ]
     },
     {
       "order": 1,
