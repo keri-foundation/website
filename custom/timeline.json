@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "The KERI Timeline",
-    "subtitle": "How Key Event Receipt Infrastructure got from an unsolved key-management problem in 2013 to open standards, state law and open infrastructure in 2026.",
+    "subtitle": "How Key Event Receipt Infrastructure got from an unsolved key-management problem in 2013 to open standards and open infrastructure in 2026.",
     "compiled": "2026-11-16",
     "scope": "Compiled from Samuel M. Smith's history talks at KERICONF26 (April 2026) and the KERI Mini Conference (November 2026), other recorded talks, and the scraped text corpus (Slack archive, white-paper repository, GLEIF, KERI Foundation and KERICONF sites).",
     "quoteConvention": "A `quote` is taken from the first entry in that event's `sources`.",
