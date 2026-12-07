@@ -1,0 +1,1041 @@
+/* ========================================
+   KERI TIMELINE
+   ========================================
+   Shared by the standalone page and the WordPress embed.
+   Scoped under .keri-timeline. Set --kt-waves on the root
+   element (document-relative url) so asset paths can differ
+   per host without forking this file.
+   ======================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap");
+
+html:has(.keri-timeline) {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
+
+body:has(.keri-timeline.is-standalone) {
+    margin: 0;
+    background: #fdefde;
+}
+
+.keri-timeline {
+    /* Brand palette from keri.foundation brand.json */
+    --kt-ink: #060b6f;
+    --kt-muted: #2e3a7a;
+    --kt-soft: #5b6390;
+    --kt-bg: #fdefde;
+    --kt-panel: #f4f0e8;
+    --kt-stone: #e8e6de;
+    --kt-speaker: #f6e2b8;
+    --kt-accent: #986c32;
+    --kt-link: #0450a8;
+    --kt-on-ink: #ffffff;
+    --kt-hover: #f8e4c8;
+    --kt-play: #5f7c2f;
+    --kt-surface: #f8ead8;
+    --kt-surface2: #f3dcc0;
+    --kt-surface3: #f7f1e6;
+    --kt-card: #fffaf2;
+    --kt-line: color-mix(in srgb, var(--kt-ink) 12%, transparent);
+    --kt-heading-font: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    --kt-body-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    --kt-c-origins: #6b6f7a;
+    --kt-c-papers: #060b6f;
+    --kt-c-specs: #0450a8;
+    --kt-c-code: #5f7c2f;
+    --kt-c-adoption: #b4472e;
+    --kt-c-law: #7b3f8c;
+    --kt-c-community: #b9831c;
+    --kt-c-outlook: #23807f;
+
+    --kt-date-col: 148px;
+    --kt-rail-col: 44px;
+
+    box-sizing: border-box;
+    color: var(--kt-ink);
+    font-family: var(--kt-body-font);
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0 0 2rem;
+    padding: 8px 0 24px;
+    background: var(--kt-bg);
+    border-radius: 8px;
+}
+
+.keri-timeline.is-standalone {
+    margin: 0;
+    border-radius: 0;
+    min-height: 100vh;
+    padding: 28px 0 0;
+}
+
+.keri-timeline *,
+.keri-timeline *::before,
+.keri-timeline *::after {
+    box-sizing: border-box;
+}
+
+.keri-timeline a {
+    color: var(--kt-link);
+}
+
+.keri-timeline a:hover {
+    color: var(--kt-ink);
+}
+
+.keri-timeline a:focus-visible {
+    outline: 2px solid var(--kt-accent);
+    outline-offset: 2px;
+}
+
+.keri-timeline .kt-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ---------- Header ---------- */
+.keri-timeline .kt-masthead {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    margin: 8px 0 10px;
+    padding: 36px 28px 28px;
+    background: var(--kt-panel);
+    border: 1px solid var(--kt-line);
+    border-radius: 8px;
+}
+
+.keri-timeline .kt-masthead > * {
+    position: relative;
+    z-index: 1;
+}
+
+.keri-timeline .kt-masthead::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 360px;
+    height: 208px;
+    background-image: var(--kt-waves);
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: 360px 208px;
+    transform: rotate(180deg);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+}
+
+.keri-timeline .kt-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    margin: 0 0 18px;
+}
+
+.keri-timeline .kt-brand:hover,
+.keri-timeline .kt-brand:focus-visible {
+    color: inherit;
+    text-decoration: none;
+}
+
+.keri-timeline .kt-brand img {
+    display: block;
+    width: 72px;
+    height: auto;
+}
+
+.keri-timeline .kt-brand-text {
+    font-family: var(--kt-heading-font);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--kt-accent);
+}
+
+.keri-timeline .kt-masthead h1,
+.keri-timeline #kt-title {
+    font-family: var(--kt-heading-font);
+    font-weight: 800;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-lede {
+    font-size: clamp(17px, 2vw, 20px);
+    max-width: 720px;
+    color: var(--kt-muted);
+    margin: 0 0 30px;
+}
+
+.keri-timeline .kt-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 2px solid var(--kt-ink);
+    margin: 0;
+    padding: 14px 0 0;
+    list-style: none;
+}
+
+.keri-timeline .kt-stats li {
+    padding: 14px 32px 0 0;
+    margin-right: 32px;
+    border-right: 1px solid var(--kt-line);
+}
+
+.keri-timeline .kt-stats li:last-child {
+    border-right: 0;
+    margin-right: 0;
+}
+
+.keri-timeline .kt-stats b {
+    display: block;
+    font-family: var(--kt-heading-font);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-stats span {
+    font-size: 13px;
+    color: var(--kt-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ---------- Overview strip ---------- */
+.keri-timeline .kt-overview {
+    margin: 24px 0 10px;
+    background: var(--kt-card);
+    border: 1px solid var(--kt-line);
+    border-radius: 8px;
+    padding: 20px 20px 14px;
+}
+
+.keri-timeline .kt-overview h2 {
+    font-family: var(--kt-heading-font);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kt-soft);
+    margin: 0 0 12px;
+}
+
+.keri-timeline .kt-ov-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+    column-gap: 2px;
+}
+
+.keri-timeline .kt-ov-col {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 4px;
+    height: 196px;
+    padding-bottom: 8px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    font: inherit;
+    color: inherit;
+}
+
+.keri-timeline .kt-ov-col:hover,
+.keri-timeline .kt-ov-col:focus-visible {
+    background: var(--kt-surface);
+    outline: none;
+}
+
+.keri-timeline .kt-ov-col:disabled {
+    cursor: default;
+    background: none;
+}
+
+.keri-timeline .kt-ov-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c);
+    flex: none;
+}
+
+.keri-timeline .kt-ov-dot.big {
+    width: 15px;
+    height: 15px;
+}
+
+.keri-timeline .kt-ov-dot.open {
+    background: transparent;
+    border: 2px solid var(--c);
+}
+
+.keri-timeline .kt-ov-year {
+    text-align: center;
+    font-family: var(--kt-heading-font);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 6px 0 8px;
+    border-top: 2px solid var(--kt-ink);
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-ov-era {
+    font-size: 11.5px;
+    line-height: 1.25;
+    padding: 7px 8px;
+    color: var(--kt-muted);
+    border-left: 2px solid var(--kt-accent);
+    background: var(--kt-surface);
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.keri-timeline .kt-ov-era:nth-child(even) {
+    background: var(--kt-surface2);
+}
+
+.keri-timeline .kt-ov-era:hover {
+    color: var(--kt-ink);
+    text-decoration: underline;
+}
+
+/* ---------- Toolbar ---------- */
+.keri-timeline .kt-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--kt-bg);
+    border-bottom: 1px solid var(--kt-line);
+    padding: 14px 0 12px;
+    margin-top: 18px;
+}
+
+body.admin-bar .keri-timeline .kt-toolbar {
+    top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+    body.admin-bar .keri-timeline .kt-toolbar {
+        top: 46px;
+    }
+}
+
+.keri-timeline .kt-toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.keri-timeline .kt-toolbar-row + .kt-toolbar-row {
+    margin-top: 10px;
+}
+
+.keri-timeline .kt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 12px 6px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--kt-line);
+    background: transparent;
+    color: var(--kt-soft);
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.keri-timeline .kt-chip::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c, var(--kt-soft));
+    opacity: 0.35;
+}
+
+.keri-timeline .kt-chip[aria-pressed="true"] {
+    background: var(--kt-card);
+    border-color: var(--c, var(--kt-ink));
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-chip[aria-pressed="true"]::before {
+    opacity: 1;
+}
+
+.keri-timeline .kt-chip:focus-visible,
+.keri-timeline .kt-switch:focus-within,
+.keri-timeline .kt-search:focus {
+    outline: 2px solid var(--kt-link);
+    outline-offset: 2px;
+}
+
+.keri-timeline .kt-chip.plain::before {
+    display: none;
+}
+
+.keri-timeline .kt-chip.plain {
+    padding-left: 12px;
+}
+
+.keri-timeline .kt-spacer {
+    flex: 1;
+}
+
+.keri-timeline .kt-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 4px 6px;
+    user-select: none;
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-switch input {
+    accent-color: var(--kt-ink);
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+.keri-timeline .kt-search {
+    font: inherit;
+    font-size: 14px;
+    padding: 7px 12px;
+    border: 1.5px solid var(--kt-line);
+    border-radius: 8px;
+    background: var(--kt-card);
+    color: var(--kt-ink);
+    width: 220px;
+    max-width: 100%;
+}
+
+.keri-timeline .kt-count {
+    font-size: 13px;
+    color: var(--kt-soft);
+}
+
+/* ---------- Eras ---------- */
+.keri-timeline .kt-era {
+    padding-top: 56px;
+}
+
+.keri-timeline .kt-era-head {
+    display: grid;
+    grid-template-columns: var(--kt-date-col) var(--kt-rail-col) 1fr;
+    align-items: end;
+}
+
+.keri-timeline .kt-era-range {
+    font-family: var(--kt-heading-font);
+    font-weight: 800;
+    font-size: 15px;
+    text-align: right;
+    color: var(--kt-accent);
+    padding-bottom: 6px;
+    letter-spacing: 0.02em;
+}
+
+.keri-timeline .kt-era-title {
+    grid-column: 3;
+}
+
+.keri-timeline .kt-era-title h2 {
+    font-family: var(--kt-heading-font);
+    font-weight: 800;
+    font-size: clamp(24px, 3.4vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-era-title p {
+    margin: 0;
+    max-width: 620px;
+    color: var(--kt-muted);
+}
+
+.keri-timeline .kt-events {
+    position: relative;
+    margin-top: 26px;
+}
+
+.keri-timeline .kt-events::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--kt-date-col) + var(--kt-rail-col) / 2 - 1px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--kt-line);
+}
+
+/* ---------- Event ---------- */
+.keri-timeline .kt-event {
+    display: grid;
+    grid-template-columns: var(--kt-date-col) var(--kt-rail-col) 1fr;
+    padding: 0 0 22px;
+    position: relative;
+}
+
+.keri-timeline .kt-ev-date {
+    text-align: right;
+    font-family: var(--kt-heading-font);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+    padding-top: 15px;
+    color: var(--kt-muted);
+}
+
+.keri-timeline .kt-ev-date .yr {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--kt-ink);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.keri-timeline .kt-ev-date .d-narrow {
+    display: none;
+}
+
+.keri-timeline .kt-ev-node {
+    position: relative;
+}
+
+.keri-timeline .kt-ev-node::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: var(--kt-bg);
+    border: 3px solid var(--c);
+}
+
+.keri-timeline .imp-3 .kt-ev-node::after {
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    top: 14px;
+    background: var(--c);
+    border: 4px solid var(--kt-bg);
+    outline: 2px solid var(--c);
+}
+
+.keri-timeline .imp-1 .kt-ev-node::after {
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    top: 16px;
+    border-width: 2px;
+}
+
+.keri-timeline .st-expected .kt-ev-node::after,
+.keri-timeline .st-forecast .kt-ev-node::after {
+    background: var(--kt-bg);
+    border-style: dashed;
+    outline: none;
+    border-width: 2px;
+    border-color: var(--c);
+}
+
+.keri-timeline .kt-ev-card {
+    background: var(--kt-card);
+    border: 1px solid var(--kt-line);
+    border-radius: 8px;
+    padding: 14px 18px 14px;
+    min-width: 0;
+}
+
+.keri-timeline .imp-3 .kt-ev-card {
+    border-left: 5px solid var(--c);
+    padding: 18px 22px 18px 20px;
+}
+
+.keri-timeline .imp-1 .kt-ev-card {
+    background: transparent;
+    border-color: transparent;
+    padding: 10px 0 0 4px;
+}
+
+.keri-timeline .st-expected .kt-ev-card,
+.keri-timeline .st-forecast .kt-ev-card {
+    border-style: dashed;
+    border-color: var(--c);
+    background: transparent;
+}
+
+.keri-timeline .kt-ev-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c);
+    margin-bottom: 4px;
+}
+
+.keri-timeline .kt-badge {
+    letter-spacing: 0.06em;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0 6px;
+    font-size: 10.5px;
+}
+
+.keri-timeline .kt-ev-title {
+    font-family: var(--kt-heading-font);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    color: var(--kt-ink);
+}
+
+.keri-timeline .imp-3 .kt-ev-title {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.keri-timeline .imp-1 .kt-ev-title {
+    font-size: 16px;
+}
+
+.keri-timeline .kt-ev-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.keri-timeline .kt-ev-title a:hover {
+    text-decoration: underline;
+}
+
+.keri-timeline .kt-ev-summary {
+    margin: 0;
+    color: var(--kt-muted);
+    font-size: 15.5px;
+}
+
+.keri-timeline .imp-1 .kt-ev-summary {
+    font-size: 14.5px;
+}
+
+.keri-timeline .kt-ev-quote {
+    margin: 12px 0 0;
+    padding: 2px 0 2px 14px;
+    border-left: 3px solid var(--c);
+    font-family: var(--kt-heading-font);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-ev-quote cite {
+    display: block;
+    font-style: normal;
+    font-family: var(--kt-body-font);
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--kt-soft);
+    margin-top: 3px;
+}
+
+.keri-timeline .kt-ev-note {
+    margin: 12px 0 0;
+    padding: 9px 12px;
+    background: var(--kt-surface2);
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--kt-muted);
+}
+
+.keri-timeline .kt-ev-note b {
+    color: var(--kt-ink);
+}
+
+.keri-timeline details.kt-ev-sources {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.keri-timeline details.kt-ev-sources summary {
+    cursor: pointer;
+    color: var(--kt-soft);
+    font-weight: 600;
+    width: fit-content;
+    border-radius: 4px;
+}
+
+.keri-timeline details.kt-ev-sources summary:hover {
+    color: var(--kt-ink);
+}
+
+.keri-timeline details.kt-ev-sources ul {
+    margin: 8px 0 0;
+    padding: 0 0 0 18px;
+    color: var(--kt-muted);
+}
+
+.keri-timeline details.kt-ev-sources li {
+    margin-bottom: 4px;
+}
+
+.keri-timeline details.kt-ev-sources .ts {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.keri-timeline details.kt-ev-sources .src-note {
+    color: var(--kt-soft);
+}
+
+.keri-timeline .kt-empty {
+    padding: 60px 0;
+    text-align: center;
+    color: var(--kt-soft);
+}
+
+/* ---------- Contribute ---------- */
+.keri-timeline .kt-contribute {
+    margin: 56px 0 0;
+    padding: 28px 28px 26px;
+    background: var(--kt-ink);
+    color: var(--kt-on-ink);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+}
+
+.keri-timeline .kt-contribute h2 {
+    font-family: var(--kt-heading-font);
+    font-weight: 800;
+    font-size: clamp(22px, 3vw, 28px);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    color: var(--kt-on-ink);
+}
+
+.keri-timeline .kt-contribute p {
+    margin: 0;
+    max-width: 34em;
+    color: color-mix(in srgb, var(--kt-on-ink) 82%, transparent);
+    font-size: 15px;
+}
+
+.keri-timeline .kt-contribute code {
+    background: color-mix(in srgb, var(--kt-on-ink) 14%, transparent);
+    color: var(--kt-on-ink);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.keri-timeline .kt-contribute-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    font-family: var(--kt-heading-font);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    color: var(--kt-ink);
+    background: var(--kt-speaker);
+    border: 0;
+    border-radius: 8px;
+    padding: 14px 20px;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.keri-timeline .kt-contribute-action:hover,
+.keri-timeline .kt-contribute-action:focus-visible {
+    color: var(--kt-ink);
+    background: var(--kt-hover);
+    outline: none;
+}
+
+.keri-timeline .kt-contribute-action:focus-visible {
+    outline: 2px solid var(--kt-speaker);
+    outline-offset: 3px;
+}
+
+.keri-timeline .kt-contribute-action svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ---------- About ---------- */
+.keri-timeline .kt-about {
+    position: relative;
+    z-index: 0;
+    margin-top: 40px;
+    padding: 30px 0 80px;
+    border-top: 2px solid var(--kt-ink);
+    font-size: 14px;
+    color: var(--kt-muted);
+}
+
+.keri-timeline .kt-about > * {
+    position: relative;
+    z-index: 1;
+}
+
+.keri-timeline .kt-about::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    height: 161px;
+    background: var(--kt-waves) right bottom / 280px 161px no-repeat;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+}
+
+.keri-timeline .kt-about h2 {
+    font-family: var(--kt-heading-font);
+    font-size: 16px;
+    margin: 0 0 8px;
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-about p {
+    max-width: 760px;
+    margin: 0 0 10px;
+}
+
+.keri-timeline .kt-about ul {
+    margin: 6px 0 14px;
+    padding-left: 18px;
+    columns: 2;
+    column-gap: 40px;
+}
+
+.keri-timeline .kt-about li {
+    break-inside: avoid;
+    margin-bottom: 4px;
+}
+
+.keri-timeline .kt-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    text-decoration: none;
+    color: var(--kt-muted);
+    font-weight: 600;
+}
+
+.keri-timeline .kt-footer-brand:hover {
+    color: var(--kt-ink);
+}
+
+.keri-timeline .kt-footer-brand img {
+    width: 36px;
+    height: auto;
+}
+
+.keri-timeline code {
+    font-size: 0.92em;
+    background: var(--kt-surface2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+    html:has(.keri-timeline) {
+        scroll-padding-top: 20px;
+    }
+
+    .keri-timeline {
+        --kt-date-col: 0px;
+        --kt-rail-col: 46px;
+    }
+
+    .keri-timeline .kt-masthead {
+        padding: 28px 18px 22px;
+    }
+
+    .keri-timeline .kt-masthead::after {
+        width: 220px;
+        height: 126px;
+        background-size: 220px 126px;
+    }
+
+    .keri-timeline .kt-brand img {
+        width: 56px;
+    }
+
+    .keri-timeline .kt-contribute {
+        padding: 22px 18px 20px;
+    }
+
+    .keri-timeline .kt-contribute-action {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .keri-timeline .kt-about {
+        padding-bottom: 88px;
+    }
+
+    .keri-timeline .kt-about::after {
+        width: 180px;
+        height: 104px;
+        background-size: 180px 104px;
+    }
+
+    .keri-timeline .kt-toolbar {
+        position: static;
+    }
+
+    .keri-timeline .kt-era-head,
+    .keri-timeline .kt-event {
+        grid-template-columns: var(--kt-rail-col) 1fr;
+    }
+
+    .keri-timeline .kt-era-range {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .keri-timeline .kt-era-title {
+        grid-column: 2;
+    }
+
+    .keri-timeline .kt-ev-date {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        padding: 0 0 6px;
+    }
+
+    .keri-timeline .kt-ev-date .yr,
+    .keri-timeline .kt-ev-date .d-wide {
+        display: none;
+    }
+
+    .keri-timeline .kt-ev-date .d-narrow {
+        display: inline;
+    }
+
+    .keri-timeline .kt-ev-node {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .keri-timeline .kt-ev-node::after {
+        top: 4px;
+    }
+
+    .keri-timeline .imp-3 .kt-ev-node::after {
+        top: 0;
+    }
+
+    .keri-timeline .imp-1 .kt-ev-node::after {
+        top: 6px;
+    }
+
+    .keri-timeline .kt-ev-card {
+        grid-column: 2;
+    }
+
+    .keri-timeline .kt-events::before {
+        left: calc(var(--kt-rail-col) / 2 - 1px);
+    }
+
+    .keri-timeline .kt-ov-col {
+        height: 130px;
+    }
+
+    .keri-timeline .kt-ov-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .keri-timeline .kt-ov-dot.big {
+        width: 10px;
+        height: 10px;
+    }
+
+    .keri-timeline .kt-ov-year {
+        font-size: 9px;
+    }
+
+    .keri-timeline .kt-ov-era {
+        font-size: 0;
+        padding: 4px 0;
+    }
+
+    .keri-timeline .kt-stats li {
+        padding-right: 28px;
+        margin-right: 0;
+        border-right: 0;
+    }
+
+    .keri-timeline .kt-stats b {
+        font-size: 24px;
+    }
+
+    .keri-timeline .kt-about ul {
+        columns: 1;
+    }
+}
+
+@media print {
+    .keri-timeline .kt-toolbar,
+    .keri-timeline .kt-overview {
+        display: none;
+    }
+
+    .keri-timeline details.kt-ev-sources > ul {
+        display: block;
+    }
+
+    .keri-timeline .kt-event {
+        break-inside: avoid;
+    }
+}

@@ -139,6 +139,8 @@ custom/
 │   ├── _forms.css                WPForms and Contact Form 7
 │   ├── _updates.css              announcement / update tables
 │   ├── _mobile-menu.css          responsive navigation
+│   ├── _cards.css
+│   ├── _timeline.css             KERI timeline (WordPress HTML block)
 │   ├── _layout.css               present; not imported by index.css
 │   ├── _blocks.css               present; import commented out
 │   └── _components.css           present; import commented out
@@ -146,8 +148,10 @@ custom/
 │   ├── index.js                  calls the modules below
 │   └── modules/
 │       ├── countdown.js          countdown on elements with class "countdown"
+│       ├── timeline.js           KERI timeline renderer
 │       ├── tables-font-size-resizer.js
 │       └── tables-show-hide-rows-and-columns.js
+├── timeline.json                 data for the KERI timeline
 └── kc-banner-shortcode.php       [kc_banner] shortcode
 ```
 
@@ -158,6 +162,7 @@ custom/
 - show/hide controls on table rows and columns (state kept in `localStorage`)
 - a font-size control for those tables
 - a countdown (21 April 2026, 22:00) prepended to any element with class `countdown`
+- the KERI timeline only when a `.keri-timeline` root is present: dynamic-imports `modules/timeline.js`, which then loads `/custom/css/_timeline.css` and `/custom/timeline.json` (kept in sync with the KERI-timeline repo’s `css/timeline.css` / `js/timeline.js` / `timeline.json`)
 
 `kc-banner-shortcode.php` registers `[kc_banner]`. The shortcode shows a banner preview, the escaped HTML, and a copy button. Install it by copying the file to `wp-content/plugins/kc-banner/kc-banner.php` and activating the plugin, or by pasting the functions into the theme’s `functions.php`.
 
