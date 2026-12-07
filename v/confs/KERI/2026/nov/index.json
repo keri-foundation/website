@@ -4,7 +4,7 @@
     "heading": "KERI Mini Conference November 2026",
     "headingHref": "/v/confs/KERI/2026/nov/",
     "statusNotice": "",
-    "subtitle": "The videos from the KERI Mini Conference in November 2026 are now available.",
+    "subtitle": "The videos from the KERI Mini Conference in November 2026.",
     "footer": "KERI Foundation • Conference Videos Collection",
     "searchPlaceholder": "Type to search across all talks…",
     "searchLabel": "Search all transcripts",
@@ -27,9 +27,9 @@
     ]
   },
   "promo": {
-    "src": "promo/2026-11-02-miniconf-promo.mp4",
-    "poster": "promo/2026-11-02-miniconf-promo.jpg",
-    "title": "The videos from the KERI Mini Conference in November 2026 are now available."
+    "src": "promo/2026-11-02-sam-smith-surveillance-promo.mp4",
+    "poster": "promo/2026-11-02-sam-smith-surveillance-promo.jpg",
+    "title": "The videos from the KERI Mini Conference in November 2026."
   },
   "topClips": {
     "enabled": true,
