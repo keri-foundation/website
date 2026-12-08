@@ -14,5 +14,12 @@ export function initialize() {
             .catch(function (err) { console.error('Failed to load timeline module:', err); });
     }
 
+    // Meeting schedule from GitHub, only when #lf-meetings is present.
+    if (document.querySelector('#keri-foundation-meetings')) {
+        import('./modules/meetings-schedule.js')
+            .then(function (module) { module.initMeetingsSchedule(); })
+            .catch(function (err) { console.error('Failed to load meetings schedule module:', err); });
+    }
+
     console.log("Initialization complete");
 }

@@ -149,6 +149,7 @@ custom/
 │   └── modules/
 │       ├── countdown.js          countdown on elements with class "countdown"
 │       ├── timeline.js           KERI timeline renderer
+│       ├── meetings-schedule.js  loads schedule.html into #lf-meetings
 │       ├── tables-font-size-resizer.js
 │       └── tables-show-hide-rows-and-columns.js
 ├── timeline.json                 data for the KERI timeline
@@ -163,6 +164,7 @@ custom/
 - a font-size control for those tables
 - a countdown (21 April 2026, 22:00) prepended to any element with class `countdown`
 - the KERI timeline only when a `.keri-timeline` root is present: dynamic-imports `modules/timeline.js`, which then loads `/custom/css/_timeline.css` and `/custom/timeline.json` (kept in sync with the KERI-timeline repo’s `css/timeline.css` / `js/timeline.js` / `timeline.json`)
+- the meeting schedule only when `#lf-meetings` is present: dynamic-imports `modules/meetings-schedule.js`, which fetches `schedule.html` from the KERI-foundation-meetings GitHub repo (override with `data-src`)
 
 `kc-banner-shortcode.php` registers `[kc_banner]`. The shortcode shows a banner preview, the escaped HTML, and a copy button. Install it by copying the file to `wp-content/plugins/kc-banner/kc-banner.php` and activating the plugin, or by pasting the functions into the theme’s `functions.php`.
 
