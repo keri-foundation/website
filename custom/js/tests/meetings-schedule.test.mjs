@@ -2,6 +2,129 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { initMeetingsSchedule } from '../modules/meetings-schedule.js';
 
+class FakeElement {
+    constructor(tagName = 'div') {
+        this.tagName = tagName.toUpperCase();
+        this.children = [];
+        this.attributes = new Map();
+        this.listeners = {};
+        this.className = '';
+        this.hidden = false;
+        this.value = '';
+        this.parentElement = null;
+        this._text = '';
+    }
+
+    get classList() {
+        const classes = this.className.split(/\s+/).filter(Boolean);
+        classes.contains = name => classes.includes(name);
+        classes.toggle = (name, force) => {
+            const shouldAdd = force === undefined ? !classes.includes(name) : force;
+            const next = new Set(classes);
+            if (shouldAdd) next.add(name);
+            else next.delete(name);
+            this.className = Array.from(next).join(' ');
+            return shouldAdd;
+        };
+        return classes;
+    }
+
+    get textContent() {
+        return this._text + this.children.map(child => child.textContent).join('');
+    }
+
+    set textContent(value) {
+        this._text = String(value);
+        this.children.forEach(child => { child.parentElement = null; });
+        this.children = [];
+    }
+
+    appendChild(child) {
+        child.parentElement = this;
+        this.children.push(child);
+        return child;
+    }
+
+    append(...children) {
+        children.forEach(child => this.appendChild(child));
+    }
+
+    after(...siblings) {
+        if (!this.parentElement) return;
+        const parent = this.parentElement;
+        const index = parent.children.indexOf(this);
+        siblings.forEach((sibling, offset) => {
+            sibling.parentElement = parent;
+            parent.children.splice(index + offset + 1, 0, sibling);
+        });
+    }
+
+    setAttribute(name, value) {
+        this.attributes.set(name, String(value));
+    }
+
+    getAttribute(name) {
+        return this.attributes.has(name) ? this.attributes.get(name) : null;
+    }
+
+    removeAttribute(name) {
+        this.attributes.delete(name);
+    }
+
+    addEventListener(name, callback) {
+        (this.listeners[name] ||= []).push(callback);
+    }
+
+    dispatchEvent(event) {
+        (this.listeners[event.type] || []).forEach(callback => callback(event));
+    }
+
+    click() {
+        (this.listeners.click || []).forEach(callback => callback());
+    }
+
+    focus() {
+        this.focused = true;
+    }
+
+    querySelector(selector) {
+        return this.querySelectorAll(selector)[0] || null;
+    }
+
+    querySelectorAll(selector) {
+        const selectors = selector.split(',').map(part => part.trim());
+        const found = [];
+        const visit = element => {
+            element.children.forEach(child => {
+                if (selectors.some(part => matches(child, part))) found.push(child);
+                visit(child);
+            });
+        };
+        visit(this);
+        return found;
+    }
+
+    cloneNode() {
+        const clone = new FakeElement(this.tagName);
+        clone.className = this.className;
+        clone.attributes = new Map(this.attributes);
+        clone.hidden = this.hidden;
+        return clone;
+    }
+}
+
+function matches(element, selector) {
+    if (selector.startsWith('.')) return element.classList.contains(selector.slice(1));
+    if (selector === 'h2' || selector === 'h3' || selector === 'select') {
+        return element.tagName.toLowerCase() === selector;
+    }
+    if (selector === 'time[datetime]') {
+        return element.tagName === 'TIME' && element.getAttribute('datetime') !== null;
+    }
+    if (selector === '[id]') return element.getAttribute('id') !== null;
+    return false;
+}
+
 function placeholder(src = '') {
     const attributes = new Map(src ? [['data-src', src]] : []);
     return {
@@ -89,12 +212,15 @@ test('title dropdowns deduplicate titles, hide empty years, reset, and stay inde
             grid.cards = titles.map(title => ({
                 hidden: false,
                 getAttribute: () => title,
+                querySelector: () => null,
             }));
             grid.previousElementSibling = element('h3');
             grid.querySelectorAll = () => grid.cards;
             return grid;
         });
         const section = element('section');
+        section.addEventListener = () => {};
+        section.dispatchEvent = () => {};
         section.querySelectorAll = selector => selector === '.kfmca-grid'
             ? grids : grids.flatMap(grid => grid.cards);
         section.querySelector = () => ({
@@ -139,4 +265,95 @@ test('title dropdowns deduplicate titles, hide empty years, reset, and stay inde
     assert.ok(upcoming.grids.every(grid => !grid.hidden &&
         !grid.previousElementSibling.hidden && grid.cards.every(card => !card.hidden)));
     assert.equal(upcoming.section.status.textContent, '3 meetings shown');
+});
+
+test('calendar view renders meeting dates and opens the full meeting card', async () => {
+    const root = placeholder();
+    const section = new FakeElement('section');
+    const heading = new FakeElement('h2');
+    section.appendChild(heading);
+    const yearHeading = new FakeElement('h3');
+    section.appendChild(yearHeading);
+    const cardGrid = new FakeElement();
+    cardGrid.className = 'kfmca-grid';
+    cardGrid.previousElementSibling = yearHeading;
+    const date = new Date();
+    const isoDate = [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0'),
+    ].join('-');
+
+    function meetingCard(title, series) {
+        const card = new FakeElement('article');
+        card.className = 'kfmca-card kfmca-card--upcoming ' + series;
+        card.setAttribute('data-meeting-title', title);
+        const time = new FakeElement('time');
+        time.setAttribute('datetime', isoDate);
+        const cardTitle = new FakeElement('p');
+        cardTitle.className = 'kfmca-card-title';
+        cardTitle.textContent = title;
+        card.append(time, cardTitle);
+        card.querySelector = selector => {
+            if (selector === 'time[datetime]') return time;
+            if (selector === '.kfmca-card-title, .kfmca-card-body > p') return cardTitle;
+            return null;
+        };
+        card.cloneNode = () => {
+            const clone = new FakeElement('article');
+            clone.className = card.className;
+            return clone;
+        };
+        return card;
+    }
+
+    const firstCard = meetingCard('Working Group', 'kfmca-card--kswg');
+    const secondCard = meetingCard('Implementers', 'kfmca-card--implementers');
+    cardGrid.append(firstCard, secondCard);
+    section.appendChild(cardGrid);
+    const originalQuerySelectorAll = section.querySelectorAll.bind(section);
+    section.querySelectorAll = selector => {
+        if (selector === '.kfmca-grid') return [cardGrid];
+        if (selector === '.kfmca-card') return [firstCard, secondCard];
+        return originalQuerySelectorAll(selector);
+    };
+    const originalQuerySelector = section.querySelector.bind(section);
+    section.querySelector = selector => {
+        if (selector === '.kfmca-filter-status') {
+            return section.children.find(child => child.className === 'kfmca-filter-status') || null;
+        }
+        return originalQuerySelector(selector);
+    };
+
+    root.querySelectorAll = selector => selector === '.kfmca section' ? [section] : [];
+    globalThis.document = {
+        querySelector: selector => selector === '#keri-foundation-meetings' ? root : null,
+        createElement: tag => new FakeElement(tag),
+    };
+    globalThis.fetch = async () => ({ ok: true, text: async () => '<div></div>' });
+
+    initMeetingsSchedule();
+    await new Promise(resolve => setImmediate(resolve));
+
+    const toggle = section.children.find(child => child.className === 'kfmca-view-toggle');
+    assert.ok(toggle);
+    const calendarButton = toggle.children[1];
+    calendarButton.click();
+    const calendar = section.children.find(child => child.className === 'kfmca-calendar');
+    const events = calendar.querySelectorAll('.kfmca-calendar-event');
+    assert.equal(events.length, 2);
+    assert.match(events[0].textContent, /Working Group/);
+
+    events[0].click();
+    const detail = calendar.querySelector('.kfmca-calendar-detail');
+    assert.equal(detail.children.length, 1);
+    assert.equal(detail.children[0].focused, true);
+    assert.equal(events[0].getAttribute('aria-expanded'), 'true');
+    assert.equal(firstCard.classList.contains('kfmca-calendar-view-hidden'), false);
+
+    const filter = section.children.find(child => child.className === 'kfmca-filter');
+    const select = filter.children[1];
+    select.value = 'Working Group';
+    select.listeners.change[0]();
+    assert.equal(calendar.querySelectorAll('.kfmca-calendar-event').length, 1);
 });

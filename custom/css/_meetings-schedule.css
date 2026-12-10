@@ -183,4 +183,90 @@
 }
 .kfmca .kfmca-filter select:focus-visible { outline: 3px solid #144b61; outline-offset: 3px; }
 .kfmca .kfmca-filter-status { margin: 0.5rem 0; color: var(--kfmca-muted); }
+.kfmca .kfmca-calendar-view-hidden { display: none !important; }
+.kfmca .kfmca-view-toggle {
+  display: inline-flex; margin: 0.5rem 0 1rem; overflow: hidden;
+  border: 1px solid var(--kfmca-border); border-radius: var(--kfmca-radius);
+}
+.kfmca .kfmca-view-toggle button {
+  min-height: 44px; padding: 0.45rem 1rem; border: 0;
+  background: #fff; color: inherit; cursor: pointer; font: inherit;
+}
+.kfmca .kfmca-view-toggle button[aria-pressed="true"] {
+  background: var(--kfmca-bg); font-weight: 600; box-shadow: inset 0 -2px 0 currentColor;
+}
+.kfmca .kfmca-view-toggle button:focus-visible,
+.kfmca .kfmca-calendar-nav button:focus-visible,
+.kfmca .kfmca-calendar-event:focus-visible {
+  outline: 3px solid #144b61; outline-offset: 2px; position: relative; z-index: 1;
+}
+.kfmca .kfmca-calendar-nav { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.kfmca .kfmca-calendar-nav button {
+  min-height: 44px; padding: 0.35rem 0.75rem; border: 1px solid var(--kfmca-border);
+  border-radius: var(--kfmca-radius); background: #fff; cursor: pointer; font: inherit;
+}
+.kfmca .kfmca-calendar-label {
+  flex: 1; margin: 0; text-align: center; font-size: 1.1rem;
+}
+.kfmca .kfmca-calendar-grid {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
+}
+.kfmca .kfmca-calendar-weekday {
+  padding: 0.25rem; color: var(--kfmca-muted); font-size: 0.8rem;
+  font-weight: 600; text-align: center;
+}
+.kfmca .kfmca-calendar-day {
+  display: flex; min-width: 0; min-height: 6rem; flex-direction: column; gap: 3px;
+  padding: 0.3rem; border: 1px solid var(--kfmca-border);
+  border-radius: 6px; background: #fff;
+}
+.kfmca .kfmca-calendar-day--padding {
+  border-color: transparent; background: transparent;
+}
+.kfmca .kfmca-calendar-day--today { outline: 2px solid #144b61; outline-offset: -2px; }
+.kfmca .kfmca-calendar-date { color: var(--kfmca-muted); font-size: 0.75rem; }
+.kfmca .kfmca-calendar-event {
+  display: block; width: 100%; min-height: 32px; overflow: hidden;
+  padding: 0.2rem 0.35rem; border: 1px solid var(--kfmca-border);
+  border-radius: 4px; background: var(--kfmca-bg); color: inherit;
+  cursor: pointer; font: inherit; font-size: 0.75rem; line-height: 1.25;
+  text-align: left; text-overflow: ellipsis; white-space: nowrap;
+}
+.kfmca .kfmca-calendar-event[aria-expanded="true"] { box-shadow: 0 0 0 2px currentColor; }
+.kfmca .kfmca-calendar-event--cancelled { text-decoration: line-through; opacity: 0.7; }
+.kfmca .kfmca-calendar-event.kfmca-card--kfmca {
+  background: var(--kfmca-kfmca-bg); border-color: var(--kfmca-kfmca-border);
+}
+.kfmca .kfmca-calendar-event.kfmca-card--setup {
+  background: var(--kfmca-setup-bg); border-color: var(--kfmca-setup-border);
+}
+.kfmca .kfmca-calendar-event.kfmca-card--management {
+  background: var(--kfmca-management-bg); border-color: var(--kfmca-management-border);
+}
+.kfmca .kfmca-calendar-event.kfmca-card--kswg {
+  background: var(--kfmca-kswg-bg); border-color: var(--kfmca-kswg-border);
+}
+.kfmca .kfmca-calendar-event.kfmca-card--implementers {
+  background: var(--kfmca-implementers-bg); border-color: var(--kfmca-implementers-border);
+}
+.kfmca .kfmca-calendar-event.kfmca-card--didwebs {
+  background: var(--kfmca-didwebs-bg); border-color: var(--kfmca-didwebs-border);
+}
+.kfmca .kfmca-calendar-event.kfmca-card--advisory {
+  background: var(--kfmca-advisory-bg); border-color: var(--kfmca-advisory-border);
+}
+.kfmca .kfmca-calendar-event.kfmca-card--general-announcement {
+  background: var(--kfmca-general-announcement-bg);
+  border-color: var(--kfmca-general-announcement-border);
+}
+.kfmca .kfmca-calendar-detail:not(:empty) { max-width: 32rem; margin-top: 1rem; }
 .kfmca [hidden] { display: none !important; }
+
+@media (max-width: 640px) {
+  .kfmca .kfmca-calendar-grid { grid-template-columns: 1fr; }
+  .kfmca .kfmca-calendar-weekday,
+  .kfmca .kfmca-calendar-day--padding,
+  .kfmca .kfmca-calendar-day--empty { display: none; }
+  .kfmca .kfmca-calendar-day { min-height: 0; }
+  .kfmca .kfmca-calendar-event { font-size: 0.85rem; white-space: normal; }
+}
