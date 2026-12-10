@@ -140,6 +140,7 @@ custom/
 │   ├── _updates.css              announcement / update tables
 │   ├── _mobile-menu.css          responsive navigation
 │   ├── _cards.css
+│   ├── _meetings-schedule.css    meeting cards and title filters
 │   ├── _timeline.css             KERI timeline (WordPress HTML block)
 │   ├── _layout.css               present; not imported by index.css
 │   ├── _blocks.css               present; import commented out
@@ -149,7 +150,7 @@ custom/
 │   └── modules/
 │       ├── countdown.js          countdown on elements with class "countdown"
 │       ├── timeline.js           KERI timeline renderer
-│       ├── meetings-schedule.js  loads upcoming or previous meeting fragments
+│       ├── meetings-schedule.js  loads meeting fragments and adds title filters
 │       ├── tables-font-size-resizer.js
 │       └── tables-show-hide-rows-and-columns.js
 ├── timeline.json                 data for the KERI timeline
@@ -157,6 +158,8 @@ custom/
 ```
 
 `css/index.css` is the file that gets loaded. It imports the partials above, plus menu icons from `https://kericonf.com/custom/css/_menu-icons.css`. `_layout.css`, `_blocks.css`, and `_components.css` are in the folder but are not part of that stylesheet (`_blocks.css` and `_components.css` are commented out in `index.css`).
+
+Meeting styles are in `custom/css/_meetings-schedule.css`, imported by `index.css`, rather than embedded in the generated fragments. Each meeting list gets its own title dropdown with **All meetings** as the default. Filtering hides nonmatching cards and empty agenda years and announces the visible count. Deploy these styles before publishing fragments without embedded CSS.
 
 `js/index.js` exports `initialize()`, which wires up:
 

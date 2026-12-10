@@ -10,6 +10,7 @@ function placeholder(src = '') {
         getAttribute: name => attributes.get(name) || null,
         setAttribute: (name, value) => attributes.set(name, value),
         removeAttribute: name => attributes.delete(name),
+        querySelectorAll: () => [],
     };
 }
 
@@ -68,4 +69,74 @@ test('a failed fragment fetch reports an error without leaving the placeholder b
     } finally {
         console.error = originalError;
     }
+});
+
+test('title dropdowns deduplicate titles, hide empty years, reset, and stay independent', async () => {
+    function element(tag = 'div') {
+        return {
+            tagName: tag.toUpperCase(),
+            children: [],
+            value: '',
+            hidden: false,
+            appendChild(child) { this.children.push(child); },
+            setAttribute() {},
+            addEventListener(event, handler) { this[event] = handler; },
+        };
+    }
+    function list(groups) {
+        const grids = groups.map(titles => {
+            const grid = element();
+            grid.cards = titles.map(title => ({
+                hidden: false,
+                getAttribute: () => title,
+            }));
+            grid.previousElementSibling = element('h3');
+            grid.querySelectorAll = () => grid.cards;
+            return grid;
+        });
+        const section = element('section');
+        section.querySelectorAll = selector => selector === '.kfmca-grid'
+            ? grids : grids.flatMap(grid => grid.cards);
+        section.querySelector = () => ({
+            after(label, status) { section.label = label; section.status = status; },
+        });
+        const root = placeholder();
+        root.querySelectorAll = () => [section];
+        return { root, section, grids };
+    }
+    const title = 'Working group & "Review"';
+    const upcoming = list([['Other meeting'], [title, title]]);
+    const previous = list([[title, 'Other meeting']]);
+    globalThis.document = {
+        createElement: element,
+        querySelector: selector => selector === '#keri-foundation-meetings'
+            ? upcoming.root : previous.root,
+    };
+    globalThis.fetch = async () => ({ ok: true, text: async () => '<div></div>' });
+    initMeetingsSchedule();
+    await new Promise(resolve => setImmediate(resolve));
+
+    const select = upcoming.section.label.children[1];
+    assert.deepEqual(select.children.map(option => option.textContent), [
+        'All meetings', 'Other meeting', title,
+    ]);
+    assert.equal(upcoming.section.status.textContent, '3 meetings shown');
+    select.value = title;
+    select.change();
+    assert.equal(upcoming.grids[0].hidden, true);
+    assert.equal(upcoming.grids[0].previousElementSibling.hidden, true);
+    assert.equal(upcoming.grids[0].cards[0].hidden, true);
+    assert.equal(upcoming.grids[1].hidden, false);
+    assert.equal(upcoming.section.status.textContent, '2 meetings shown');
+    assert.ok(previous.grids[0].cards.every(card => !card.hidden));
+    assert.equal(previous.section.status.textContent, '2 meetings shown');
+
+    select.value = 'Other meeting';
+    select.change();
+    assert.equal(upcoming.section.status.textContent, '1 meeting shown');
+    select.value = '';
+    select.change();
+    assert.ok(upcoming.grids.every(grid => !grid.hidden &&
+        !grid.previousElementSibling.hidden && grid.cards.every(card => !card.hidden)));
+    assert.equal(upcoming.section.status.textContent, '3 meetings shown');
 });
