@@ -18,6 +18,8 @@
   --kfmca-didwebs-border: #eac5d1;
   --kfmca-advisory-bg: #fbeadf;
   --kfmca-advisory-border: #edc9ad;
+  --kfmca-general-announcement-bg: #eef6d0;
+  --kfmca-general-announcement-border: #c9db8a;
   box-sizing: border-box;
   width: min(80rem, calc(100vw - 3rem));
   max-width: none;
@@ -99,6 +101,10 @@
 }
 .kfmca .kfmca-card--advisory {
   background: var(--kfmca-advisory-bg); border-color: var(--kfmca-advisory-border);
+}
+.kfmca .kfmca-card--general-announcement {
+  background: var(--kfmca-general-announcement-bg);
+  border-color: var(--kfmca-general-announcement-border);
 }
 .kfmca .kfmca-card--past { padding: 0; overflow: hidden; }
 .kfmca .kfmca-card h3, .kfmca .kfmca-card h4 {
