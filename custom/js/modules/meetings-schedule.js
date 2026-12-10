@@ -1,23 +1,29 @@
 /**
- * Load KERI Foundation meeting schedule HTML into #lf-meetings.
+ * Load the requested KERI Foundation meeting schedule HTML fragments.
  *
  * Expected markup on the WordPress page:
- *   <div id="lf-meetings"></div>
+ *   <div id="keri-foundation-meetings"></div>
+ *   <div id="keri-foundation-meetings-previous"></div>
  *
  * Optional:
- *   data-src="https://…"  — override the schedule.html URL
+ *   data-src="https://…"  — override the URL for that placeholder
  */
 
-const DEFAULT_SRC =
+const UPCOMING_SRC =
     'https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule.html';
-
-const ROOT_SELECTOR = '#keri-foundation-meetings';
+const PREVIOUS_SRC =
+    'https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule-previous.html';
 
 export function initMeetingsSchedule() {
-    const root = document.querySelector(ROOT_SELECTOR);
+    loadSchedule('#keri-foundation-meetings', UPCOMING_SRC);
+    loadSchedule('#keri-foundation-meetings-previous', PREVIOUS_SRC);
+}
+
+function loadSchedule(selector, defaultSrc) {
+    const root = document.querySelector(selector);
     if (!root) return;
 
-    const src = root.getAttribute('data-src') || DEFAULT_SRC;
+    const src = root.getAttribute('data-src') || defaultSrc;
 
     root.setAttribute('aria-busy', 'true');
     if (!root.textContent.trim()) {
