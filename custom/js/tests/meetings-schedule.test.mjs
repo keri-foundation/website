@@ -267,7 +267,7 @@ test('title dropdowns deduplicate titles, hide empty years, reset, and stay inde
     assert.equal(upcoming.section.status.textContent, '3 meetings shown');
 });
 
-test('calendar view renders meeting dates and opens the full meeting card', async () => {
+function calendarFixture() {
     const root = placeholder();
     const section = new FakeElement('section');
     const heading = new FakeElement('h2');
@@ -326,20 +326,44 @@ test('calendar view renders meeting dates and opens the full meeting card', asyn
     };
 
     root.querySelectorAll = selector => selector === '.kfmca section' ? [section] : [];
+    return { root, section, firstCard, cardGrid };
+}
+
+function installSchedulePage(t, url, upcoming, previous) {
+    const page = new EventTarget();
+    page.location = new URL(url);
+    page.history = {
+        state: { saved: true },
+        replaceState(state, unused, nextUrl) {
+            assert.equal(state, this.state);
+            page.location = new URL(nextUrl);
+        },
+    };
+    globalThis.window = page;
+    t.after(() => { delete globalThis.window; });
     globalThis.document = {
-        querySelector: selector => selector === '#keri-foundation-meetings' ? root : null,
+        querySelector: selector => (selector === '#keri-foundation-meetings'
+            ? upcoming : previous)?.root ?? null,
         createElement: tag => new FakeElement(tag),
     };
     globalThis.fetch = async () => ({ ok: true, text: async () => '<div></div>' });
+    return page;
+}
+
+test('a calendar link opens directly to meeting dates and can show the full meeting card', async t => {
+    const fixture = calendarFixture();
+    const { section, firstCard, cardGrid } = fixture;
+    installSchedulePage(t, 'https://example.com/meetings?view=calendar', fixture);
 
     initMeetingsSchedule();
     await new Promise(resolve => setImmediate(resolve));
 
-    const toggle = section.children.find(child => child.className === 'kfmca-view-toggle');
-    assert.ok(toggle);
-    const calendarButton = toggle.children[1];
-    calendarButton.click();
-    const calendar = section.children.find(child => child.className === 'kfmca-calendar');
+    const [, calendarButton] = section.querySelector('.kfmca-view-toggle').children;
+    const calendar = section.querySelector('.kfmca-calendar');
+    assert.equal(calendarButton.getAttribute('aria-pressed'), 'true');
+    assert.equal(calendar.hidden, false);
+    assert.equal(cardGrid.classList.contains('kfmca-calendar-view-hidden'), true);
+
     const events = calendar.querySelectorAll('.kfmca-calendar-event');
     assert.equal(events.length, 2);
     assert.match(events[0].textContent, /Working Group/);
@@ -356,4 +380,43 @@ test('calendar view renders meeting dates and opens the full meeting card', asyn
     select.value = 'Working Group';
     select.listeners.change[0]();
     assert.equal(calendar.querySelectorAll('.kfmca-calendar-event').length, 1);
+});
+
+test('view toggles update only the view in the URL and both meeting lists follow it', async t => {
+    const upcoming = calendarFixture();
+    const previous = calendarFixture();
+    const url = 'https://example.com/meetings?source=mail';
+    const page = installSchedulePage(t, url + '&view=unknown#schedule', upcoming, previous);
+
+    initMeetingsSchedule();
+    await new Promise(resolve => setImmediate(resolve));
+
+    function assertView(showCalendar) {
+        for (const { section, cardGrid } of [upcoming, previous]) {
+            const [cards, calendar] = section.querySelector('.kfmca-view-toggle').children;
+            assert.equal(cards.getAttribute('aria-pressed'), String(!showCalendar));
+            assert.equal(calendar.getAttribute('aria-pressed'), String(showCalendar));
+            assert.equal(section.querySelector('.kfmca-calendar').hidden, !showCalendar);
+            assert.equal(cardGrid.classList.contains('kfmca-calendar-view-hidden'), showCalendar);
+        }
+    }
+
+    assertView(false);
+    assert.equal(page.location.href, url + '&view=unknown#schedule');
+
+    upcoming.section.querySelector('.kfmca-view-toggle').children[1].click();
+    assert.equal(page.location.href, url + '&view=calendar#schedule');
+    assertView(true);
+
+    previous.section.querySelector('.kfmca-view-toggle').children[0].click();
+    assert.equal(page.location.href, url + '&view=cards#schedule');
+    assertView(false);
+
+    page.location = new URL(url + '&view=calendar#schedule');
+    page.dispatchEvent(new Event('popstate'));
+    assertView(true);
+
+    page.location = new URL(url + '#schedule');
+    page.dispatchEvent(new Event('popstate'));
+    assertView(false);
 });

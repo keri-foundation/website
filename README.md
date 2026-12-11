@@ -161,6 +161,8 @@ custom/
 
 Meeting styles are in `custom/css/_meetings-schedule.css`, imported by `index.css`, rather than embedded in the generated fragments. Each meeting list gets its own title dropdown with **All meetings** as the default. Filtering hides nonmatching cards and empty agenda years and announces the visible count. Deploy these styles before publishing fragments without embedded CSS.
 
+Use `?view=calendar` or `?view=cards` to link directly to a meeting schedule view. The toggle updates the page URL without reloading and applies to all meeting lists on that page. Cards is the default when `view` is missing or unrecognized.
+
 The upcoming fragment uses `.kfmca-intro` for a centered block with left-aligned introductory copy and join links, followed by a separate `.kfmca-subscriptions` calendar panel tinted with the site's teal accent. All-meetings subscription links wrap responsively; the per-series disclosure expands into a grid. Publish the matching generated `schedule.html` from the meetings repository with these styles.
 
 `js/index.js` exports `initialize()`, which wires up:

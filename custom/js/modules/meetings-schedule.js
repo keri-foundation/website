@@ -80,6 +80,15 @@ function initTitleFilter(root) {
     });
 }
 
+function selectView(view) {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('view') === view) return;
+
+    url.searchParams.set('view', view);
+    window.history.replaceState(window.history.state, '', url);
+    window.dispatchEvent(new Event('kfmca:view-change'));
+}
+
 function initCalendarView(root) {
     root.querySelectorAll('.kfmca section').forEach(function (section) {
         const cards = Array.from(section.querySelectorAll('.kfmca-card'));
@@ -161,6 +170,8 @@ function initCalendarView(root) {
         let month = Number(initialDate.slice(5, 7)) - 1;
 
         function setView(showCalendar) {
+            if (calendarButton.getAttribute('aria-pressed') === String(showCalendar)) return;
+
             calendar.hidden = !showCalendar;
             calendarButton.setAttribute('aria-pressed', String(showCalendar));
             cardsButton.setAttribute('aria-pressed', String(!showCalendar));
@@ -171,6 +182,10 @@ function initCalendarView(root) {
                 heading.classList.toggle('kfmca-calendar-view-hidden', showCalendar);
             });
             if (showCalendar) renderMonth();
+        }
+
+        function syncViewFromUrl() {
+            setView(new URLSearchParams(window.location.search).get('view') === 'calendar');
         }
 
         function renderMonth() {
@@ -273,13 +288,15 @@ function initCalendarView(root) {
             month = now.getMonth();
             renderMonth();
         });
-        cardsButton.addEventListener('click', function () { setView(false); });
-        calendarButton.addEventListener('click', function () { setView(true); });
+        cardsButton.addEventListener('click', function () { selectView('cards'); });
+        calendarButton.addEventListener('click', function () { selectView('calendar'); });
+        window.addEventListener('kfmca:view-change', syncViewFromUrl);
+        window.addEventListener('popstate', syncViewFromUrl);
         section.addEventListener('kfmca:filter', function () {
             if (!calendar.hidden) renderMonth();
         });
 
-        setView(false);
+        syncViewFromUrl();
     });
 }
 
