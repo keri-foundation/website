@@ -10,9 +10,9 @@
  */
 
 const UPCOMING_SRC =
-    'https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule.html';
+    'https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/schedule.html';
 const PREVIOUS_SRC =
-    'https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule-previous.html';
+    'https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/schedule-previous.html';
 const NON_SERIES_CLASSES = [
     'kfmca-card',
     'kfmca-card--upcoming',
