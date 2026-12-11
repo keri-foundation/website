@@ -49,6 +49,15 @@
   border-radius: var(--kfmca-radius); background: var(--kfmca-bg); text-align: center;
   line-height: 1.35;
 }
+.kfmca .kfmca-ctas .kfmca-subscribe-series {
+  padding: 0.55rem 0.8rem; border: 1px solid var(--kfmca-border);
+  border-radius: var(--kfmca-radius); background: var(--kfmca-bg); line-height: 1.35;
+}
+.kfmca .kfmca-subscribe-series summary {
+  cursor: pointer; font-weight: 700; text-align: center;
+}
+.kfmca .kfmca-subscribe-series ul { margin: 0.5rem 0 0.1rem; padding-left: 1.2rem; }
+.kfmca .kfmca-subscribe-series li { margin: 0.3rem 0; }
 .kfmca .kfmca-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
