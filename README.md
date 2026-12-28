@@ -94,7 +94,7 @@ Site administration is in Hostinger hPanel. Deploy scripts use the local SSH hos
 
 WordPress is installed in the document root. Administration is `wp-admin/`, core libraries are `wp-includes/`, and themes, plugins, and uploads are `wp-content/`. The usual entry points (`index.php`, `wp-login.php`, `wp-cron.php`, `xmlrpc.php`, and the rest of the `wp-*.php` files) sit next to them, along with `license.txt` and `readme.html`. `wp-config.php` stays on the server.
 
-`bash scripts/fetch-wordpress.sh` pulls that WordPress tree, and `custom/`, into this checkout. It leaves `v/` alone.
+For the site maintainer, `bash scripts/my_scripts/fetch-wordpress.sh` pulls that WordPress tree and `custom/` into this checkout, leaving `v/` alone. `bash scripts/my_scripts/deploy-custom-code.sh` uploads `custom/` to the live site. These helpers are local-only: `scripts/my_scripts/` is ignored by Git and must be backed up separately. The shared gallery tools remain under `scripts/`.
 
 <a id="learning-site-edu"></a>
 
@@ -510,7 +510,6 @@ node scripts/build-transcript-pdf.js KERI/2026/apr
 node scripts/remove-rolling-subtitles.js v/confs/KERI/2026/apr/talks
 node scripts/detect-nonsense-subtitles.js v/confs/KERI/2026/apr/interviews
 bash scripts/upload-youtube-subtitles.sh 'PLAYLIST_URL' v/confs/KERI/2026/apr/talks
-bash scripts/fetch-wordpress.sh  # pull live WordPress (not v/)
 python3 scripts/generate_policy_brief_pdf.py
 ```
 

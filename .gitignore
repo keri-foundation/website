@@ -19,7 +19,8 @@
 !/scripts/
 !/scripts/**
 
-# Re-ignore install output under scripts/ (the un-ignore above would otherwise track it)
+# Re-ignore local files under scripts/ after the un-ignore above.
+/scripts/my_scripts/
 /scripts/node_modules/
 
 # Local promo clips (must come after !/v/** — .gitignore beats info/exclude)
@@ -60,7 +61,6 @@
 *.pdf
 
 # --- Utility scripts & misc data ---
-# !/fetch-wordpress.sh
 # !/various/
 # !/various/**
 
